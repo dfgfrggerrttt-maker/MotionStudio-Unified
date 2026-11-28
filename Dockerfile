@@ -11,7 +11,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
 # 1. Core system tools, FFmpeg, audio libs, Arabic/Emoji fonts & GitHub CLI (gh)
 RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends \
       ffmpeg libsndfile1 fontconfig fonts-noto-core fonts-noto-color-emoji \
-      git curl ca-certificates gnupg \
+      git curl ca-certificates gnupg libatomic1 \
     && mkdir -p -m 755 /etc/apt/keyrings \
     && curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
        | tee /etc/apt/keyrings/githubcli-archive-keyring.gpg > /dev/null \

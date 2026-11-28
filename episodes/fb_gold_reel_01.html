@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="motion:size" content="1080x1920">
+  <meta name="motion:fps" content="30">
+  <meta name="motion:voice" content="en-US-AndrewNeural">
+  <meta name="motion:rate" content="+4%">
+  <meta name="motion:hold" content="0.20">
+  <meta name="motion:dir" content="ltr">
+  <meta name="motion:cover" content="false">
+  <meta name="motion:title" content="Why 24K Gold Never Rusts After 3,000 Years">
+  <meta name="motion:badge" content="GOLD VAULT FACTS">
+  <meta name="motion:subtitle" content="The atomic secret behind the world's most eternal metal">
+  <style>
+    :root {
+      --bg: #111111;
+      --surface: #1C1917;
+      --surface2: #292524;
+      --text: #FAF8F5;
+      --muted: #A8A29E;
+      --accent: #D4AF37;
+      --accent2: #F59E0B;
+      --border: rgba(212, 175, 55, 0.28);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      width: 1080px; height: 1920px;
+      background: var(--bg); color: var(--text);
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      overflow: hidden;
+    }
+    .scene {
+      position: absolute; inset: 0;
+      width: 1080px; height: 1920px;
+      padding: 80px 125px 225px 55px;
+      display: flex; flex-direction: column;
+      background: radial-gradient(circle at 80% 15%, rgba(212,175,55,0.12), transparent 55%), var(--bg);
+    }
+    .badge {
+      display: inline-block; align-self: flex-start;
+      padding: 12px 26px; border-radius: 999px;
+      background: rgba(212,175,55,0.16); border: 2px solid var(--border);
+      color: var(--accent); font-size: 26px; font-weight: 800; letter-spacing: 2px;
+      text-transform: uppercase; margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 18px 0; font-size: 64px; line-height: 1.12; font-weight: 900;
+      color: var(--text);
+    }
+    .gold { color: var(--accent); }
+    .scene-body {
+      flex: 1; display: flex; flex-direction: column;
+      justify-content: space-evenly; gap: 24px;
+    }
+    .stat-box {
+      background: linear-gradient(145deg, var(--surface), var(--surface2));
+      border: 2px solid var(--border); border-radius: 28px;
+      padding: 46px 36px; text-align: center;
+    }
+    .stat-num {
+      font-size: 118px; font-weight: 900; color: var(--accent); line-height: 1;
+    }
+    .stat-label {
+      margin-top: 16px; font-size: 34px; color: var(--muted); font-weight: 700;
+    }
+    .card {
+      background: var(--surface); border: 2px solid var(--border);
+      border-left: 10px solid var(--accent); border-radius: 22px;
+      padding: 28px 32px; font-size: 35px; line-height: 1.38; font-weight: 700;
+    }
+    .card small {
+      display: block; margin-top: 8px; font-size: 26px; color: var(--muted); font-weight: 500;
+    }
+    .split {
+      display: flex; flex-direction: column; gap: 24px;
+    }
+    .split-row {
+      background: var(--surface); border: 2px solid var(--border);
+      border-radius: 24px; padding: 30px 32px;
+    }
+    .split-row.bad { border-left: 10px solid #EF4444; }
+    .split-row.good { border-left: 10px solid #10B981; }
+    .split-title {
+      font-size: 38px; font-weight: 900; margin-bottom: 10px;
+    }
+    .split-desc { font-size: 30px; color: var(--muted); line-height: 1.35; }
+    .rail {
+      display: flex; flex-direction: column; gap: 22px;
+      border-left: 6px solid var(--accent); padding-left: 28px;
+    }
+    .rail-step {
+      background: var(--surface); border: 2px solid var(--border);
+      border-radius: 20px; padding: 26px 30px; font-size: 33px; font-weight: 700;
+    }
+    .step-tag {
+      color: var(--accent2); font-size: 24px; font-weight: 900; letter-spacing: 1px; margin-bottom: 6px;
+    }
+    .center-svg {
+      display: flex; justify-content: center; align-items: center;
+      background: var(--surface); border: 2px solid var(--border);
+      border-radius: 28px; padding: 36px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCENE 1: HOOK (Big Stat) -->
+  <section class="scene" data-layout="big-stat">
+    <div class="badge">GOLD VAULT FACTS</div>
+    <h1 data-hero="1">Why <span class="gold">24K Gold</span> Never Rusts</h1>
+    <div class="scene-body">
+      <div class="stat-box" data-anim="pop" data-sfx="impact" data-say="Drop an iron bar into the ocean and it crumbles into orange dust within decades.">
+        <div class="stat-num">3,000+</div>
+        <div class="stat-label">Years Underwater • Zero Corrosion</div>
+      </div>
+      <div class="card" data-anim="bottom" data-sfx="ding" data-say="Drop pure twenty-four karat gold in the same saltwater, and three thousand years later it still shines like day one.">
+        Saltwater destroys steel, silver, and copper — yet pure gold stays untouched.
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 2: SHIPWRECK PROOF (Central Focus) -->
+  <section class="scene" data-layout="central-focus">
+    <div class="badge">REAL-WORLD PROOF</div>
+    <h1 data-hero="1">The <span class="gold">Shipwreck</span> Miracle</h1>
+    <div class="scene-body">
+      <div class="center-svg" data-anim="pop" data-sfx="sparkle" data-say="When divers pull ancient Spanish treasure coins from deep shipwrecks, the wooden hull is completely gone.">
+        <svg width="260" height="220" viewBox="0 0 260 220" fill="none">
+          <circle cx="130" cy="110" r="88" fill="#292524" stroke="#D4AF37" stroke-width="10"/>
+          <circle cx="130" cy="110" r="64" fill="none" stroke="#F59E0B" stroke-width="4" stroke-dasharray="10 8"/>
+          <polygon points="130,58 146,96 186,96 154,120 166,158 130,134 94,158 106,120 74,96 114,96" fill="#D4AF37"/>
+        </svg>
+      </div>
+      <div class="card" data-anim="left" data-sfx="pop" data-say="The iron cannons are eaten away by rust, and silver bars turn thick black.">
+        Iron cannons dissolve. Silver turns black.
+      </div>
+      <div class="card" data-anim="right" data-sfx="kaching" data-say="Yet the gold coins need nothing more than a quick rinse with fresh water to look newly minted.">
+        Gold coins only need a quick water rinse to shine again.
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 3: COMPARISON (Clean Split) -->
+  <section class="scene" data-layout="clean-split">
+    <div class="badge">CHEMISTRY BATTLE</div>
+    <h1 data-hero="1">Why Other Metals <span class="gold">Die</span></h1>
+    <div class="scene-body">
+      <div class="split">
+        <div class="split-row bad" data-anim="left" data-sfx="bubble" data-say="Rust is simply oxidation. Oxygen atoms aggressively steal electrons from iron, copper, and silver.">
+          <div class="split-title" style="color:#F87171;">Iron &amp; Silver = Reactive</div>
+          <div class="split-desc">Oxygen steals their outer electrons, turning solid metal into brittle oxide crust.</div>
+        </div>
+        <div class="split-row good" data-anim="right" data-sfx="ding" data-say="Gold is the most noble metal on the periodic table. It refuses to share or surrender its electrons to oxygen.">
+          <div class="split-title" style="color:#34D399;">24K Gold = Noble Shield</div>
+          <div class="split-desc">Oxygen bounces right off. No oxide layer, no tarnish, no decay.</div>
+        </div>
+      </div>
+      <div class="card" data-anim="bottom" data-sfx="pop" data-say="Even pure boiling sulfuric acid cannot scratch a bar of pure gold.">
+        Even concentrated single acids cannot dissolve pure gold.
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 4: ATOMIC SECRET (Sequential Flow) -->
+  <section class="scene" data-layout="sequential-flow">
+    <div class="badge">QUANTUM PHYSICS</div>
+    <h1 data-hero="1">Einstein's <span class="gold">Gold</span> Secret</h1>
+    <div class="scene-body">
+      <div class="rail">
+        <div class="rail-step" data-anim="right" data-sfx="pop" data-say="Gold has seventy-nine protons packed tightly inside its nucleus, creating immense electrical pull.">
+          <div class="step-tag">01 • HEAVY NUCLEUS</div>
+          79 protons pull inner electrons at 58% the speed of light.
+        </div>
+        <div class="rail-step" data-anim="right" data-sfx="ding" data-say="Because of Einstein's relativity, those ultra-fast electrons become heavier and shrink closer to the core.">
+          <div class="step-tag">02 • RELATIVITY EFFECT</div>
+          Electrons lock tightly inside — blocking chemical reactions.
+        </div>
+        <div class="rail-step" data-anim="right" data-sfx="sparkle" data-say="That exact relativistic shift also absorbs blue light, which is why gold glows yellow instead of silver.">
+          <div class="step-tag">03 • GOLDEN COLOR</div>
+          Without relativity, gold would look dull gray like silver!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 5: COSMIC ORIGIN (Stacked Cards) -->
+  <section class="scene" data-layout="stacked-cards">
+    <div class="badge">COSMIC ORIGIN</div>
+    <h1 data-hero="1">Not Born On <span class="gold">Earth</span></h1>
+    <div class="scene-body">
+      <div class="card" data-anim="top" data-sfx="impact" data-say="Earth never created a single gram of gold. Neither did our Sun.">
+        Earth &amp; the Sun cannot forge gold atoms.
+      </div>
+      <div class="card" data-anim="left" data-sfx="bubble" data-say="Every gold ring on this planet was forged billions of years ago when two neutron stars collided in deep space.">
+        Born in violent neutron star collisions billions of years ago.
+      </div>
+      <div class="card" data-anim="right" data-sfx="kaching" data-say="Ancient meteorites rained that cosmic gold onto Earth's crust long before human history began.">
+        Delivered to Earth's crust by ancient cosmic meteor showers.
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 6: REAL VALUE (Big Stat) -->
+  <section class="scene" data-layout="big-stat">
+    <div class="badge">MODERN TECH</div>
+    <h1 data-hero="1">Why <span class="gold">Tech</span> Needs It</h1>
+    <div class="scene-body">
+      <div class="stat-box" data-anim="slam" data-sfx="kaching" data-say="Because gold never corrodes, NASA coats astronaut visors and satellite circuits with microscopic layers of pure gold.">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Zero-Failure Space &amp; Microchip Contacts</div>
+      </div>
+      <div class="card" data-anim="bottom" data-sfx="ding" data-say="Right now, there is real twenty-four karat gold inside the smartphone you are holding, protecting tiny data signals from failing.">
+        Your smartphone relies on real gold to keep signals corrosion-free.
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 7: FAKE VS REAL (Clean Split) -->
+  <section class="scene" data-layout="clean-split">
+    <div class="badge">BUYER WARNING</div>
+    <h1 data-hero="1">If It Turns <span class="gold">Green</span>...</h1>
+    <div class="scene-body">
+      <div class="split">
+        <div class="split-row bad" data-anim="left" data-sfx="impact" data-say="If a gold chain ever leaves a green stain on your skin or rusts in the shower, it is not pure gold.">
+          <div class="split-title" style="color:#F87171;">Green Skin or Tarnish</div>
+          <div class="split-desc">Caused by copper or cheap brass plating oxidizing under sweat.</div>
+        </div>
+        <div class="split-row good" data-anim="right" data-sfx="sparkle" data-say="Lower karats like fourteen karat mix in copper for strength, while pure twenty-four karat stays eternal forever.">
+          <div class="split-title" style="color:#34D399;">24K Bullion Standard</div>
+          <div class="split-desc">99.99% pure — virtually indestructible wealth across centuries.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 8: CLOSING QUESTION (Central Focus) -->
+  <section class="scene" data-layout="central-focus">
+    <div class="badge">YOUR VERDICT</div>
+    <h1 data-hero="1">Eternal <span class="gold">Wealth</span></h1>
+    <div class="scene-body">
+      <div class="stat-box" data-anim="pop" data-sfx="kaching" data-say="Paper currencies have collapsed hundreds of times throughout history, yet gold has kept its buying power for five thousand years.">
+        <div class="stat-num">5,000</div>
+        <div class="stat-label">Years of Unbroken Value</div>
+      </div>
+      <div class="card" data-anim="bottom" data-sfx="ding" data-say="If you had ten thousand dollars to lock away for twenty years, would you trust cash, gold, or Bitcoin? Tell us in the comments.">
+        $10,000 locked for 20 years: <span class="gold">Gold, Cash, or Bitcoin?</span> Comment below!
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

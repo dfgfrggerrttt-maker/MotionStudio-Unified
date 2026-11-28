@@ -81,5 +81,6 @@ Pick the layout that best serves each scene's information (NEVER repeat two cons
   2. Fill the screen with 4 card slots (`.slot-deck` with 4 `.slot-box` containers; zero giant empty black voids).
   3. Each card inside slot N gets `data-slot="N"` and `data-exit="left"` (or `right`/`up`) plus `data-anim="right|left|bottom|pop"`.
   4. NEVER nest Wave 1 & Wave 2 inside the same wrapper div (breaks DOM speech order!). Place ALL cards as direct children of `.slot-deck` in strict speaking order: Cards 1..4 (`data-slot="1..4"`) FIRST so the screen fills completely, THEN Cards 5..8 (`data-slot="1..4"`). Position them via CSS `[data-slot="1"] {{ grid-row: 1; grid-column: 1; }}` ... `[data-slot="4"] {{ grid-row: 4; grid-column: 1; }}` so Card 5 replaces Card 1 ONLY after all 4 slots are full.
+* NO PRE-DRAWN FLOATING CONNECTORS: Never draw static empty vertical pipes, arrows, or workflow nodes across empty space before cards enter. Attach any connector line or node directly to its card via CSS (e.g., `.card::before` / `.card::after`) so the visual flow builds dynamically as each card enters.
 * TYPOGRAPHY BALANCE: Minimum body/card font-size is 34px-40px; Hero stats must be 150px-200px free-standing (not cramped inside small boxes).
 """

@@ -54,6 +54,7 @@ jobs:
       - name: Generate & Render Channel Video + Thumbnail
         env:
           CHANNEL_ID: ${{ github.event.inputs.channel || 'yt_ai_ar' }}
+          AUTO_SILENCE_CUT: "1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

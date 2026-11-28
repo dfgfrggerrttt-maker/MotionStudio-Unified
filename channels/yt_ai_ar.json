@@ -25,7 +25,13 @@
     "warm_sand_yellow",
     "carbon_matte",
     "crimson_breaking",
-    "emerald_finance"
+    "emerald_finance",
+    "iso_tech_orange",
+    "mono_luxury_glass",
+    "cyber_neon_green",
+    "saas_desk_orange",
+    "marble_luxury_ecom",
+    "agency_clean_orange"
   ],
   "topics_file": "data/topics_yt_ai_ar.txt",
   "history_file": "data/history_yt_ai_ar.json",

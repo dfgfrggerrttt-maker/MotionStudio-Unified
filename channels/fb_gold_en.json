@@ -23,7 +23,9 @@
     "sand_terracotta",
     "clean_editorial",
     "carbon_gold",
-    "emerald_finance"
+    "emerald_finance",
+    "mono_luxury_glass",
+    "marble_luxury_ecom"
   ],
   "topics_file": "data/topics_fb_gold_en.txt",
   "history_file": "data/history_fb_gold_en.json",

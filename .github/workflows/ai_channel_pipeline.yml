@@ -24,6 +24,7 @@ on:
 
 permissions:
   contents: write
+  packages: read
   models: read
 
 concurrency:
@@ -33,27 +34,16 @@ concurrency:
 jobs:
   produce:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 35
+    container:
+      image: ghcr.io/dfgfrggerrttt-maker/motionstudio-base:latest
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-          cache: "pip"
-
-      - name: Install FFmpeg, Audio Libs & Fonts
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends ffmpeg libsndfile1 fontconfig fonts-noto-core fonts-noto-color-emoji
-          mkdir -p ~/.local/share/fonts
-          cp -f ./fonts/*.ttf ~/.local/share/fonts/ 2>/dev/null || true
-          fc-cache -f
-
-      - name: Install Python Requirements
-        run: pip install -r requirements.txt
-
-      - name: Cache XTTS-v2 Model
+      - name: Cache XTTS-v2 Model Weights
         uses: actions/cache@v4
         with:
           path: |
@@ -61,30 +51,9 @@ jobs:
             ~/.cache/huggingface
           key: xtts-v2-model-v1
 
-      - name: Install XTTS-v2 (CPU)
-        run: |
-          pip install --no-cache-dir torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install --no-cache-dir coqui-tts "transformers<4.50" soundfile
-
-      - name: Cache Playwright Chromium
-        id: pw-cache
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
-
-      - name: Install Chromium
-        run: |
-          if [ "${{ steps.pw-cache.outputs.cache-hit }}" != "true" ]; then playwright install chromium; fi
-          playwright install-deps chromium
-
       - name: Generate & Render Channel Video + Thumbnail
         env:
           CHANNEL_ID: ${{ github.event.inputs.channel || 'yt_ai_ar' }}
-          USE_PLAYWRIGHT_CHROMIUM: "1"
-          USE_XTTS: "1"
-          COQUI_TOS_AGREED: "1"
-          TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD: "1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

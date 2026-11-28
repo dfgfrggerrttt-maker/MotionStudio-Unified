@@ -26,22 +26,22 @@ on:
 
 permissions:
   contents: write
+  packages: read
 
 jobs:
   cut:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    container:
+      image: ghcr.io/dfgfrggerrttt-maker/motionstudio-base:latest
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-          cache: "pip"
-      - name: Install FFmpeg
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Install Optional Whisper (only if requested)
         if: ${{ inputs.remove_fillers }}
-        run: pip install -r requirements-optional.txt
+        run: pip install --no-cache-dir -r requirements-optional.txt
       - name: Run Silence Cutter
         run: |
           mkdir -p out/silence_cut

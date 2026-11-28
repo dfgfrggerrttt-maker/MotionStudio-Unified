@@ -10,6 +10,7 @@ inside any HTML file before Playwright renders it:
   * Graceful SVG/CSS cinematic fallback if offline — never breaks a render.
 """
 import hashlib
+import time
 import re
 import urllib.parse
 import urllib.request
@@ -33,12 +34,15 @@ def _fetch_image(prompt: str, width: int = 768, height: int = 1344) -> Path | No
         f"?width={width}&height={height}&seed={seed}&nologo=true&enhance=true"
     )
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 MotionStudio/3.4"})
-    for attempt in range(2):
+    for attempt in range(3):
+        if attempt > 0:
+            time.sleep(3)
         try:
             with urllib.request.urlopen(req, timeout=35) as r:
                 data = r.read()
                 if len(data) > 12000 and (data[:2] == b"\xff\xd8" or data[:4] == b"\x89PNG" or data[:4] == b"RIFF"):
                     out.write_bytes(data)
+                    time.sleep(2.5)
                     return out
         except Exception as exc:
             print(f"  [auto_visuals] fetch attempt {attempt+1} skipped ({exc})", flush=True)

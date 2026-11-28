@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="motion:size" content="1080x1920">
+  <meta name="motion:fps" content="30">
+  <meta name="motion:voice" content="en-US-AndrewNeural">
+  <meta name="motion:rate" content="+9%">
+  <meta name="motion:hold" content="0.14">
+  <meta name="motion:dir" content="ltr">
+  <meta name="motion:cover" content="false">
+  <meta name="motion:title" content="Gold Dropped to $3,650 — Why Central Banks Just Bought 675 Tons">
+  <meta name="motion:badge" content="GOLD MARKET FLOW • NOV 2026">
+  <meta name="motion:subtitle" content="Retail Panic vs. Central Banks & AI Chip Demand">
+  <style>
+    :root {
+      --studio-bg: radial-gradient(circle at 50% 18%, #F8FAFC 0%, #E7ECF2 56%, #D7DFE9 100%);
+      --panel: rgba(15, 20, 30, 0.94);
+      --panel-alt: rgba(18, 25, 38, 0.96);
+      --panel-green: rgba(11, 30, 26, 0.95);
+      --panel-red: rgba(34, 15, 20, 0.95);
+      --text-dark: #0F172A;
+      --text-light: #F8FAFC;
+      --muted-light: #CBD5E1;
+      --orange: #FF6B00;
+      --orange-glow: #FF9E44;
+      --gold: #FACC15;
+      --green: #22C55E;
+      --border: rgba(255, 107, 0, 0.42);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      width: 1080px; height: 1920px;
+      background: #E7ECF2;
+      color: var(--text-dark);
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      overflow: hidden;
+    }
+    .scene {
+      position: absolute; inset: 0;
+      width: 1080px; height: 1920px;
+      padding: 68px 120px 220px 56px;
+      display: flex; flex-direction: column;
+      background: var(--studio-bg);
+      overflow: hidden;
+    }
+    /* Crisp Isometric Grid + Glowing Orange Data Flow Tubes (Background Layer) */
+    .iso-layer {
+      position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    }
+    .scene > *:not(.iso-layer) { position: relative; z-index: 2; }
+
+    /* Top Studio Pill + Headline */
+    .top-bar {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 10px 22px; border-radius: 999px;
+      background: #0F172A; color: #FFFFFF;
+      border: 2px solid var(--orange);
+      font-size: 24px; font-weight: 900; letter-spacing: 1.8px;
+      box-shadow: 0 10px 24px rgba(255, 107, 0, 0.24);
+    }
+    .dot-live {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 14px var(--orange);
+    }
+    h1 {
+      margin: 0 0 18px 0;
+      font-size: 62px; line-height: 1.08; font-weight: 900;
+      color: var(--text-dark);
+      letter-spacing: -1.5px;
+    }
+    .accent-orange { color: var(--orange); }
+
+    /* Floating 2.5D Dark Glassmorphism Hero Dashboard */
+    .hero-dash {
+      background: var(--panel);
+      border: 2px solid var(--border);
+      border-radius: 28px;
+      padding: 24px 30px;
+      margin-bottom: 22px;
+      color: var(--text-light);
+      box-shadow:
+        0 26px 55px rgba(15, 23, 42, 0.30),
+        0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+        0 0 36px rgba(255, 107, 0, 0.16);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 18px;
+    }
+    .dash-kicker {
+      font-size: 22px; font-weight: 800; color: var(--orange-glow);
+      letter-spacing: 1.6px; text-transform: uppercase; margin-bottom: 6px;
+    }
+    .dash-num {
+      font-size: 118px; font-weight: 900; line-height: 0.95; letter-spacing: -3px;
+      background: linear-gradient(135deg, #FFFFFF 10%, #FDE047 65%, #FF6B00 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .dash-sub {
+      margin-top: 8px; font-size: 28px; font-weight: 700; color: var(--muted-light);
+    }
+    .mini-chart-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px solid rgba(255, 107, 0, 0.28);
+      border-radius: 20px;
+      padding: 14px;
+    }
+
+    /* Flat CSS Grid Rolling Slot Deck (strict DOM order: 1-4 fill screen, then 5-8 replace!) */
+    .slot-deck {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: repeat(4, 1fr);
+      gap: 18px;
+      padding-left: 28px; /* leaves clean vertical lane for the glowing orange data tube */
+    }
+    .slot-deck.three {
+      grid-template-rows: repeat(3, 1fr);
+    }
+    .slot-deck > .card[data-slot="1"] { grid-row: 1; grid-column: 1; }
+    .slot-deck > .card[data-slot="2"] { grid-row: 2; grid-column: 1; }
+    .slot-deck > .card[data-slot="3"] { grid-row: 3; grid-column: 1; }
+    .slot-deck > .card[data-slot="4"] { grid-row: 4; grid-column: 1; }
+
+    .card {
+      position: relative;
+      display: flex; flex-direction: column; justify-content: center;
+      background: var(--panel);
+      border: 2px solid rgba(255, 107, 0, 0.36);
+      border-left: 9px solid var(--orange);
+      border-radius: 22px;
+      padding: 20px 28px;
+      color: var(--text-light);
+      box-shadow:
+        0 18px 36px rgba(15, 23, 42, 0.24),
+        0 0 22px rgba(255, 107, 0, 0.12);
+    }
+    /* Workflow Port Node connecting card to the glowing orange tube */
+    .card::before {
+      content: "";
+      position: absolute;
+      left: -34px; top: 50%; transform: translateY(-50%);
+      width: 20px; height: 20px; border-radius: 50%;
+      background: var(--orange);
+      border: 4px solid #F8FAFC;
+      box-shadow: 0 0 18px rgba(255, 107, 0, 0.95);
+    }
+    .card.new-wave {
+      background: var(--panel-green);
+      border-color: rgba(34, 197, 94, 0.48);
+      border-left-color: var(--green);
+    }
+    .card.new-wave::before {
+      background: var(--green);
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.95);
+    }
+    .card.cta-wave {
+      background: linear-gradient(135deg, #1E130A 0%, #0F172A 100%);
+      border-color: rgba(250, 204, 21, 0.65);
+      border-left-color: var(--gold);
+    }
+    .card-kicker {
+      font-size: 23px; font-weight: 900; color: var(--orange-glow);
+      letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px;
+    }
+    .card.new-wave .card-kicker { color: #86EFAC; }
+    .card.cta-wave .card-kicker { color: #FDE047; }
+    .card-title {
+      font-size: 38px; font-weight: 900; line-height: 1.16; color: #FFFFFF;
+    }
+    .card-desc {
+      margin-top: 6px; font-size: 31px; font-weight: 600; line-height: 1.26; color: var(--muted-light);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCENE 1: GOLD $3,650 PARADOX (WORKFLOW ISOMETRIC 2.5D) -->
+  <section class="scene" data-layout="workflow-isometric">
+    <!-- Pure Crisp Isometric Grid + Glowing Orange Data Flow Tubes -->
+    <svg class="iso-layer" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="isoGrid1" width="90" height="52" patternUnits="userSpaceOnUse">
+          <path d="M45 0 L90 26 L45 52 L0 26 Z" stroke="#94A3B8" stroke-opacity="0.28" stroke-width="1.5" fill="none"/>
+        </pattern>
+        <filter id="orangeGlow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="8" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <rect width="1080" height="1920" fill="url(#isoGrid1)"/>
+      <!-- Soft orange studio glow orbs -->
+      <circle cx="920" cy="240" r="240" fill="#FF6B00" fill-opacity="0.10"/>
+      <circle cx="140" cy="1480" r="260" fill="#FF6B00" fill-opacity="0.09"/>
+      <!-- Glowing Orange Vertical Data Pipeline connecting Hero Dashboard to All 4 Cards -->
+      <path d="M 140 590 L 66 590 L 66 1620 L 120 1620"
+            stroke="#FF6B00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#orangeGlow)"/>
+      <path d="M 66 840 L 118 840 M 66 1095 L 118 1095 M 66 1350 L 118 1350"
+            stroke="#FF9E44" stroke-width="5" stroke-linecap="round" filter="url(#orangeGlow)"/>
+      <!-- Decorative top-right circuit flow -->
+      <path d="M 760 95 L 980 95 L 980 340" stroke="#FF6B00" stroke-opacity="0.45" stroke-width="4" stroke-dasharray="10 10"/>
+    </svg>
+
+    <div class="top-bar">
+      <div class="badge"><span class="dot-live"></span>GOLD DATA FLOW • NOV 2026</div>
+    </div>
+
+    <h1 data-hero="1" data-say="Gold just dropped to three thousand six hundred fifty dollars. So why are central banks buying faster than ever?">
+      Gold Hit <span class="accent-orange">$3,650</span> — Why Are Banks Buying?
+    </h1>
+
+    <div class="hero-dash" data-anim="pop" data-sfx="impact"
+         data-say="After hitting a fifteen-month low this week, spot gold snapped back nearly three percent.">
+      <div>
+        <div class="dash-kicker">LIVE SPOT REBOUND</div>
+        <div class="dash-num">$3,650</div>
+        <div class="dash-sub">15-Month Low -> Sharp Bounce</div>
+      </div>
+      <div class="mini-chart-box">
+        <svg viewBox="0 0 260 150" width="100%" height="145">
+          <defs>
+            <linearGradient id="areaG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FF6B00" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#FF6B00" stop-opacity="0.0"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 28 L72 46 L128 96 L186 126 L246 72 L246 142 L12 142 Z" fill="url(#areaG)"/>
+          <path d="M12 28 L72 46 L128 96 L186 126 L246 72" stroke="#FF6B00" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="186" cy="126" r="8" fill="#EF4444"/>
+          <circle cx="246" cy="72" r="10" fill="#22C55E" stroke="#FFFFFF" stroke-width="3"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="slot-deck">
+      <!-- WAVE 1: Fills all 4 slots first -->
+      <div class="card" data-slot="1" data-exit="left" data-anim="right" data-sfx="pop"
+           data-say="Over the past month, gold pulled back ten percent as tech stocks sold off.">
+        <div class="card-kicker">NODE 01 • THE PULLBACK</div>
+        <div class="card-title">Down 10% in 30 days</div>
+        <div class="card-desc">Traders sold gold to cover tech losses</div>
+      </div>
+
+      <div class="card" data-slot="2" data-exit="right" data-anim="left" data-sfx="bubble"
+           data-say="Fears of a December Federal Reserve rate hike pushed short-term traders out.">
+        <div class="card-kicker">NODE 02 • FED PRESSURE</div>
+        <div class="card-title">December rate hike fears</div>
+        <div class="card-desc">High bond yields triggered retail panic</div>
+      </div>
+
+      <div class="card" data-slot="3" data-exit="left" data-anim="right" data-sfx="pop"
+           data-say="Yet behind the scenes, central banks did the exact opposite.">
+        <div class="card-kicker">NODE 03 • SMART MONEY SPLIT</div>
+        <div class="card-title">Central banks bought the dip</div>
+        <div class="card-desc">Retail sold — sovereign vaults loaded up</div>
+      </div>
+
+      <div class="card" data-slot="4" data-exit="right" data-anim="bottom" data-sfx="kaching"
+           data-say="In quarter three alone, central banks bought three hundred twenty-one metric tons — up forty-two percent.">
+        <div class="card-kicker">NODE 04 • Q3 2026 SURGE</div>
+        <div class="card-title">321 Tons bought (+42% YoY)</div>
+        <div class="card-desc">World Gold Council confirmed the rush</div>
+      </div>
+
+      <!-- WAVE 2: Replaces Slots 1 -> 2 -> 3 -> 4 smoothly -->
+      <div class="card new-wave" data-slot="1" data-exit="right" data-anim="right" data-sfx="kaching"
+           data-say="Total central bank purchases hit six hundred seventy-five tons in just nine months.">
+        <div class="card-kicker">NODE 05 • 9-MONTH TOTAL</div>
+        <div class="card-title">675 Tons locked in vaults</div>
+        <div class="card-desc">Fastest sovereign accumulation pace</div>
+      </div>
+
+      <div class="card new-wave" data-slot="2" data-exit="left" data-anim="left" data-sfx="ding"
+           data-say="China added sixty-three tons in one quarter, while Poland reached seven hundred tons in reserves.">
+        <div class="card-kicker">NODE 06 • TOP BUYERS</div>
+        <div class="card-title">China +63T • Poland hits 700T</div>
+        <div class="card-desc">Replacing debt exposure with pure bullion</div>
+      </div>
+
+      <div class="card new-wave" data-slot="3" data-exit="right" data-anim="right" data-sfx="sparkle"
+           data-say="Meanwhile, AI chip manufacturing drove electronics gold demand up five percent to seventy-two tons.">
+        <div class="card-kicker">NODE 07 • AI BOOM DEMAND</div>
+        <div class="card-title">AI hardware uses real gold</div>
+        <div class="card-desc">Tech demand jumped +5% to 72 tons</div>
+      </div>
+
+      <div class="card new-wave" data-slot="4" data-exit="left" data-anim="bottom" data-sfx="impact"
+           data-say="At the same time, total global gold supply actually slipped one percent.">
+        <div class="card-kicker">NODE 08 • SUPPLY SQUEEZE</div>
+        <div class="card-title">Global supply fell 1%</div>
+        <div class="card-desc">Higher demand meeting tighter supply</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 2: DECEMBER 2026 FORECAST & VERDICT (WORKFLOW ISOMETRIC 2.5D) -->
+  <section class="scene" data-layout="workflow-forecast">
+    <svg class="iso-layer" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="isoGrid2" width="90" height="52" patternUnits="userSpaceOnUse">
+          <path d="M45 0 L90 26 L45 52 L0 26 Z" stroke="#94A3B8" stroke-opacity="0.28" stroke-width="1.5" fill="none"/>
+        </pattern>
+        <filter id="orangeGlow2" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="8" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <rect width="1080" height="1920" fill="url(#isoGrid2)"/>
+      <circle cx="880" cy="300" r="240" fill="#FF6B00" fill-opacity="0.11"/>
+      <path d="M 140 590 L 66 590 L 66 1560 L 120 1560"
+            stroke="#FF6B00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#orangeGlow2)"/>
+      <path d="M 66 920 L 118 920 M 66 1245 L 118 1245"
+            stroke="#FF9E44" stroke-width="5" stroke-linecap="round" filter="url(#orangeGlow2)"/>
+    </svg>
+
+    <div class="top-bar">
+      <div class="badge"><span class="dot-live"></span>DECEMBER 2026 ROADMAP</div>
+    </div>
+
+    <h1 data-hero="1" data-say="So what happens next to gold prices before twenty twenty-six ends?">
+      What Happens Next <span class="accent-orange">In Dec 2026?</span>
+    </h1>
+
+    <div class="hero-dash" data-anim="slam" data-sfx="sparkle"
+         data-say="Every major Wall Street bank still targets four thousand to four thousand six hundred fifty dollars.">
+      <div>
+        <div class="dash-kicker">BANK TARGET RANGE</div>
+        <div class="dash-num">$4,150+</div>
+        <div class="dash-sub">Every Major Forecast Above Spot</div>
+      </div>
+      <div class="mini-chart-box">
+        <svg viewBox="0 0 260 150" width="100%" height="145">
+          <rect x="20" y="72" width="52" height="68" rx="10" fill="#64748B"/>
+          <rect x="104" y="44" width="52" height="96" rx="10" fill="#FF6B00"/>
+          <rect x="188" y="16" width="52" height="124" rx="10" fill="#22C55E"/>
+          <circle cx="130" cy="44" r="6" fill="#FFFFFF"/>
+          <circle cx="214" cy="16" r="6" fill="#FFFFFF"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="slot-deck three">
+      <!-- WAVE 1: Fills all 3 slots -->
+      <div class="card" data-slot="1" data-exit="left" data-anim="right" data-sfx="pop"
+           data-say="First, watch the three thousand five hundred dollar floor. Holding it keeps bulls in control.">
+        <div class="card-kicker">LEVEL 01 • KEY FLOOR</div>
+        <div class="card-title">$3,500 Critical Support</div>
+        <div class="card-desc">Institutional buyers defended this exact zone</div>
+      </div>
+
+      <div class="card" data-slot="2" data-exit="right" data-anim="left" data-sfx="ding"
+           data-say="Second, reclaiming three thousand seven hundred fifty confirms the correction is over.">
+        <div class="card-kicker">LEVEL 02 • BREAKOUT TRIGGER</div>
+        <div class="card-title">Above $3,750 Flips Trend</div>
+        <div class="card-desc">Opens the path back toward $4,000+</div>
+      </div>
+
+      <div class="card" data-slot="3" data-exit="left" data-anim="bottom" data-sfx="bubble"
+           data-say="Third, silver just jumped nearly eight percent in a single session — a classic metals turnaround.">
+        <div class="card-kicker">LEVEL 03 • SILVER SIGNAL</div>
+        <div class="card-title">Silver Surged +7.8% Friday</div>
+        <div class="card-desc">Precious metals are waking up together</div>
+      </div>
+
+      <!-- WAVE 2: Replaces Slots 1 -> 2 -> 3 -->
+      <div class="card new-wave" data-slot="1" data-exit="right" data-anim="right" data-sfx="impact"
+           data-say="Goldman Sachs targets four thousand one hundred fifty by year-end, and four thousand six hundred fifty next year.">
+        <div class="card-kicker">INSTITUTIONAL CALL</div>
+        <div class="card-title">$4,150 End-2026 • $4,650 2027</div>
+        <div class="card-desc">Backed by record sovereign gold reserves</div>
+      </div>
+
+      <div class="card new-wave" data-slot="2" data-exit="left" data-anim="left" data-sfx="kaching"
+           data-say="Unlike bonds or cash, physical gold carries zero default risk when debt rises.">
+        <div class="card-kicker">WHY BANKS NEVER SELL</div>
+        <div class="card-title">Zero Counterparty Risk</div>
+        <div class="card-desc">Pure ownership — nobody's promise to pay</div>
+      </div>
+
+      <div class="card cta-wave" data-slot="3" data-exit="up" data-anim="pop" data-sfx="kaching"
+           data-say="What is your move at three thousand six hundred fifty dollars? Comment BUY or WAIT right now!">
+        <div class="card-kicker">YOUR MOVE • VOTE IN COMMENTS</div>
+        <div class="card-title">BUY at $3,650 or WAIT for $3,400?</div>
+        <div class="card-desc">Comment BUY or WAIT — let's see who wins!</div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

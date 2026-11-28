@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="badge" content="GOLD MARKET TREND">
-  <meta name="subtitle" content="Watch the full 20-second data breakdown">
+  <meta name="subtitle" content="Watch the 20-second reserve shift breakdown">
   <title>Why Are Central Banks Buying Gold Now?</title>
   <style>
     * { box-sizing: border-box; }
@@ -11,66 +11,223 @@
       margin: 0; padding: 0;
       width: 1080px; height: 1920px;
       overflow: hidden;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #0F172A;
+    }
+    /* Remove any gray clipped box on active beats */
+    .m-beat-active, [data-say] {
+      background: transparent !important;
+      box-shadow: none !important;
     }
     section.scene {
-      padding: 110px 64px 250px 64px;
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      padding: 100px 64px 240px 64px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 36px;
+      gap: 30px;
     }
-    .kicker {
-      display: inline-block;
+    .s1 { background: linear-gradient(160deg, #FFFDF7 0%, #FEF3C7 100%) !important; color: #0F172A !important; }
+    .s2 { background: linear-gradient(165deg, #0F172A 0%, #1E293B 100%) !important; color: #F8FAFC !important; }
+    .s3 { background: linear-gradient(165deg, #FAF8F5 0%, #EDE9FE 100%) !important; color: #0F172A !important; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       align-self: flex-start;
       padding: 12px 26px;
       border-radius: 999px;
-      background: var(--ms-accent, #FF5A36);
+      background: linear-gradient(90deg, #B45309, #D97706);
       color: #FFFFFF;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      box-shadow: 0 8px 20px rgba(217,119,6,0.28);
+    }
+    .pill-dark {
+      background: linear-gradient(90deg, #F59E0B, #FBBF24);
+      color: #0F172A;
+    }
+    .glass-card {
+      background: #FFFFFF;
+      border: 2px solid rgba(217,119,6,0.25);
+      border-radius: 28px;
+      padding: 40px;
+      box-shadow: 0 18px 40px rgba(15,23,42,0.08);
+    }
+    .dark-card {
+      background: rgba(30,41,59,0.92);
+      border: 2px solid rgba(245,158,11,0.35);
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    }
+    .hero-num {
+      font-size: 122px;
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(90deg, #B45309, #F59E0B);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 8px 0 4px 0;
+    }
+    /* Scene 2 VS Bar */
+    .vs-track {
+      width: 100%;
+      height: 54px;
+      border-radius: 999px;
+      background: #1E3A8A;
+      overflow: hidden;
+      display: flex;
+      border: 2px solid rgba(255,255,255,0.15);
+    }
+    .vs-gold {
+      height: 100%;
+      width: 50%;
+      background: linear-gradient(90deg, #D97706, #FBBF24);
+      display: flex;
+      align-items: center;
+      padding-left: 22px;
       font-size: 26px;
       font-weight: 900;
-      letter-spacing: 1px;
-      text-transform: uppercase;
+      color: #0F172A;
     }
-    .hero-stat {
-      font-size: 118px;
-      font-weight: 900;
-      line-height: 1.05;
-      color: var(--ms-accent, #FF5A36);
-      margin-top: 8px;
+    /* Scene 2 Bar Chart */
+    .bar-wrap {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      height: 290px;
+      padding: 20px 16px 0 16px;
+      border-bottom: 3px solid rgba(148,163,184,0.35);
+      position: relative;
     }
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 140px;
+    }
+    .bar-val { font-size: 28px; font-weight: 900; color: #FBBF24; }
+    .bar-rect {
+      width: 96px;
+      height: 10px;
+      border-radius: 16px 16px 4px 4px;
+      background: linear-gradient(180deg, #FBBF24 0%, #B45309 100%);
+    }
+    .bar-rect.muted {
+      background: linear-gradient(180deg, #64748B 0%, #334155 100%);
+    }
+    .bar-lbl { font-size: 26px; font-weight: 800; color: #CBD5E1; margin-top: 8px; }
   </style>
 </head>
 <body>
-  <section class="scene" data-style="vibrant-pop" data-role="hook" data-dur="5.0">
-    <span class="kicker">GOLD RESERVE SURGE</span>
-    <div class="card" style="padding:46px;width:100%;">
-      <h1 class="card-title" style="font-size:66px;line-height:1.15;margin:0 0 22px 0;" data-hero="1" data-say="Why are central banks buying gold at record speed?">Why Are Central Banks Buying Gold Now?</h1>
-      <p class="card-desc" style="font-size:34px;line-height:1.4;margin:0;" data-say="Gold demand is reshaping global reserves while markets debate every price swing.">Gold demand is reshaping global reserves while markets debate every price swing.</p>
+  <!-- SCENE 1: KINETIC HOOK + DYNAMIC COUNTER + CENTRAL BANK GOLD FLOW SVG -->
+  <section class="scene s1" data-role="hook" data-dur="5.0">
+    <span class="pill">GOLD RESERVE SURGE</span>
+
+    <div class="glass-card">
+      <h1 style="font-size:62px;line-height:1.14;margin:0 0 18px 0;color:#0F172A;" data-hero="1" data-say="Why are central banks buying gold at record speed?">Why Are Central Banks Buying Gold Now?</h1>
+      <p style="font-size:32px;line-height:1.42;margin:0;color:#475569;font-weight:600;" data-say="Gold demand is reshaping global reserves while markets debate every price swing.">Gold demand is reshaping global reserves while markets debate every price swing.</p>
     </div>
-    <div class="card" style="padding:40px;width:100%;text-align:center;">
-      <div style="font-size:28px;font-weight:800;opacity:0.75;">CENTRAL BANK NET PURCHASES</div>
-      <div class="hero-stat" data-count-to="675" data-suffix=" Tons">675 Tons</div>
+
+    <div class="glass-card" style="text-align:center;padding:34px;">
+      <div style="font-size:24px;font-weight:900;letter-spacing:1.5px;color:#92400E;">CENTRAL BANK NET PURCHASES</div>
+      <div class="hero-num" data-count-to="675" data-count-delay="0.1" data-count-dur="1.5" data-suffix=" Tons">0 Tons</div>
+      <div style="font-size:24px;color:#64748B;font-weight:700;">Physical Bullion Added to Reserves</div>
+    </div>
+
+    <!-- Visual Storytelling SVG: Banks -> Gold Vault Flow -->
+    <div class="glass-card" style="padding:26px 32px;" data-reveal-at="1.6" data-reveal-dur="0.55">
+      <svg viewBox="0 0 840 170" width="100%" height="150">
+        <!-- Bank Nodes -->
+        <rect x="20" y="35" width="170" height="100" rx="18" fill="#FEF3C7" stroke="#D97706" stroke-width="4"/>
+        <text x="105" y="80" text-anchor="middle" font-size="24" font-weight="900" fill="#92400E">CENTRAL</text>
+        <text x="105" y="110" text-anchor="middle" font-size="24" font-weight="900" fill="#92400E">BANKS</text>
+
+        <!-- Animated Gold Flow Lines -->
+        <path d="M 195 85 C 310 25, 430 25, 555 85" fill="none" stroke="#F59E0B" stroke-width="8" stroke-linecap="round" data-svg-draw="1" data-draw-delay="1.8" data-draw-dur="1.4"/>
+        <path d="M 195 85 L 555 85" fill="none" stroke="#D97706" stroke-width="8" stroke-linecap="round" data-svg-draw="1" data-draw-delay="2.0" data-draw-dur="1.4"/>
+        <path d="M 195 85 C 310 145, 430 145, 555 85" fill="none" stroke="#B45309" stroke-width="8" stroke-linecap="round" data-svg-draw="1" data-draw-delay="2.2" data-draw-dur="1.4"/>
+
+        <!-- Gold Vault / Bullion Stack -->
+        <rect x="565" y="25" width="255" height="120" rx="22" fill="#0F172A" stroke="#F59E0B" stroke-width="4"/>
+        <rect x="605" y="52" width="75" height="28" rx="6" fill="#FBBF24"/>
+        <rect x="692" y="52" width="75" height="28" rx="6" fill="#F59E0B"/>
+        <rect x="648" y="88" width="85" height="30" rx="6" fill="#D97706"/>
+        <text x="692" y="138" text-anchor="middle" font-size="18" font-weight="900" fill="#FEF3C7">GOLD RESERVES</text>
+      </svg>
     </div>
   </section>
 
-  <section class="scene" data-style="data-dashboard" data-dur="5.5">
-    <span class="kicker">RESERVE SHIFT</span>
-    <div class="card" style="padding:42px;width:100%;">
-      <h2 class="card-title" style="font-size:52px;line-height:1.2;margin:0 0 24px 0;" data-hero="1" data-say="Gold versus cash reserves: central banks keep tilting toward physical bullion.">Gold vs Cash Reserves Shift</h2>
-      <ms-vs-meter left="Gold Bullion" right="Cash Reserves" left-pct="74"></ms-vs-meter>
+  <!-- SCENE 2: SPLIT COMPARISON + ANIMATED BAR CHART -->
+  <section class="scene s2" data-dur="5.5">
+    <span class="pill pill-dark">RESERVE SHIFT</span>
+
+    <div class="dark-card">
+      <h2 style="font-size:48px;line-height:1.18;margin:0 0 24px 0;color:#FFFFFF;" data-hero="1" data-say="Gold versus cash reserves: central banks keep tilting toward physical bullion.">Gold vs Cash Reserves Shift</h2>
+      <div style="display:flex;justify-content:space-between;font-size:26px;font-weight:800;margin-bottom:12px;">
+        <span style="color:#FBBF24;">Gold Bullion</span>
+        <span style="color:#93C5FD;">Cash Reserves</span>
+      </div>
+      <div class="vs-track">
+        <div class="vs-gold" data-vs-target="74" data-vs-delay="0.2" data-vs-dur="1.2">
+          <span data-count-to="74" data-count-delay="0.2" data-count-dur="1.2" data-suffix="%">50%</span>
+        </div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:flex-end;padding-right:22px;font-size:26px;font-weight:900;color:#DBEAFE;">26%</div>
+      </div>
     </div>
-    <div class="card" style="padding:38px;width:100%;">
-      <div style="font-size:30px;font-weight:900;margin-bottom:14px;">Annual Demand Trend</div>
-      <div data-chart="bar" data-values="42,68,94" data-labels="2024,2025,2026"></div>
+
+    <div class="dark-card">
+      <div style="font-size:30px;font-weight:900;color:#F8FAFC;margin-bottom:8px;">Annual Demand Trend</div>
+      <div class="bar-wrap">
+        <div class="bar-col">
+          <div class="bar-val" data-reveal-at="0.4" data-reveal-dur="0.4">+42%</div>
+          <div class="bar-rect muted" data-bar-h="105" data-bar-delay="0.25" data-bar-dur="0.8"></div>
+          <div class="bar-lbl">2024</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-val" data-reveal-at="0.7" data-reveal-dur="0.4">+68%</div>
+          <div class="bar-rect muted" data-bar-h="175" data-bar-delay="0.55" data-bar-dur="0.8"></div>
+          <div class="bar-lbl">2025</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-val" data-reveal-at="1.0" data-reveal-dur="0.4" style="font-size:34px;">+94%</div>
+          <div class="bar-rect" data-bar-h="245" data-bar-delay="0.85" data-bar-dur="0.9"></div>
+          <div class="bar-lbl" style="color:#FBBF24;">2026</div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="scene" data-style="pastel-premium" data-dur="4.5">
-    <span class="kicker">KEY TAKEAWAY</span>
-    <div class="card" style="padding:48px;width:100%;">
-      <h2 class="card-title" style="font-size:58px;line-height:1.2;margin:0 0 22px 0;" data-hero="1" data-say="Reserve diversification builds long-term stability.">Reserve Diversification Trend</h2>
-      <p class="card-desc" style="font-size:36px;line-height:1.45;margin:0;" data-say="Follow the data trend before chasing short-term market noise.">Follow the data trend before chasing short-term market noise.</p>
+  <!-- SCENE 3: MINIMALIST INFOGRAPHIC (DONUT CHART) + CLEAR TAKEAWAY -->
+  <section class="scene s3" data-dur="4.5">
+    <span class="pill">KEY TAKEAWAY</span>
+
+    <div class="glass-card" style="display:flex;align-items:center;gap:36px;">
+      <svg viewBox="0 0 220 220" width="210" height="210" style="flex-shrink:0;">
+        <circle cx="110" cy="110" r="84" fill="none" stroke="#E2E8F0" stroke-width="24"/>
+        <circle cx="110" cy="110" r="84" fill="none" stroke="#D97706" stroke-width="24"
+                stroke-linecap="round" transform="rotate(-90 110 110)"
+                data-svg-draw="1" data-draw-delay="0.15" data-draw-dur="1.5"/>
+        <text x="110" y="106" text-anchor="middle" font-size="38" font-weight="900" fill="#0F172A">GOLD</text>
+        <text x="110" y="138" text-anchor="middle" font-size="22" font-weight="800" fill="#B45309">STABILITY</text>
+      </svg>
+      <div>
+        <h2 style="font-size:48px;line-height:1.18;margin:0 0 14px 0;color:#0F172A;" data-hero="1" data-say="Reserve diversification builds long-term stability.">Reserve Diversification Trend</h2>
+        <div style="font-size:26px;color:#64748B;font-weight:700;">Hedging Currency & Inflation Risk</div>
+      </div>
+    </div>
+
+    <div class="glass-card" style="background:#0F172A;border-color:#F59E0B;" data-reveal-at="1.4" data-reveal-dur="0.55">
+      <div style="font-size:22px;font-weight:900;letter-spacing:1.4px;color:#FBBF24;margin-bottom:12px;">BOTTOM LINE</div>
+      <p style="font-size:36px;line-height:1.4;margin:0;color:#FFFFFF;font-weight:700;" data-say="Follow the data trend before chasing short-term market noise.">Follow the data trend before chasing short-term market noise.</p>
     </div>
   </section>
 </body>

@@ -1,0 +1,7 @@
+.ms-word { display: inline; font-variation-settings: "wght" 500; }
+.ms-word.is-spoken { color: inherit; opacity: 1; }
+.ms-word.is-active-word { color: var(--ms-accent, #FF5A36); font-variation-settings: "wght" 850; font-weight: 900; }
+.ms-word.is-num-highlight {
+  padding: 0 8px; border-radius: 10px;
+  background: linear-gradient(120deg, rgba(250, 204, 21, 0.35), rgba(255, 90, 54, 0.22));
+}

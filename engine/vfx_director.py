@@ -42,7 +42,7 @@ def select_vfx_recipe(scene_text: str, tier: str = "lite") -> str:
         if re.search(pat, txt, flags=re.I):
             base = recipe
             break
-    extras = ["motiondna", "transition"]
+    extras = ["motiondna", "transition", "wordsync", "camera"]
     if "data-chart=" in txt or "data-count-to=" in txt:
         extras.append("charts")
     return ",".join(dict.fromkeys(base.split(",") + extras))
@@ -106,6 +106,8 @@ def inject_vfx_into_html(html: str, tier: str = "lite", brand_dna: dict | None =
 
         return open_tag + inner + close_tag
 
+    from engine.widgets_kit import expand_motion_widgets
+    html = expand_motion_widgets(html)
     out = re.sub(r"(<section\b[^>]*>)([\s\S]*?)(</section>)", _enhance_section, html, flags=re.I)
 
     if 'name="motion:vfx_tier"' not in out and "</head>" in out:
@@ -115,7 +117,7 @@ def inject_vfx_into_html(html: str, tier: str = "lite", brand_dna: dict | None =
     css_parts = []
     js_parts = []
 
-    for css_name in ("depth_light.css", "transitions.css"):
+    for css_name in ("depth_light.css", "transitions.css", "word_sync.css"):
         cp = vfx_dir / css_name
         if cp.is_file():
             css_parts.append(cp.read_text(encoding="utf-8"))
@@ -131,6 +133,8 @@ def inject_vfx_into_html(html: str, tier: str = "lite", brand_dna: dict | None =
             "motion_dna_runtime.js",
             "transitions.js",
             "charts_engine.js",
+            "word_sync.js",
+            "virtual_camera.js",
         ):
             jp = vfx_dir / js_name
             if jp.is_file():

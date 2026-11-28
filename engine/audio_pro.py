@@ -13,9 +13,21 @@ Balanced Reels/Shorts audio engine:
 import os
 import re
 import subprocess
-import numpy as np
-import soundfile as sf
-import sfx
+try:
+    import numpy as np
+except ImportError:
+    np = None
+try:
+    import soundfile as sf
+except ImportError:
+    sf = None
+try:
+    import sfx
+except ImportError:
+    try:
+        from engine import sfx
+    except ImportError:
+        sfx = None
 
 SR = sfx.SR  # 48000 Hz
 
@@ -290,3 +302,23 @@ def mix_sfx_and_master(
             os.remove(raw_mix)
 
     return mixed_count
+
+# === EP103_AUTODUCK_AND_COMPACT ===
+def mix_background_music_autoduck(voice_wav, music_path, out_wav, duck_db: float = -16.0, target_lufs: float = -14.0) -> dict:
+    import shutil, subprocess
+    from pathlib import Path
+    v_p, o_p = Path(voice_wav), Path(out_wav)
+    m_p = Path(music_path) if music_path else None
+    o_p.parent.mkdir(parents=True, exist_ok=True)
+    if not v_p.is_file(): return {"status": "missing_voice", "path": str(v_p)}
+    ff = shutil.which("ffmpeg")
+    if not ff or not m_p or not m_p.is_file():
+        if v_p.resolve() != o_p.resolve(): shutil.copy2(v_p, o_p)
+        return {"status": "fallback_voice_only", "path": str(o_p)}
+    vol = max(0.05, min(0.45, 10 ** (duck_db / 20.0)))
+    fc = f"[1:a]aloop=loop=-1:size=2e+09,volume={vol:.3f}[bg];[bg][0:a]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=240[duck];[0:a][duck]amix=inputs=2:duration=first,loudnorm=I={target_lufs}:TP=-1.5:LRA=11[out]"
+    res = subprocess.run([ff, "-y", "-loglevel", "error", "-i", str(v_p), "-i", str(m_p), "-filter_complex", fc, "-map", "[out]", str(o_p)], capture_output=True, text=True)
+    if res.returncode != 0 or not o_p.is_file():
+        if v_p.resolve() != o_p.resolve(): shutil.copy2(v_p, o_p)
+        return {"status": "fallback_ffmpeg_error", "path": str(o_p)}
+    return {"status": "mixed_autoduck", "path": str(o_p), "duck_db": duck_db, "lufs": target_lufs}

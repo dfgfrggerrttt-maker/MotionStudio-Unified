@@ -3,6 +3,10 @@ name: Render Ready HTML (All Channels & Bot)
 on:
   workflow_dispatch:
     inputs:
+      draft:
+        description: "Fast Draft Mode (540x960 @ 15fps) true/false"
+        required: false
+        default: "false"
       channel:
         description: "Channel profile"
         required: true

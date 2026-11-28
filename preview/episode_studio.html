@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MotionStudio Mobile Episode Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:14px;background:#F4F5F7;color:#0F172A;font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:12px}
+.bar{width:100%;max-width:520px;background:#FFF;border-radius:18px;padding:12px;box-shadow:0 8px 24px rgba(15,23,42,.08);display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}button,select,input[type=file]{padding:8px 12px;border-radius:10px;border:1px solid #CBD5E1;background:#FFF;font-weight:700;font-size:14px}
+button.pri{background:#FF5A36;color:#FFF;border-color:#FF5A36}input[type=range]{flex:1;accent-color:#FF5A36}
+.stage{position:relative;width:324px;height:576px;background:#FFF;border-radius:22px;overflow:hidden;border:3px solid #0F172A}
+iframe{width:1080px;height:1920px;border:0;transform:scale(.3);transform-origin:top left;pointer-events:none}
+.safe{position:absolute;inset:0;pointer-events:none;display:none}.safe.on{display:block}
+.sb{position:absolute;left:0;right:0;bottom:0;height:66px;background:rgba(239,68,68,.24);border-top:2px dashed #DC2626;color:#991B1B;font-size:11px;font-weight:800;padding:4px 8px}
+.sr{position:absolute;top:80px;right:0;bottom:66px;width:36px;background:rgba(239,68,68,.24);border-left:2px dashed #DC2626}
+</style></head><body>
+<div class="bar"><div style="font-weight:900;font-size:16px">🎬 معاين الحلقات التفاعلي على الهاتف (Episode Studio)</div>
+<div class="row"><input type="file" id="fp" accept=".html"><button id="sbBtn">مناطق أمان TikTok/Reels</button></div>
+<div class="row"><button class="pri" id="pl">▶ تشغيل</button><input type="range" id="sc" min="0" max="45" step="0.05" value="0"><span id="tl" style="font-weight:800;min-width:52px">0.00s</span></div>
+<div class="row"><label style="font-size:13px;font-weight:700">تبديل الأسلوب:</label><select id="st"><option value="">-- الافتراضي --</option><option value="pastel-premium">pastel-premium</option><option value="vibrant-pop">vibrant-pop</option><option value="gradient-glass">gradient-glass</option><option value="data-dashboard">data-dashboard</option><option value="split-cards">split-cards</option><option value="timeline-cards">timeline-cards</option><option value="soft-3d-clay">soft-3d-clay</option></select></div></div>
+<div class="stage"><iframe id="fr"></iframe><div class="safe" id="sf"><div class="sr"></div><div class="sb">منطقة أزرار المنصة (220px أسفل / 120px يمين)</div></div></div>
+<script>
+const fr=document.getElementById("fr"),sc=document.getElementById("sc"),tl=document.getElementById("tl"),pl=document.getElementById("pl"),sf=document.getElementById("sf"),st=document.getElementById("st");
+let run=false,tm=null;
+function seek(t){const v=parseFloat(t)||0;tl.textContent=v.toFixed(2)+"s";try{const w=fr.contentWindow;if(w&&w.__mSeek)w.__mSeek(v);else if(w&&w.setRenderTime)w.setRenderTime(v);else if(w&&w.MSVFX)w.MSVFX.seek(v,45);}catch(_){}}
+document.getElementById("fp").onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{fr.srcdoc=String(r.result||"");setTimeout(()=>seek(0),250);};r.readAsText(f,"utf-8");};
+sc.oninput=()=>seek(sc.value);
+pl.onclick=()=>{run=!run;pl.textContent=run?"⏸ إيقاف":"▶ تشغيل";if(run)tm=setInterval(()=>{let n=parseFloat(sc.value)+0.05;if(n>45)n=0;sc.value=n.toFixed(2);seek(n);},50);else clearInterval(tm);};
+document.getElementById("sbBtn").onclick=()=>sf.classList.toggle("on");
+st.onchange=()=>{if(!st.value)return;try{fr.contentDocument.querySelectorAll("section.scene").forEach(s=>s.setAttribute("data-style",st.value));seek(sc.value);}catch(_){}};
+</script></body></html>

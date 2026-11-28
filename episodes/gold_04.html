@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0">
+<title>3 Ways to Spot Fake Gold in 10 Seconds</title>
+<link rel="stylesheet" href="../assets/motion_kit.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: #0B1120; color: #F8FAFC;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+  [data-say], [data-say].m-beat-active { outline: none !important; box-shadow: none !important; }
+
+  /* FORCE SCENE 1 COVER TO BE 100% VISIBLE AT FRAME 0.00s (FIXES BLACK THUMBNAIL) */
+  #s1 .cover-lock {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+
+  /* BASE SCENE: BALANCED VERTICAL STACK (NO HUGE DEAD GAPS) */
+  .scene {
+    position: absolute; inset: 0; width: 1080px; height: 1920px;
+    padding: 130px 130px 245px 75px;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    gap: 38px;
+    overflow: hidden;
+  }
+
+  /* === 5 DIVERSE BACKGROUNDS & THEMES === */
+  .bg-navy    { background: radial-gradient(circle at 50% 20%, #1E293B 0%, #0B1120 75%); color: #F8FAFC; }
+  .bg-ivory   { background: linear-gradient(180deg, #FAF7F0 0%, #EFE9DC 100%); color: #0F172A; }
+  .bg-emerald { background: radial-gradient(circle at 50% 25%, #0D4A38 0%, #05221A 78%); color: #F8FAFC; }
+  .bg-gold    { background: linear-gradient(160deg, #FACC15 0%, #EAB308 55%, #CA8A04 100%); color: #0B1120; }
+
+  .badge-gold {
+    display: inline-block; align-self: flex-start;
+    background: rgba(250,204,21,0.15); border: 2px solid #FACC15;
+    color: #FACC15; font-size: 26px; font-weight: 800;
+    letter-spacing: 3px; padding: 10px 24px; border-radius: 999px; text-transform: uppercase;
+  }
+  .badge-dark {
+    display: inline-block; align-self: flex-start;
+    background: #0F172A; color: #FACC15; font-size: 26px; font-weight: 800;
+    letter-spacing: 3px; padding: 10px 24px; border-radius: 999px; text-transform: uppercase;
+  }
+
+  .title-lg { font-size: 76px; font-weight: 900; line-height: 1.08; margin-top: 14px; }
+  .title-md { font-size: 66px; font-weight: 900; line-height: 1.12; margin-top: 14px; }
+  .gold  { color: #FACC15; }
+  .amber { color: #B45309; }
+  .green { color: #34D399; }
+  .red   { color: #DC2626; }
+
+  /* COMPACT VISUAL STAGES */
+  .stage-dark {
+    position: relative; height: 390px; border-radius: 28px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 50%, rgba(250,204,21,0.16) 0%, rgba(15,23,42,0.55) 75%);
+    border: 2px solid rgba(250,204,21,0.38);
+  }
+  .stage-light {
+    height: 360px; border-radius: 28px;
+    display: flex; align-items: center; justify-content: center;
+    background: #FFFFFF; border: 2px solid #E2DDD0;
+    box-shadow: 0 16px 40px rgba(15,23,42,0.08);
+  }
+  .sheen {
+    position: absolute; inset: 0; width: 42%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.24), transparent);
+    animation: mkSheen 3s ease-in-out infinite; pointer-events: none;
+  }
+  @keyframes magnetMove {
+    0%, 100% { transform: translateX(0px) rotate(-5deg); }
+    50% { transform: translateX(18px) rotate(-1deg); }
+  }
+  .anim-magnet { animation: magnetMove 2.2s ease-in-out infinite; }
+
+  /* SEQUENTIAL BEAT CARDS (TIGHT, COHESIVE SPACING) */
+  .beat-stack { display: flex; flex-direction: column; gap: 22px; }
+  .beat-dark {
+    background: rgba(15,23,42,0.88); border-left: 8px solid #FACC15;
+    border-radius: 0 20px 20px 0; padding: 26px 32px;
+    font-size: 36px; line-height: 1.35; font-weight: 600; color: #E2E8F0;
+  }
+  .beat-light {
+    background: #FFFFFF; border-left: 10px solid #D97706;
+    border-radius: 0 20px 20px 0; padding: 26px 32px;
+    font-size: 36px; line-height: 1.35; font-weight: 700; color: #1E293B;
+    box-shadow: 0 12px 30px rgba(15,23,42,0.07);
+  }
+  .beat-emerald {
+    background: rgba(6, 40, 30, 0.92); border: 1.5px solid rgba(250,204,21,0.4);
+    border-radius: 20px; padding: 26px 32px;
+    font-size: 35px; line-height: 1.35; font-weight: 600; color: #ECFDF5;
+  }
+
+  /* ANIMATED DENSITY CHART */
+  .chart-box {
+    background: rgba(4, 24, 18, 0.85); border: 2px solid rgba(250,204,21,0.35);
+    border-radius: 24px; padding: 32px 34px;
+    display: flex; flex-direction: column; gap: 26px;
+  }
+  .bar-head { display: flex; justify-content: space-between; font-size: 32px; font-weight: 800; margin-bottom: 10px; }
+  .bar-track { width: 100%; height: 30px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
+  .bar-gold { height: 100%; background: linear-gradient(90deg, #D97706, #FACC15, #FEF08A); border-radius: 999px; }
+  .bar-dim  { height: 100%; background: linear-gradient(90deg, #64748B, #94A3B8); border-radius: 999px; }
+
+  /* SCENE 4: HIGH-CONTRAST SPLIT-SCREEN */
+  .split-scene { padding: 0; gap: 0; justify-content: flex-start; }
+  .split-top {
+    height: 50%; padding: 120px 130px 45px 75px;
+    background: linear-gradient(160deg, #0F172A 0%, #1E293B 100%);
+    border-bottom: 6px solid #FACC15;
+    display: flex; flex-direction: column; justify-content: center; gap: 24px;
+  }
+  .split-bot {
+    height: 50%; padding: 55px 130px 245px 75px;
+    background: linear-gradient(160deg, #FFFBEB 0%, #FEF3C7 100%);
+    color: #0F172A;
+    display: flex; flex-direction: column; justify-content: center; gap: 24px;
+  }
+  .split-title { font-size: 62px; font-weight: 900; line-height: 1.05; }
+  .streak-bar { height: 18px; width: 88%; border-radius: 999px; }
+
+  /* SCENE 5: BOLD GOLD POSTER CLIMAX */
+  .check-row {
+    display: flex; align-items: center; gap: 22px;
+    background: #0B1120; color: #FFFFFF;
+    border-radius: 20px; padding: 24px 30px;
+    font-size: 35px; font-weight: 800;
+    box-shadow: 0 14px 32px rgba(0,0,0,0.22);
+  }
+  .check-num {
+    width: 60px; height: 60px; border-radius: 14px; flex-shrink: 0;
+    background: #FACC15; color: #0B1120;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 34px; font-weight: 900;
+  }
+  .cta-pill {
+    background: #FFFFFF; color: #0B1120; border: 4px solid #0B1120;
+    border-radius: 22px; padding: 28px 32px; text-align: center;
+    font-size: 36px; font-weight: 900; line-height: 1.3;
+  }
+</style>
+</head>
+<body>
+
+  <!-- SCENE 1: ROYAL NAVY COVER (100% VISIBLE AT FRAME 0.00s FOR THUMBNAIL) -->
+  <section class="scene bg-navy" id="s1">
+    <div class="cover-lock">
+      <div class="badge-gold">10-SECOND GOLD CHECK</div>
+      <h1 class="title-lg">Real or <span class="gold">Fake</span> Gold?</h1>
+    </div>
+
+    <div class="stage-dark cover-lock">
+      <div class="sheen"></div>
+      <svg class="mk-hover" width="350" height="270" viewBox="0 0 380 300">
+        <defs>
+          <linearGradient id="gTop" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FEF9C3"/>
+            <stop offset="50%" stop-color="#FACC15"/>
+            <stop offset="100%" stop-color="#D97706"/>
+          </linearGradient>
+          <linearGradient id="gSide" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#B45309"/>
+            <stop offset="100%" stop-color="#78350F"/>
+          </linearGradient>
+        </defs>
+        <polygon points="85,65 295,65 335,200 45,200" fill="url(#gTop)" stroke="#FEF08A" stroke-width="4"/>
+        <polygon points="45,200 335,200 315,246 65,246" fill="url(#gSide)" stroke="#F59E0B" stroke-width="3"/>
+        <text x="190" y="132" text-anchor="middle" fill="#451A03" font-size="32" font-weight="900" letter-spacing="3">FINE GOLD</text>
+        <text x="190" y="176" text-anchor="middle" fill="#0B1120" font-size="44" font-weight="900">999.9</text>
+      </svg>
+    </div>
+
+    <div class="beat-stack">
+      <div class="beat-dark" data-sfx="impact" data-anim="bottom" data-say="Before you spend a single dollar on gold, learn how pros spot a clever fake in ten seconds.">
+        Pros spot fake gold in <span class="gold">10 seconds</span> — no lab required.
+      </div>
+      <div class="beat-dark" data-sfx="pop" data-anim="bottom" data-say="Simple everyday physics exposes fake metal almost instantly.">
+        Simple everyday physics exposes <span class="gold">counterfeit metal</span> fast.
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 2: WARM IVORY EDITORIAL (BRIGHT CONTRAST — MAGNET TEST) -->
+  <section class="scene bg-ivory" id="s2">
+    <div data-hero="1">
+      <div class="badge-dark">MAGNETIC RESPONSE</div>
+      <h2 class="title-md">Watch How It <span class="amber">Reacts</span></h2>
+    </div>
+
+    <div class="stage-light" data-hero="1">
+      <svg width="440" height="240" viewBox="0 0 460 260">
+        <g class="anim-magnet">
+          <path d="M60,60 L155,60 A70,70 0 0,1 155,200 L60,200 L60,160 L150,160 A30,30 0 0,0 150,100 L60,100 Z" fill="#DC2626" stroke="#991B1B" stroke-width="4"/>
+          <rect x="55" y="60" width="32" height="40" fill="#CBD5E1"/>
+          <rect x="55" y="160" width="32" height="40" fill="#CBD5E1"/>
+        </g>
+        <line x1="250" y1="105" x2="288" y2="105" stroke="#D97706" stroke-width="6" stroke-linecap="round"/>
+        <line x1="250" y1="130" x2="296" y2="130" stroke="#D97706" stroke-width="6" stroke-linecap="round"/>
+        <line x1="250" y1="155" x2="288" y2="155" stroke="#D97706" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="362" cy="130" r="54" fill="none" stroke="#D97706" stroke-width="22"/>
+        <circle cx="362" cy="130" r="54" fill="none" stroke="#FACC15" stroke-width="6"/>
+      </svg>
+    </div>
+
+    <div class="beat-stack">
+      <div class="beat-light" data-sfx="whoosh" data-anim="right" data-say="Bring a strong household magnet right next to the surface of your ring or bar.">
+        Hold a strong magnet right next to your <span class="amber">ring or bar</span>.
+      </div>
+      <div class="beat-light" data-sfx="impact" data-anim="right" data-say="Genuine gold is never magnetic. Even a slight pull means it is fake or plated.">
+        Real gold <span class="amber">never pulls</span> — any tug means fake or plated.
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 3: DEEP EMERALD VAULT (ANIMATED DENSITY CHART) -->
+  <section class="scene bg-emerald" id="s3">
+    <div data-hero="1">
+      <div class="badge-gold">DENSITY &amp; WEIGHT</div>
+      <h2 class="title-md">Why Real Gold <span class="gold">Sinks</span> Fast</h2>
+    </div>
+
+    <div class="chart-box" data-hero="1">
+      <div>
+        <div class="bar-head"><span>Pure 24K Gold</span><span class="gold" data-count="19.3" data-suffix=" g/cm³">19.3 g/cm³</span></div>
+        <div class="bar-track"><div class="bar-gold mk-bar" style="width:100%;"></div></div>
+      </div>
+      <div>
+        <div class="bar-head"><span>Fake Brass</span><span>8.5 g/cm³</span></div>
+        <div class="bar-track"><div class="bar-dim mk-bar mk-d2" style="width:44%;"></div></div>
+      </div>
+      <div>
+        <div class="bar-head"><span>Plated Iron</span><span>7.9 g/cm³</span></div>
+        <div class="bar-track"><div class="bar-dim mk-bar mk-d3" style="width:41%;"></div></div>
+      </div>
+    </div>
+
+    <div class="beat-stack">
+      <div class="beat-emerald" data-sfx="pop" data-anim="bottom" data-say="Pure gold has a massive density of nineteen point three grams per cubic centimeter.">
+        At <span class="gold">19.3 g/cm³</span>, gold is over twice as dense as brass.
+      </div>
+      <div class="beat-emerald" data-sfx="whoosh" data-anim="bottom" data-say="Drop it in a glass of water: real gold plunges straight to the bottom instantly.">
+        Drop it in water — real gold <span class="gold">sinks straight down</span> instantly.
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 4: HIGH-CONTRAST SPLIT-SCREEN (CERAMIC STREAK) -->
+  <section class="scene split-scene" id="s4">
+    <div class="split-top">
+      <div class="badge-gold" data-hero="1">CERAMIC STREAK TEST</div>
+      <div class="split-title green" data-sfx="impact" data-anim="right" data-say="Next, drag the edge lightly across unglazed white ceramic. Real gold always leaves a bright golden streak.">
+        GOLDEN MARK ✓
+      </div>
+      <div class="streak-bar mk-bar" style="background:linear-gradient(90deg,#D97706,#FACC15,#FEF08A);"></div>
+      <div style="font-size:35px;color:#E2E8F0;font-weight:600;">Leaves a clean <span class="gold">golden line</span> on unglazed tile.</div>
+    </div>
+
+    <div class="split-bot">
+      <div class="split-title red" data-sfx="impact" data-anim="left" data-say="If a dark black smudge appears instead, walk away immediately because that piece is counterfeit.">
+        BLACK SMUDGE ✕
+      </div>
+      <div class="streak-bar mk-bar mk-d2" style="background:linear-gradient(90deg,#1E293B,#475569,#0F172A);"></div>
+      <div style="font-size:35px;color:#1E293B;font-weight:700;">A <span class="red">dark black mark</span> exposes counterfeit metal immediately.</div>
+    </div>
+  </section>
+
+  <!-- SCENE 5: BOLD GOLDEN POSTER (STAGGERED CLIMAX & CTA) -->
+  <section class="scene bg-gold" id="s5">
+    <div data-hero="1">
+      <div class="badge-dark">SAVE THIS CHECKLIST</div>
+      <h2 class="title-md">3 Signs of Real Gold</h2>
+    </div>
+
+    <div class="beat-stack">
+      <div class="check-row" data-sfx="pop" data-anim="right" data-say="Remember these three signs: zero magnetic pull.">
+        <span class="check-num">1</span><span>Zero Magnetic Pull</span>
+      </div>
+      <div class="check-row" data-sfx="pop" data-anim="right" data-say="Instant sink in water from its heavy density.">
+        <span class="check-num">2</span><span>Sinks Instantly (19.3 g/cm³)</span>
+      </div>
+      <div class="check-row" data-sfx="pop" data-anim="right" data-say="And a clean golden streak on unglazed ceramic.">
+        <span class="check-num">3</span><span>Clean Golden Ceramic Streak</span>
+      </div>
+    </div>
+
+    <div class="cta-pill" data-sfx="kaching" data-anim="pop" data-say="Have you ever tested your gold at home? Comment yes or no below, and follow Gold Vault Facts.">
+      Have you tested your gold at home? 👇<br>Comment YES or NO &amp; Follow!
+    </div>
+  </section>
+
+</body>
+</html>

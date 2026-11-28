@@ -1,0 +1,342 @@
+{
+  "episode": "ep03",
+  "title": "Debt & Interest: How $100 Turns Into an Unpayable Trap",
+  "scenes": [
+    {
+      "id": 0,
+      "chapter": "CHAPTER 1 • BACK TO THE $100 ROOM",
+      "mode": "intro",
+      "arena_label": "SETUP • 60 PLAYERS • $100 EACH • $6,000 TOTAL CASH",
+      "beats": [
+        {
+          "say": "Welcome back to SimLogic. In Episode One, sixty players entered a room with one hundred dollars each — six thousand dollars of total cash — and a strict zero-dollar wall.",
+          "caption": "60 players start with <g>$100 each</g> (<c>$6,000</c> total cash) and a <y>$0 wall</y>."
+        },
+        {
+          "say": "Once a player hit zero dollars in that room, they were locked out of risking more cash, while total money in the room stayed fixed at six thousand dollars.",
+          "caption": "At <y>$0</y>, losses stopped — and total cash stayed at <c>$6,000</c>."
+        },
+        {
+          "say": "Now ask a question that drives almost every modern economy: what happens if we knock down the zero-dollar wall and let players borrow money to keep trading?",
+          "caption": "What happens if players can <y>borrow below $0</y> to keep playing?"
+        },
+        {
+          "say": "Intuition says credit helps everyone: losers get a second chance, winners keep trading, and the room stays active longer. Let us test that with pure math.",
+          "caption": "Intuition: credit gives a <g>second chance</g> and keeps trading alive."
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "chapter": "CHAPTER 1 • CASH VS. DEBT MECHANICS",
+      "mode": "mechanics",
+      "arena_label": "THE MECHANICS • NEGATIVE BALANCES & INTEREST",
+      "beats": [
+        {
+          "say": "Before we run the room, let us separate two numbers that people often confuse: actual cash in circulation and total debt owed.",
+          "caption": "Separate <g>cash in circulation</g> from <r>total debt owed</r>."
+        },
+        {
+          "say": "When a player borrows one hundred dollars, a positive balance appears for the lender or trade, and a minus-one-hundred-dollar debt appears on the borrower's ledger.",
+          "caption": "Borrowing creates a <r>negative balance</r> that must be repaid."
+        },
+        {
+          "say": "If interest is zero percent, a player only has to earn back the exact principal they borrowed.",
+          "caption": "At <g>0% interest</g>, you only owe the original borrowed amount."
+        },
+        {
+          "say": "The moment interest is charged every cycle on negative balances, debt grows exponentially while cash in the room does not magically multiply by the same rate.",
+          "caption": "Compounding <r>interest</r> grows debt faster than cash."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "chapter": "CHAPTER 2 • EXPERIMENT 1: 0% ZERO-INTEREST CREDIT",
+      "mode": "zero_int_intro",
+      "arena_label": "EXPERIMENT 1 • BORROW DOWN TO -$200 AT 0% INTEREST",
+      "beats": [
+        {
+          "say": "In Experiment One, we keep all sixty players starting at one hundred dollars and allow balances to dip down to minus two hundred dollars.",
+          "caption": "Allow balances down to <y>-$200</y> with <g>0% interest</g>."
+        },
+        {
+          "say": "Crucially, there is zero interest on negative balances. A player who drops to minus one hundred dollars simply owes one hundred dollars — no penalty fee per round.",
+          "caption": "Zero interest: owing <y>-$100</y> stays <y>-$100</y> per round."
+        },
+        {
+          "say": "This tests pure credit without compounding interest. Does allowing moderate borrowing keep more players solvent and active?",
+          "caption": "Does <g>0% credit</g> keep the room healthier for longer?"
+        },
+        {
+          "say": "Let us run eighty rounds and watch the sixty player tiles and the cash-versus-debt bars.",
+          "caption": "Run <c>80 rounds</c> and watch cash vs. debt."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "chapter": "CHAPTER 2 • 0% CREDIT RESULTS",
+      "mode": "zero_int_run",
+      "arena_label": "EXPERIMENT 1 • 0% INTEREST (80 ROUNDS)",
+      "beats": [
+        {
+          "say": "Watch the green and cyan tiles across the room as trades happen round after round. Even when a few players dip below zero, the room stays calm.",
+          "caption": "Most players stay in <g>positive territory</g> across 80 rounds."
+        },
+        {
+          "say": "By round eighty, total debt in the room is only one hundred twenty dollars, while fifty-six out of sixty players remain at or above zero.",
+          "caption": "Total debt stays small (<y>$120</y>) with <g>56 of 60</g> non-negative."
+        },
+        {
+          "say": "Because there is no interest snowballing in the background, a player who slips into debt still has a realistic shot at climbing back into the green.",
+          "caption": "Without interest, <g>recovery stays possible</g>."
+        },
+        {
+          "say": "So zero-interest credit is manageable. Now let us see what changes when interest enters the room.",
+          "caption": "Next: what happens when <r>interest</r> starts compounding?"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "chapter": "CHAPTER 3 • EXPERIMENT 2: THE 8.5% DEBT TRAP",
+      "mode": "debt10_intro",
+      "arena_label": "EXPERIMENT 2 • COMPOUNDING INTEREST ON DEBT",
+      "beats": [
+        {
+          "say": "Now we introduce Experiment Two. Players can borrow deeper to stay in the game, and every round after round twelve, negative balances accrue interest.",
+          "caption": "Negative balances <r>accrue interest</r> round after round."
+        },
+        {
+          "say": "Here is the subtle trap: the room starts with six thousand dollars of total cash, but interest is calculated on debt balances every cycle.",
+          "caption": "Room starts with <c>$6,000</c> cash — debt compounds on top."
+        },
+        {
+          "say": "If enough players go into debt, their interest charges pile up even when they are not making risky trades.",
+          "caption": "Debtors pay <r>ongoing interest</r> just for staying below zero."
+        },
+        {
+          "say": "Let us watch what happens to total room debt over eighty rounds.",
+          "caption": "Watch <r>total debt</r> climb against the <c>$6,000</c> cash base."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "chapter": "CHAPTER 3 • DEBT OVERTAKES THE CASH POOL",
+      "mode": "debt10_run",
+      "arena_label": "EXPERIMENT 2 • DEBT CROSSES TOTAL CASH",
+      "beats": [
+        {
+          "say": "In the early rounds, debt looks small and harmless — just a few hundred dollars across a handful of players.",
+          "caption": "Early on, room debt looks <y>small and harmless</y>."
+        },
+        {
+          "say": "Then the compounding curve bends upward. By round eighty, total debt reaches fourteen thousand ninety-three dollars — more than double the cash in the room.",
+          "caption": "By round 80, debt hits <r>$14,093</r> vs. <c>$6,401</c> cash."
+        },
+        {
+          "say": "Notice the math paradox: aggregate debt exceeds the total cash pool in the room, and eighteen players are stuck below zero.",
+          "caption": "Total debt <r>exceeds room cash</r> with <r>18 players</r> in debt."
+        },
+        {
+          "say": "When total debt outgrows the available cash pool, the room cannot clear all its debts simultaneously without wiping out balances.",
+          "caption": "Debt outgrows cash — creating a <r>structural debt trap</r>."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "chapter": "CHAPTER 4 • HIGH INTEREST & WEALTH SKEW",
+      "mode": "debt20_intro",
+      "arena_label": "EXPERIMENT 3 • HIGHER INTEREST (14% / CYCLE)",
+      "beats": [
+        {
+          "say": "What if interest pressure is even steeper, and players with larger balances press their advantage in trades?",
+          "caption": "Test <r>steeper interest</r> and stronger advantage for larger balances."
+        },
+        {
+          "say": "In Experiment Three, borrowing costs bite harder every cycle, turning small deficits into heavy multi-hundred-dollar holes.",
+          "caption": "Higher interest turns small dips into <r>deep holes</r>."
+        },
+        {
+          "say": "Meanwhile, players who stay on the positive side collect gains without paying interest drag.",
+          "caption": "Positive balances <g>avoid interest drag</g> and compound gains."
+        },
+        {
+          "say": "Let us run eighty rounds and measure both total debt and top-six concentration.",
+          "caption": "Measure <r>debt load</r> and <y>top-10% share</y> over 80 rounds."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "chapter": "CHAPTER 4 • THE COMPOUNDING SQUEEZE",
+      "mode": "debt20_run",
+      "arena_label": "EXPERIMENT 3 • DEBT REACHES $22,233",
+      "beats": [
+        {
+          "say": "Look at the red debt bar surging past twenty-two thousand dollars by round eighty while cash sits near six thousand six hundred ninety-two dollars.",
+          "caption": "Debt surges to <r>$22,233</r> while cash is <c>$6,692</c>."
+        },
+        {
+          "say": "At the same time, the top six players hold nearly thirty percent of the cash pool, and seventeen players sit in negative territory.",
+          "caption": "Top 6 hold <y>29.9%</y> of cash; <r>17 players</r> are below zero."
+        },
+        {
+          "say": "Heavy debt acts like gravity: every cycle pulls indebted players further down unless there is a reset mechanism.",
+          "caption": "Compounding debt pulls players down <r>cycle after cycle</r>."
+        },
+        {
+          "say": "So how do real economies or systems break out of an unpayable debt overhang?",
+          "caption": "How do systems <y>reset</y> an unpayable debt overhang?"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "chapter": "CHAPTER 5 • EXPERIMENT 4: BANKRUPTCY RESET",
+      "mode": "bankruptcy_intro",
+      "arena_label": "EXPERIMENT 4 • DEBT RESET AT -$160 THRESHOLD",
+      "beats": [
+        {
+          "say": "In Experiment Four, we test a bankruptcy reset rule: whenever a player's balance hits minus one hundred sixty dollars, their slate resets to zero.",
+          "caption": "Rule: hitting <y>-$160</y> triggers a <g>reset to $0</g>."
+        },
+        {
+          "say": "Why test bankruptcy? Because letting unpayable debt snowball forever freezes participation, whereas a reset wipes the slate clean.",
+          "caption": "A <g>clean-slate reset</g> stops endless debt snowballing."
+        },
+        {
+          "say": "Of course, a reset comes with its own trade-off — erasing past deficits rather than forcing full repayment.",
+          "caption": "Trade-off: <y>erasing deficits</y> restores activity with a cost."
+        },
+        {
+          "say": "Let us run eighty rounds and compare the final debt and activity numbers.",
+          "caption": "Run <c>80 rounds</c> with the <g>bankruptcy reset</g> active."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "chapter": "CHAPTER 5 • RESETTING THE OVERHANG",
+      "mode": "bankruptcy_run",
+      "arena_label": "EXPERIMENT 4 • 13 RESETS • DEBT KEPT AT $635",
+      "beats": [
+        {
+          "say": "Watch what happens across eighty rounds: thirteen resets clear out severe negative balances before they can spiral out of control.",
+          "caption": "<g>13 resets</g> prevent debt from spiraling out of control."
+        },
+        {
+          "say": "By round eighty, total debt is only six hundred thirty-five dollars — a fraction of the fourteen-thousand-dollar debt trap.",
+          "caption": "Final debt stays at just <g>$635</g> (vs. <r>$14,093</r>)."
+        },
+        {
+          "say": "Fifty-one out of sixty players finish in positive territory, and cash circulation stays active across the room.",
+          "caption": "<g>51 of 60</g> players finish at or above <g>$0</g>."
+        },
+        {
+          "say": "Every rule changes who wins, who gets trapped, and how much debt accumulates.",
+          "caption": "Rules — not luck alone — shape <y>debt and survival</y>."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "chapter": "CHAPTER 6 • ALL 4 DEBT RULES COMPARED",
+      "mode": "compare",
+      "arena_label": "FINAL SCOREBOARD • ROUND 80 COMPARISON",
+      "beats": [
+        {
+          "say": "Let us compare all four rules side by side at round eighty on the exact same sixty-player room.",
+          "caption": "Same 60 players at <c>Round 80</c> across <y>4 rules</y>."
+        },
+        {
+          "say": "With zero-interest credit down to minus two hundred dollars, debt stays at one hundred twenty dollars and fifty-six players stay solvent.",
+          "caption": "0% Credit: <g>$120</g> debt, <g>56/60</g> non-negative."
+        },
+        {
+          "say": "Once compounding interest runs unchecked, debt jumps to fourteen thousand ninety-three dollars — or twenty-two thousand two hundred thirty-three dollars under steeper pressure.",
+          "caption": "Compounding debt hits <r>$14,093</r> to <r>$22,233</r>."
+        },
+        {
+          "say": "Adding a bankruptcy reset at minus one hundred sixty dollars caps room debt at six hundred thirty-five dollars with thirteen resets.",
+          "caption": "Bankruptcy reset caps debt at <g>$635</g> (<c>13 resets</c>)."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "chapter": "CHAPTER 6 • THE CORE ECONOMIC LESSON",
+      "mode": "lesson",
+      "arena_label": "WHY DEBT TRAPS HAPPEN IN SYSTEM MATH",
+      "beats": [
+        {
+          "say": "Why does interest on debt create tension so quickly in a closed cash pool?",
+          "caption": "Why does <r>interest on debt</r> create tension so fast?"
+        },
+        {
+          "say": "Because interest charges expand the claim owed even when the underlying cash pool has not expanded by the same amount.",
+          "caption": "Claims can grow <r>faster than cash</r> in the room."
+        },
+        {
+          "say": "Moderate rules or reset mechanisms keep the system from locking up, while unchecked compounding magnifies the gap between debtors and creditors.",
+          "caption": "Unchecked compounding <r>widens the gap</r>; resets <g>clear lockups</g>."
+        },
+        {
+          "say": "Understanding the rule behind the numbers is the first step to spotting debt traps in real life.",
+          "caption": "Spot the <y>compounding rule</y> before the trap closes."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "chapter": "SIMLOGIC • VOTE FOR EPISODE 4",
+      "mode": "finale",
+      "arena_label": "VOTE IN THE COMMENTS • NEXT SIMLOGIC EXPERIMENT",
+      "beats": [
+        {
+          "say": "Here are the three takeaways from today's debt and interest simulation: zero-interest limits stay contained, compounding debt outgrows cash pools, and resets prevent permanent lockup.",
+          "caption": "0% stays small • <r>Interest compounds</r> • <g>Resets</g> clear lockups."
+        },
+        {
+          "say": "Now help choose Episode Four in the comments: Option A is a Hard Wealth Cap above five hundred dollars.",
+          "caption": "Option <g>A</g>: <g>Hard Wealth Cap</g> above $500."
+        },
+        {
+          "say": "Option B is the Prisoner's Dilemma where cooperators, cheaters, and tit-for-tat players compete over many rounds.",
+          "caption": "Option <c>B</c>: <c>Prisoner's Dilemma</c> evolution."
+        },
+        {
+          "say": "Option C is a Price Bubble and Panic Sell-Off where sixty traders chase momentum until a crash. Comment A, B, or C and subscribe to SimLogic!",
+          "caption": "Option <y>C</y>: <y>Bubble & Crash</y> — Vote <g>A</g>, <c>B</c>, or <y>C</y>!"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "chapter": "SIMLOGIC • SEE YOU IN THE NEXT SIMULATION",
+      "mode": "outro",
+      "arena_label": "SIMLOGIC • MATH, PHYSICS & GAME THEORY SIMULATIONS",
+      "beats": [
+        {
+          "say": "Every episode on SimLogic tests an intuition with transparent rules and real-time visual math.",
+          "caption": "Transparent rules + <c>real-time visual math</c> on <y>SimLogic</y>."
+        },
+        {
+          "say": "If you enjoyed watching how debt and interest reshape a sixty-player room, leave a like and share your vote below.",
+          "caption": "Leave your <g>A / B / C</g> vote in the comments."
+        },
+        {
+          "say": "Subscribe so you catch the next simulation as soon as it goes live.",
+          "caption": "Subscribe to <c>SimLogic</c> for the next simulation."
+        },
+        {
+          "say": "Thanks for watching, and see you in the next experiment.",
+          "caption": "Thanks for watching <c>SimLogic</c>."
+        }
+      ]
+    }
+  ]
+}

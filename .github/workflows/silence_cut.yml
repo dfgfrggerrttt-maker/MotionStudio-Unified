@@ -1,0 +1,67 @@
+name: Silence Cutter & Audio Clean (Zero Montage)
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_path:
+        description: "Video path inside repo or jobs branch"
+        required: true
+      speed:
+        description: "Synced video & audio speed (e.g. 1.0, 1.12, 1.20)"
+        required: false
+        default: "1.08"
+      silence_db:
+        description: "Silence threshold dB or 'auto'"
+        required: false
+        default: "auto"
+      remove_fillers:
+        description: "Optional: remove filler words with faster-whisper"
+        required: false
+        default: false
+        type: boolean
+      lang:
+        description: "Language for optional Whisper (ar / en)"
+        required: false
+        default: "ar"
+
+permissions:
+  contents: write
+
+jobs:
+  cut:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Install Optional Whisper (only if requested)
+        if: ${{ inputs.remove_fillers }}
+        run: pip install -r requirements-optional.txt
+      - name: Run Silence Cutter
+        run: |
+          mkdir -p out/silence_cut
+          EXTRA=""
+          if [ "${{ inputs.remove_fillers }}" = "true" ]; then
+            EXTRA="--remove-fillers --lang ${{ inputs.lang }}"
+          fi
+          python engine/silence_cutter.py "${{ inputs.video_path }}" \
+            -o "out/silence_cut/cleaned_run${{ github.run_number }}.mp4" \
+            --silence-db "${{ inputs.silence_db }}" \
+            --speed "${{ inputs.speed }}" $EXTRA
+      - uses: actions/upload-artifact@v4
+        with:
+          name: silence-cut-run${{ github.run_number }}
+          path: out/silence_cut/
+          retention-days: 14
+      - name: Publish Release for Device Download
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "cut-run${{ github.run_number }}" out/silence_cut/*.mp4 \
+            --title "Cleaned Video #${{ github.run_number }}" \
+            --notes "Silence cut + denoise + -14 LUFS + speed ${{ inputs.speed }}x"

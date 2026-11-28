@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0">
+<title>Goldene: The 1-Atom-Thick Gold That Breaks Physics</title>
+<link rel="stylesheet" href="../assets/motion_kit.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: #060D1A; color: #F8FAFC;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+  [data-say], [data-say].m-beat-active { outline: none !important; box-shadow: none !important; }
+
+  /* FRAME 0.00s THUMBNAIL LOCK */
+  #s1 .cover-lock { opacity: 1 !important; visibility: visible !important; }
+
+  /* STRICT 9:16 SAFE ZONES (>220px bottom, >120px right) */
+  .scene {
+    position: absolute; inset: 0; width: 1080px; height: 1920px;
+    padding: 120px 135px 240px 75px;
+    display: flex; flex-direction: column; justify-content: center; gap: 32px;
+    overflow: hidden;
+  }
+  .z2 { position: relative; z-index: 2; }
+
+  /* 5 DISTINCT LAB / QUANTUM BACKGROUNDS */
+  .bg-lab-dark   { background: radial-gradient(circle at 50% 22%, #0F2544 0%, #060D1A 78%); color: #F8FAFC; }
+  .bg-blueprint  { background: linear-gradient(180deg, #F8FAFC 0%, #E2E8F0 100%); color: #0F172A; }
+  .bg-sumi-ink   { background: radial-gradient(circle at 50% 25%, #271E14 0%, #0C0A09 80%); color: #F8FAFC; }
+  .bg-quantum    { background: radial-gradient(circle at 50% 20%, #24124A 0%, #090617 80%); color: #F8FAFC; }
+  .bg-obsidian   { background: linear-gradient(160deg, #18181B 0%, #09090B 100%); color: #F8FAFC; }
+
+  .badge-lab {
+    display: inline-block; align-self: flex-start;
+    background: rgba(56,189,248,0.14); border: 2px solid #38BDF8; color: #38BDF8;
+    font-size: 24px; font-weight: 800; letter-spacing: 3px;
+    padding: 9px 22px; border-radius: 999px; text-transform: uppercase;
+  }
+  .badge-gold {
+    display: inline-block; align-self: flex-start;
+    background: rgba(250,204,21,0.14); border: 2px solid #FACC15; color: #FACC15;
+    font-size: 24px; font-weight: 800; letter-spacing: 3px;
+    padding: 9px 22px; border-radius: 999px; text-transform: uppercase;
+  }
+  .badge-dark {
+    display: inline-block; align-self: flex-start;
+    background: #0F172A; color: #FACC15;
+    font-size: 24px; font-weight: 800; letter-spacing: 3px;
+    padding: 9px 22px; border-radius: 999px; text-transform: uppercase;
+  }
+
+  .title-lg { font-size: 72px; font-weight: 900; line-height: 1.08; margin-top: 12px; }
+  .title-md { font-size: 62px; font-weight: 900; line-height: 1.12; margin-top: 12px; }
+  .gold   { color: #FACC15; }
+  .amber  { color: #B45309; }
+  .cyan   { color: #38BDF8; }
+  .violet { color: #C084FC; }
+  .green  { color: #34D399; }
+
+  /* LAB STAGE WITH LASER SCANNER (SIGNATURE TRICK FOR GOLD_07) */
+  .lab-stage {
+    position: relative; height: 370px; border-radius: 28px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(15, 23, 42, 0.78); border: 2px solid rgba(56,189,248,0.42);
+    background-image:
+      linear-gradient(rgba(56,189,248,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56,189,248,0.08) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+  .lab-stage-light {
+    position: relative; height: 350px; border-radius: 28px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    background: #FFFFFF; border: 2px solid #CBD5E1;
+    box-shadow: 0 18px 40px rgba(15,23,42,0.08);
+  }
+  .laser-beam {
+    position: absolute; left: 0; right: 0; height: 4px; pointer-events: none;
+    background: linear-gradient(90deg, transparent, #38BDF8, #FACC15, #38BDF8, transparent);
+    box-shadow: 0 0 18px #38BDF8;
+    animation: g07Laser 3.2s ease-in-out infinite alternate;
+  }
+  @keyframes g07Laser {
+    0%   { top: 14%; opacity: 0.55; }
+    50%  { opacity: 1; }
+    100% { top: 86%; opacity: 0.55; }
+  }
+
+  /* SEQUENTIAL BEAT CARDS */
+  .beat-stack { display: flex; flex-direction: column; gap: 20px; }
+  .beat-dark {
+    background: rgba(15,23,42,0.9); border-left: 8px solid #38BDF8;
+    border-radius: 0 20px 20px 0; padding: 24px 30px;
+    font-size: 34px; line-height: 1.38; font-weight: 600; color: #E2E8F0;
+  }
+  .beat-gold {
+    background: rgba(24, 18, 12, 0.92); border-left: 8px solid #FACC15;
+    border-radius: 0 20px 20px 0; padding: 24px 30px;
+    font-size: 34px; line-height: 1.38; font-weight: 600; color: #FEF3C7;
+  }
+  .beat-light {
+    background: #FFFFFF; border-left: 8px solid #0284C7;
+    border-radius: 0 20px 20px 0; padding: 24px 30px;
+    font-size: 34px; line-height: 1.38; font-weight: 700; color: #1E293B;
+    box-shadow: 0 12px 28px rgba(15,23,42,0.07);
+  }
+  .beat-quantum {
+    background: rgba(30, 16, 62, 0.9); border-left: 8px solid #C084FC;
+    border-radius: 0 20px 20px 0; padding: 24px 30px;
+    font-size: 34px; line-height: 1.38; font-weight: 600; color: #F3E8FF;
+  }
+
+  /* STAT COMPARISON BOX */
+  .spec-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  }
+  .spec-card {
+    background: rgba(15, 23, 42, 0.88); border: 2px solid rgba(192,132,252,0.38);
+    border-radius: 22px; padding: 26px 22px; text-align: center;
+  }
+  .spec-val { font-size: 54px; font-weight: 900; margin-bottom: 8px; }
+  .spec-lbl { font-size: 26px; font-weight: 700; color: #CBD5E1; }
+
+  /* CLIMAX CARDS */
+  .future-row {
+    display: flex; align-items: center; gap: 22px;
+    background: rgba(24, 30, 46, 0.95); border: 2px solid rgba(250,204,21,0.38);
+    border-radius: 22px; padding: 24px 28px;
+    font-size: 33px; font-weight: 800; color: #FFFFFF;
+  }
+  .future-num {
+    width: 56px; height: 56px; border-radius: 14px; flex-shrink: 0;
+    background: linear-gradient(135deg, #38BDF8, #FACC15); color: #060D1A;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; font-weight: 900;
+  }
+  .cta-pill {
+    background: linear-gradient(135deg, #FACC15, #EAB308); color: #0B1120;
+    border-radius: 22px; padding: 26px 30px; text-align: center;
+    font-size: 34px; font-weight: 900; line-height: 1.34;
+    box-shadow: 0 18px 42px rgba(250,204,21,0.28);
+  }
+</style>
+</head>
+<body>
+
+  <!-- SCENE 1: LAB COVER (100% VISIBLE AT FRAME 0.00s) -->
+  <section class="scene bg-lab-dark" id="s1">
+    <div class="living-bg"><div class="living-glow"></div></div>
+    <div class="z2 cover-lock">
+      <div class="badge-lab">NEW SCIENCE BREAKTHROUGH</div>
+      <h1 class="title-lg">Meet <span class="gold-text-shimmer">Goldene</span>: 1-Atom-Thick Gold</h1>
+    </div>
+
+    <div class="lab-stage z2 cover-lock cam-zoom-in">
+      <div class="laser-beam"></div>
+      <!-- Atomic 2D Gold Lattice SVG -->
+      <svg width="420" height="260" viewBox="0 0 420 260">
+        <!-- Single Atomic Layer Glowing Sheet -->
+        <line x1="40" y1="130" x2="380" y2="130" stroke="#FACC15" stroke-width="6" stroke-dasharray="10 8"/>
+        <circle cx="70"  cy="130" r="22" fill="#FACC15" stroke="#FEF08A" stroke-width="4"/>
+        <circle cx="140" cy="130" r="22" fill="#FACC15" stroke="#FEF08A" stroke-width="4"/>
+        <circle cx="210" cy="130" r="26" fill="#FEF08A" stroke="#38BDF8" stroke-width="5"/>
+        <circle cx="280" cy="130" r="22" fill="#FACC15" stroke="#FEF08A" stroke-width="4"/>
+        <circle cx="350" cy="130" r="22" fill="#FACC15" stroke="#FEF08A" stroke-width="4"/>
+        <text x="210" y="65" text-anchor="middle" fill="#38BDF8" font-size="26" font-weight="900" letter-spacing="3">THICKNESS: 1 ATOM</text>
+        <text x="210" y="215" text-anchor="middle" fill="#FACC15" font-size="24" font-weight="800" letter-spacing="2">2D QUANTUM GOLD</text>
+      </svg>
+    </div>
+
+    <div class="beat-stack z2">
+      <div class="beat-dark enter-left" data-sfx="impact" data-anim="left" data-say="Scientists just created a brand-new form of gold called Goldene — a floating sheet only one single atom thick.">
+        Scientists just created <strong class="gold">Goldene</strong> — a sheet of gold only <strong class="cyan">1 atom thick</strong>.
+      </div>
+      <div class="beat-dark enter-right mk-d1" data-sfx="pop" data-anim="right" data-say="At this scale, gold completely breaks the rules of normal metal.">
+        At this scale, gold <strong class="gold">breaks the rules</strong> of normal metal.
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 2: CLINICAL BLUEPRINT (WHY IT WAS IMPOSSIBLE BEFORE) -->
+  <section class="scene bg-blueprint" id="s2">
+    <div class="z2" data-hero="1">
+      <div class="badge-dark">THE IMPOSSIBLE CHALLENGE</div>
+      <h2 class="title-md gold-wipe"><span class="amber">400×</span> Thinner Than Gold Leaf</h2>
+    </div>
+
+    <div class="lab-stage-light z2 cam-pan-soft" data-hero="1">
+      <svg width="420" height="240" viewBox="0 0 420 240">
+        <!-- Clumped Gold Droplets vs Flat Sheet -->
+        <circle cx="95" cy="120" r="46" fill="#D97706" stroke="#92400E" stroke-width="4"/>
+        <circle cx="135" cy="145" r="32" fill="#FACC15" stroke="#B45309" stroke-width="4"/>
+        <path d="M190,120 L238,120" stroke="#0284C7" stroke-width="8" stroke-linecap="round"/>
+        <polygon points="232,106 258,120 232,134" fill="#0284C7"/>
+        <rect x="275" y="112" width="120" height="16" rx="8" fill="#FACC15" stroke="#0284C7" stroke-width="3"/>
+        <text x="115" y="212" text-anchor="middle" fill="#64748B" font-size="22" font-weight="800">CLUMPS TOGETHER</text>
+        <text x="335" y="212" text-anchor="middle" fill="#0284C7" font-size="22" font-weight="900">1-ATOM LAYER</text>
+      </svg>
+    </div>
+
+    <div class="beat-stack z2">
+      <div class="beat-light enter-left" data-sfx="whoosh" data-anim="left" data-say="Normally, gold atoms love to clump together like tiny drops of water, making a flat atomic sheet nearly impossible.">
+        Gold atoms naturally <strong class="amber">clump together</strong>, resisting flat atomic layers.
+      </div>
+      <div class="beat-light enter-right mk-d1" data-sfx="pop" data-anim="right" data-say="Goldene is four hundred times thinner than the thinnest commercial gold leaf ever hammered.">
+        Goldene is <strong class="amber"><span data-count="400" data-suffix="×">400×</span> thinner</strong> than commercial gold leaf.
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 3: JAPANESE BLACKSMITH SECRET (SUMI INK + GOLD) -->
+  <section class="scene bg-sumi-ink" id="s3">
+    <div class="living-bg"><div class="living-glow"></div></div>
+    <div class="z2" data-hero="1">
+      <div class="badge-gold">THE 100-YEAR-OLD SECRET</div>
+      <h2 class="title-md gold-wipe">A <span class="gold">Japanese</span> Blacksmith Trick</h2>
+    </div>
+
+    <div class="lab-stage z2" style="border-color:rgba(250,204,21,0.45);" data-hero="1">
+      <div class="gold-shimmer-layer"></div>
+      <svg width="400" height="250" viewBox="0 0 400 250">
+        <!-- Layered Sandwich Etching Diagram -->
+        <rect x="70" y="45" width="260" height="36" rx="8" fill="#475569" opacity="0.55"/>
+        <rect x="70" y="105" width="260" height="26" rx="6" fill="#FACC15" stroke="#FEF08A" stroke-width="4"/>
+        <rect x="70" y="155" width="260" height="36" rx="8" fill="#475569" opacity="0.55"/>
+        <text x="200" y="125" text-anchor="middle" fill="#0B1120" font-size="22" font-weight="900">PURE 2D GOLD LAYER</text>
+        <text x="200" y="226" text-anchor="middle" fill="#FACC15" font-size="22" font-weight="800">MURAKAMI'S REAGENT ETCH</text>
+      </svg>
+    </div>
+
+    <div class="beat-stack z2">
+      <div class="beat-gold enter-left" data-sfx="whoosh" data-anim="left" data-say="Researchers trapped a single layer of gold inside titanium carbide, then needed a way to dissolve the outer shell without melting the gold.">
+        They trapped gold between ceramic layers — then needed to <strong class="gold">etch the shell away</strong>.
+      </div>
+      <div class="beat-gold enter-right mk-d1" data-sfx="impact" data-anim="right" data-say="Their breakthrough came from Murakami's reagent — a century-old chemical recipe used by Japanese swordsmiths.">
+        The solution? <strong class="gold">Murakami’s reagent</strong> — a 100-year-old Japanese blacksmith recipe!
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 4: QUANTUM SHIFT (METAL -> SEMICONDUCTOR) -->
+  <section class="scene bg-quantum" id="s4">
+    <div class="living-bg"><div class="living-glow"></div></div>
+    <div class="z2" data-hero="1">
+      <div class="badge-lab" style="border-color:#C084FC; color:#C084FC; background:rgba(192,132,252,0.14);">PHYSICS BROKEN</div>
+      <h2 class="title-md gold-wipe">Gold Becomes a <span class="violet">Semiconductor</span></h2>
+    </div>
+
+    <div class="spec-grid z2 enter-bottom" data-hero="1">
+      <div class="spec-card">
+        <div class="spec-val gold">3D GOLD</div>
+        <div class="spec-lbl">Normal Metal Conductor</div>
+      </div>
+      <div class="spec-card" style="border-color:#38BDF8;">
+        <div class="spec-val cyan">2D GOLD</div>
+        <div class="spec-lbl">Quantum Semiconductor</div>
+      </div>
+    </div>
+
+    <div class="beat-stack z2">
+      <div class="beat-quantum enter-left" data-sfx="impact" data-anim="left" data-say="When gold is flattened to one atom, its electrons have nowhere to move vertically, turning it into a semiconductor.">
+        Flattened to one atom, gold stops acting like metal and becomes a <strong class="violet">semiconductor</strong>.
+      </div>
+      <div class="beat-quantum enter-right mk-d1" data-sfx="pop" data-anim="right" data-say="It can convert carbon dioxide into fuel, purify water, and slash the gold needed in future microchips.">
+        It could turn <strong class="cyan">CO₂ into fuel</strong> and power ultra-efficient microchips.
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 5: FUTURE VERDICT + INTERACTIVE POLL -->
+  <section class="scene bg-obsidian" id="s5">
+    <div class="living-bg"><div class="living-glow"></div></div>
+    <div class="z2" data-hero="1">
+      <div class="badge-gold">THE FUTURE OF GOLD</div>
+      <h2 class="title-md gold-wipe">Why <span class="gold-text-shimmer">Goldene</span> Matters</h2>
+    </div>
+
+    <div class="beat-stack z2">
+      <div class="future-row enter-left interactive-card" style="--cd:0.8s;" data-sfx="pop" data-anim="left" data-say="One: turning carbon pollution into clean fuel.">
+        <span class="future-num">1</span><span>Turns CO₂ into Clean Fuel</span>
+      </div>
+      <div class="future-row enter-right interactive-card mk-d1" style="--cd:1.4s;" data-sfx="pop" data-anim="right" data-say="Two: next-generation quantum chips using tiny fractions of gold.">
+        <span class="future-num">2</span><span>Quantum Microchips (Less Gold)</span>
+      </div>
+      <div class="future-row enter-bottom interactive-card mk-d2" style="--cd:2.0s;" data-sfx="pop" data-anim="bottom" data-say="Three: ultra-fast water purification at the atomic level.">
+        <span class="future-num">3</span><span>Atomic Water Purification</span>
+      </div>
+    </div>
+
+    <div class="cta-pill z2 soft-pulse spark-wrap" data-sfx="kaching" data-anim="pop" data-say="Had you ever heard of two-dimensional Goldene before today? Comment YES or NO below, and follow Gold Vault Facts.">
+      Ever heard of 2D Goldene before today? 👇<br>Comment YES or NO &amp; Follow!
+    </div>
+  </section>
+
+</body>
+</html>

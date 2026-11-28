@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0">
+<title>Top 5 Countries With the Most Gold in 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #0B1120;
+    color: #F8FAFC;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+  .scene {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    background: radial-gradient(circle at 50% 22%, #1E293B 0%, #0B1120 74%);
+    padding: 135px 135px 250px 75px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  [data-say], [data-say].active, [data-say].speaking, [data-say].is-speaking {
+    outline: none !important;
+  }
+  .badge {
+    display: inline-block;
+    align-self: flex-start;
+    background: rgba(250, 204, 21, 0.14);
+    border: 2px solid #FACC15;
+    color: #FACC15;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    padding: 11px 26px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .title {
+    font-size: 72px;
+    font-weight: 900;
+    line-height: 1.12;
+    color: #FFFFFF;
+    margin-top: 24px;
+  }
+  .gold { color: #FACC15; }
+  .card {
+    background: rgba(15, 23, 42, 0.90);
+    border: 2px solid rgba(250, 204, 21, 0.38);
+    border-radius: 28px;
+    padding: 38px 40px;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.48);
+  }
+  .card.active, .card.speaking, .card.is-speaking {
+    border-color: #FACC15 !important;
+    box-shadow: 0 0 38px rgba(250, 204, 21, 0.28) !important;
+  }
+  .rank-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .rank-pill {
+    background: linear-gradient(135deg, #F59E0B, #FACC15);
+    color: #0B1120;
+    font-size: 32px;
+    font-weight: 900;
+    padding: 8px 22px;
+    border-radius: 14px;
+  }
+  .country-name {
+    font-size: 46px;
+    font-weight: 900;
+    color: #FFFFFF;
+  }
+  .tonnes {
+    font-size: 76px;
+    font-weight: 900;
+    color: #FACC15;
+    line-height: 1.05;
+    margin: 10px 0 12px 0;
+  }
+  .big-num {
+    font-size: 108px;
+    font-weight: 900;
+    color: #FACC15;
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+  .desc {
+    font-size: 36px;
+    line-height: 1.36;
+    color: #E2E8F0;
+    font-weight: 600;
+  }
+  .visual-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 440px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(250, 204, 21, 0.24);
+    border-radius: 28px;
+  }
+  .bar-row {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+  }
+  .bar-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 31px;
+    font-weight: 800;
+    color: #F1F5F9;
+  }
+  .bar-track {
+    width: 100%;
+    height: 28px;
+    background: #1E293B;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #D97706, #FACC15);
+    border-radius: 999px;
+  }
+  .footer-tag {
+    font-size: 26px;
+    color: #94A3B8;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+</style>
+</head>
+<body>
+
+  <section class="scene" id="s1">
+    <div>
+      <div class="badge">GLOBAL GOLD VAULTS</div>
+      <h1 class="title" data-say="Which country secretly sits on the biggest pile of gold on Earth?">
+        Who Owns the Most <span class="gold">Gold</span> in 2026?
+      </h1>
+    </div>
+    <div class="visual-box">
+      <svg width="360" height="360" viewBox="0 0 220 220">
+        <defs>
+          <linearGradient id="barG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FEF08A"/>
+            <stop offset="50%" stop-color="#FACC15"/>
+            <stop offset="100%" stop-color="#B45309"/>
+          </linearGradient>
+        </defs>
+        <polygon points="35,155 185,155 170,115 50,115" fill="url(#barG)" stroke="#FEF08A" stroke-width="2"/>
+        <polygon points="55,112 165,112 152,76 68,76" fill="url(#barG)" stroke="#FEF08A" stroke-width="2"/>
+        <polygon points="75,73 145,73 135,42 85,42" fill="#FEF08A" stroke="#F59E0B" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="card" data-say="One nation holds more gold than the next two countries combined. Let's count down the top five.">
+      <div class="desc">
+        One nation holds <span class="gold">more than #2 and #3 combined</span>. Let's count down the Top 5.
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="s2">
+    <div>
+      <div class="badge">RANK #5 &amp; #4</div>
+      <h2 class="title">The Tightest Race</h2>
+    </div>
+    <div class="card" data-say="At number five is China, holding two thousand four hundred and ten tonnes after an aggressive buying streak in twenty twenty-six.">
+      <div class="rank-row">
+        <span class="country-name">China</span>
+        <span class="rank-pill">#5</span>
+      </div>
+      <div class="tonnes">2,410 Tonnes</div>
+      <div class="desc">Climbing fast after heavy central bank buying.</div>
+    </div>
+    <div class="card" data-say="Just twenty-seven tonnes ahead at number four is France, locking away two thousand four hundred and thirty-seven tonnes beneath Paris.">
+      <div class="rank-row">
+        <span class="country-name">France</span>
+        <span class="rank-pill">#4</span>
+      </div>
+      <div class="tonnes">2,437 Tonnes</div>
+      <div class="desc">Only <span class="gold">27 tonnes</span> ahead of China.</div>
+    </div>
+  </section>
+
+  <section class="scene" id="s3">
+    <div>
+      <div class="badge">RANK #3 &amp; #2</div>
+      <h2 class="title">Europe's Giants</h2>
+    </div>
+    <div class="card" data-say="Number three surprises almost everyone: Italy holds two thousand four hundred and fifty-two tonnes, roughly eighty percent of its national reserves.">
+      <div class="rank-row">
+        <span class="country-name">Italy</span>
+        <span class="rank-pill">#3</span>
+      </div>
+      <div class="tonnes">2,452 Tonnes</div>
+      <div class="desc">Nearly <span class="gold">80%</span> of Italy's reserves sit in gold.</div>
+    </div>
+    <div class="card" data-say="Taking second place is Germany with three thousand three hundred and forty-nine tonnes, making it Europe's undisputed gold powerhouse.">
+      <div class="rank-row">
+        <span class="country-name">Germany</span>
+        <span class="rank-pill">#2</span>
+      </div>
+      <div class="tonnes">3,349 Tonnes</div>
+      <div class="desc">Europe's largest official gold reserve.</div>
+    </div>
+  </section>
+
+  <section class="scene" id="s4">
+    <div>
+      <div class="badge">RANK #1 IN THE WORLD</div>
+      <h2 class="title">The Untouchable <span class="gold">Leader</span></h2>
+    </div>
+    <div class="card" data-say="At number one, the United States towers over the entire planet with eight thousand one hundred and thirty-three tonnes of gold.">
+      <div class="rank-row">
+        <span class="country-name">United States</span>
+        <span class="rank-pill">#1</span>
+      </div>
+      <div class="big-num">8,133 t</div>
+      <div class="desc">More than <span class="gold">2.4x</span> Germany's entire vault.</div>
+    </div>
+    <div class="card" data-say="Most of it sits behind the steel doors of Fort Knox, West Point, and the New York Federal Reserve.">
+      <div class="desc">Stored across <span class="gold">Fort Knox</span>, West Point, and New York.</div>
+    </div>
+  </section>
+
+  <section class="scene" id="s5">
+    <div>
+      <div class="badge">SIDE-BY-SIDE SCALE</div>
+      <h2 class="title" data-say="Look at the gap side by side. The United States holds almost as much gold as Germany, Italy, and France put together.">
+        The Massive <span class="gold">Gap</span>
+      </h2>
+    </div>
+    <div class="card">
+      <div class="bar-row">
+        <div class="bar-item">
+          <div class="bar-label"><span>#1 United States</span><span class="gold">8,133 t</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>#2 Germany</span><span class="gold">3,349 t</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 41%;"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>#3 Italy</span><span class="gold">2,452 t</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 30%;"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>#4 France</span><span class="gold">2,437 t</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 30%;"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>#5 China</span><span class="gold">2,410 t</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 29.6%;"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-tag">SOURCE: WORLD GOLD COUNCIL / IMF (2026)</div>
+  </section>
+
+  <section class="scene" id="s6">
+    <div>
+      <div class="badge">THE PLOT TWIST</div>
+      <h2 class="title" data-say="Here is the wild part: gold makes up only about nine percent of China's total reserves, meaning this race is nowhere near over.">
+        The Race Isn't <span class="gold">Over</span>.
+      </h2>
+    </div>
+    <div class="card" data-say="Comment your country below to find out where it ranks, and follow Gold Vault Facts for daily breakdowns.">
+      <div class="big-num">9%</div>
+      <div class="desc">Gold's share of China's total reserves — plenty of room to keep buying. <span class="gold">Comment your country below!</span></div>
+    </div>
+    <div class="footer-tag">GOLD VAULT FACTS • RARE &amp; VISUAL</div>
+  </section>
+
+</body>
+</html>

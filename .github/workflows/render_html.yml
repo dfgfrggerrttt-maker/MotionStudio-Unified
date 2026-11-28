@@ -1,0 +1,182 @@
+name: Render Ready HTML (All Channels & Bot)
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Channel profile"
+        required: true
+        default: "simlogic_en"
+        type: choice
+        options:
+          - simlogic_en
+          - fb_gold_en
+          - yt_ai_ar
+      episode:
+        description: "Repo HTML path (e.g. episodes/ep04.html) — leave empty if using job_id"
+        required: false
+        default: ""
+      size_mode:
+        description: "Aspect ratio preset"
+        required: false
+        default: "default"
+        type: choice
+        options:
+          - default
+          - shorts_9x16
+          - long_16x9
+      job_id:
+        description: "Optional Telegram/Termux job id"
+        required: false
+        default: ""
+      jobs_branch:
+        description: "Branch containing jobs/<job_id>/input.html"
+        required: false
+        default: "render-jobs"
+      reply_to:
+        description: "Optional Telegram message id"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Checkout Jobs Branch (if job_id provided)
+        if: ${{ inputs.job_id != '' }}
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.jobs_branch }}
+          path: jobs-src
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install FFmpeg & Fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg libsndfile1 fontconfig fonts-noto-core fonts-noto-color-emoji
+          mkdir -p ~/.local/share/fonts
+          cp -f ./fonts/*.ttf ~/.local/share/fonts/ 2>/dev/null || true
+          fc-cache -f
+
+      - name: Install Python Requirements
+        run: pip install -r requirements.txt
+
+      - name: Cache XTTS-v2 Model
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.local/share/tts
+            ~/.cache/huggingface
+          key: xtts-v2-model-v1
+
+      - name: Install XTTS-v2 (CPU)
+        run: |
+          pip install --no-cache-dir torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install --no-cache-dir coqui-tts "transformers<4.50" soundfile
+
+      - name: Cache Playwright Chromium
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+
+      - name: Install Chromium
+        run: |
+          if [ "${{ steps.pw-cache.outputs.cache-hit }}" != "true" ]; then playwright install chromium; fi
+          playwright install-deps chromium
+
+      - name: Render HTML + Standalone Thumbnail + Deliver
+        env:
+          USE_PLAYWRIGHT_CHROMIUM: "1"
+          USE_XTTS: "1"
+          COQUI_TOS_AGREED: "1"
+          TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD: "1"
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python - << 'PY'
+          import json, os, subprocess, sys
+          from pathlib import Path
+          from publishers.base import publish
+
+          ch = json.loads((Path("channels") / f"${{ inputs.channel }}.json").read_text(encoding="utf-8"))
+          job_id = "${{ inputs.job_id }}".strip()
+          ep = f"jobs-src/jobs/{job_id}/input.html" if job_id else "${{ inputs.episode }}".strip()
+          if not ep or not Path(ep).is_file():
+              sys.exit(f"HTML file not found: {ep}")
+
+          mode = "${{ inputs.size_mode }}"
+          size = ch["size"]
+          fps = ch["fps"]
+          if mode == "shorts_9x16":
+              size, fps = ch.get("shorts_size", "1080x1920"), ch.get("shorts_fps", 30)
+          elif mode == "long_16x9":
+              size, fps = "1920x1080", 24
+
+          stem = job_id or Path(ep).stem
+          out_dir = Path("out") / ch["id"]
+          out_dir.mkdir(parents=True, exist_ok=True)
+          out_mp4 = out_dir / f"{stem}.mp4"
+          thumb_jpg = out_dir / "thumbnail.jpg"
+
+          cmd = [
+              sys.executable, "engine/html_motion_engineT.py", ep,
+              "-o", str(out_mp4),
+              "--no-cover", "--thumb-out", str(thumb_jpg),
+              "--design", size, "--size", size, "--fps", str(fps),
+              "--voice", ch["fallback_tts"], "--en-voice", ch["fallback_tts"],
+              "--speaker-wav", ch["voice_wav"],
+              "--xtts-speed", str(ch["xtts_speed"]),
+              f"--rate={ch['rate']}", "--hold", str(ch["hold"]),
+              "--preset", "fast", "--crf", str(ch["crf"]),
+          ]
+          env = {**os.environ, "XTTS_LANG": ch["lang"]}
+          subprocess.run(cmd, check=True, env=env)
+
+          meta = {"title": stem, "caption": ch.get("default_subtitle", ""), "hashtags": ch.get("default_hashtags", "")}
+          reply_to = "${{ inputs.reply_to }}".strip()
+          if reply_to:
+              ch["delivery"] = "telegram"
+          print(publish(ch, out_mp4, thumb_jpg, meta, reply_to=reply_to))
+          PY
+
+      - name: Upload Artifact (MP4 + thumbnail.jpg)
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ inputs.channel }}-run${{ github.run_number }}
+          path: out/${{ inputs.channel }}/
+          retention-days: 14
+
+      - name: Publish GitHub Release
+        if: ${{ inputs.channel != 'yt_ai_ar' && inputs.reply_to == '' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="render-${{ inputs.channel }}-run${{ github.run_number }}"
+          gh release create "$TAG" "out/${{ inputs.channel }}"/* \
+            --title "${{ inputs.channel }} Render #${{ github.run_number }}" \
+            --notes "MP4 + standalone thumbnail.jpg (${{ inputs.size_mode }})"
+
+      - name: Cleanup Jobs Branch (Safe Rebase)
+        if: ${{ always() && inputs.job_id != '' }}
+        working-directory: jobs-src
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "render-bot"
+          git config user.email "render-bot@users.noreply.github.com"
+          git rm -rq "jobs/${{ inputs.job_id }}" || exit 0
+          git commit -qm "cleanup job ${{ inputs.job_id }}" || exit 0
+          git pull --rebase origin "${{ inputs.jobs_branch }}"
+          git push origin "HEAD:${{ inputs.jobs_branch }}"

@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The $100 Fair Game: How Pure Math Creates a Billionaire</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100vw; height: 100vh; overflow: hidden;
+    background: #0b1120;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    color: #f8fafc;
+  }
+  #simCanvas {
+    position: fixed; inset: 0;
+    width: 100vw; height: 100vh;
+    z-index: 1; display: block;
+  }
+  section.scene {
+    position: fixed; inset: 0;
+    width: 100vw; height: 100vh;
+    z-index: 10; pointer-events: none;
+    background: transparent !important;
+    display: flex; flex-direction: column;
+    justify-content: flex-end; align-items: center;
+    padding: 0 4vw 2.2vh 4vw;
+  }
+  section.scene[data-m-off="1"] { display: none !important; }
+  .caption-stack {
+    position: relative;
+    width: 90vw; height: 12.2vh;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .beat-line {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 82vw;
+    padding: 1.45vh 2.6vw;
+    border-radius: 1.5vh;
+    background: rgba(11, 17, 32, 0.94);
+    border: 2px solid rgba(56, 189, 248, 0.35);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.58);
+    font-size: 2.95vh;
+    font-weight: 800;
+    line-height: 1.28;
+    text-align: center;
+    color: #f8fafc;
+    white-space: normal;
+    word-wrap: break-word;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .beat-line .hi { color: #38bdf8; }
+  .beat-line .gold { color: #facc15; }
+  .beat-line .red { color: #fb7185; }
+  .beat-line .green { color: #4ade80; }
+</style>
+</head>
+<body>
+<canvas id="simCanvas"></canvas>
+<section class="scene" data-scene="0">
+  <div class="caption-stack">
+    <div class="beat-line" data-say="Imagine locking sixty ordinary people inside a giant room. Every single person walks in with the exact same starting cash: one hundred dollars.">60 people in a room. Everyone starts with <span class='green'>$100</span>.</div>
+    <div class="beat-line" data-say="There are no geniuses here, no secret connections, and no head starts. Every player has the exact same skill, the exact same odds, and zero way to cheat.">Same skill. Same odds. <span class='hi'>Zero cheating allowed.</span></div>
+    <div class="beat-line" data-say="If you ask most people what happens in a completely fair game like this, their intuition says everyone should stay roughly equal, hovering somewhere near one hundred dollars.">Intuition says: everyone should stay <span class='green'>roughly equal</span>.</div>
+    <div class="beat-line" data-say="That sounds completely logical. It is also completely wrong. Because pure mathematics has a hidden trap waiting inside fairness itself.">That intuition is <span class='red'>completely wrong</span>.</div>
+  </div>
+</section>
+<section class="scene" data-scene="1">
+  <div class="caption-stack">
+    <div class="beat-line" data-say="To see why, let us zoom in on just two players and turn on one simple rule. Whenever two people meet, they flip a perfectly fair fifty fifty coin.">Rule #1: Every meeting = a <span class='hi'>fair 50/50 coin flip</span>.</div>
+    <div class="beat-line" data-say="Heads, the player on the left wins twenty dollars. Tails, the player on the right wins twenty dollars. No house fee, no bias, pure fifty fifty.">Winner takes <span class='green'>+$20</span>. Loser pays <span class='red'>-$20</span>.</div>
+    <div class="beat-line" data-say="Watch that single flip resolve. In one second, perfect equality breaks. One player climbs to one hundred twenty dollars, while the other drops to eighty.">One flip breaks symmetry: <span class='green'>$120</span> vs <span class='red'>$80</span>.</div>
+    <div class="beat-line" data-say="Still no big deal, right? The loser can easily win the next flip and bounce right back. At least, that is what happens when only two people play.">Easy to bounce back... right? Let us <span class='hi'>zoom out</span>.</div>
+  </div>
+</section>
+<section class="scene" data-scene="2">
+  <div class="caption-stack">
+    <div class="beat-line" data-say="Now we zoom out to all sixty players moving around the room. Total money in this economy is fixed at six thousand dollars. Not a single dollar is created or destroyed.">60 players • Fixed economy of <span class='hi'>$6,000</span>.</div>
+    <div class="beat-line" data-say="Every time two players collide, that exact same fifty fifty coin flips and twenty dollars changes hands. At first, the room looks healthy and balanced.">Early trades look <span class='green'>healthy and balanced</span>.</div>
+    <div class="beat-line" data-say="Some players drift up to one hundred forty dollars. Others slip down to sixty. If you look at the top ten percent bar on the right, they barely own more than anyone else.">The <span class='gold'>Top 10%</span> barely lead at the start.</div>
+    <div class="beat-line" data-say="So far, fairness seems to be working. Everybody is still in the game, and every loss looks temporary. But watch what happens when we speed up time.">Now let us <span class='hi'>speed up time</span>...</div>
+  </div>
+</section>
+<section class="scene" data-scene="3">
+  <div class="caption-stack">
+    <div class="beat-line" data-say="Five hundred fair coin flips later, something eerie appears. Look at the gray dots with X eyes. Those players hit a bad streak and dropped all the way to zero dollars.">500 fair trades later: <span class='red'>gray dots</span> hit $0.</div>
+    <div class="beat-line" data-say="Here is the mathematical trap: in this room, you cannot bet money you do not have. Once you hit zero dollars, you hit the Zero Dollar Wall.">Hit <span class='red'>$0</span> → you hit the <span class='red'>Zero-Dollar Wall</span>.</div>
+    <div class="beat-line" data-say="You can never win a coin flip again because you have nothing left to wager. Meanwhile, the survivors have no upper ceiling. They can keep winning forever.">Hard floor at <span class='red'>$0</span>. Zero ceiling at the <span class='gold'>top</span>.</div>
+    <div class="beat-line" data-say="Even in a one hundred percent fair game with zero cheating, random chance plus a hard zero floor quietly knocks players out and concentrates wealth at the top.">Pure luck + a $0 floor = <span class='gold'>natural inequality</span>.</div>
+  </div>
+</section>
+<section class="scene" data-scene="4">
+  <div class="caption-stack">
+    <div class="beat-line" data-say="Now let us make this room look a little more like the real world. In real life, extra cash does not just sit in your pocket doing nothing.">In real life, extra cash <span class='gold'>does not sit still</span>.</div>
+    <div class="beat-line" data-say="When you have surplus money, you invest it in stocks, real estate, or businesses that earn a return. So let us flip one tiny switch: three percent compounding.">Flip 1 real switch: <span class='gold'>+3% compounding</span>.</div>
+    <div class="beat-line" data-say="Three percent sounds tiny and harmless. If you have one hundred dollars, you barely notice three extra dollars. But if you have five hundred dollars, you earn fifteen.">3% of $100 = $3. 3% of $500 = <span class='gold'>$15</span>.</div>
+    <div class="beat-line" data-say="Watch the toggle switch turn gold and keep your eyes on the richest three dots in the arena. The math is about to shift from linear to exponential.">Watch the math shift to <span class='gold'>exponential</span>.</div>
+  </div>
+</section>
+<section class="scene" data-scene="5">
+  <div class="caption-stack">
+    <div class="beat-line" data-say="Within seconds, the room transforms. Richer dots can afford bigger bets and absorb small losses without flinching, while smaller dots get wiped out by one bad coin flip.">Giants survive bad luck. Small dots get <span class='red'>wiped out</span>.</div>
+    <div class="beat-line" data-say="Scientists call this the Matthew Effect: the bigger your pile gets, the stronger its gravitational pull becomes, drawing cash from every corner of the room.">The <span class='gold'>Matthew Effect</span>: wealth pulls more wealth.</div>
+    <div class="beat-line" data-say="Look at the top ten percent bar now. Just six players out of sixty have swallowed nearly the entire six thousand dollar economy, while dozens sit frozen at zero.">Top 10% swallow <span class='gold'>nearly the entire room</span>.</div>
+    <div class="beat-line" data-say="Notice that nobody broke a single rule. There were no villains and no rigged dice. Pure compounding math turned total equality into an extreme monopoly.">No villains. No rigged dice. <span class='gold'>Pure math.</span></div>
+  </div>
+</section>
+<section class="scene" data-scene="6">
+  <div class="caption-stack">
+    <div class="beat-line" data-say="So here is the big question: can taxes actually save this room? Instead of arguing politics, let us reset the room to sixty equal players and test it with pure math.">Can <span class='hi'>taxes</span> save the room? Let us test it.</div>
+    <div class="beat-line" data-say="We keep the exact same three percent compounding rule turned on. Every player starts at one hundred dollars again, and the coin flips begin.">Reset: 60 players × $100 + <span class='gold'>+3% compounding</span>.</div>
+    <div class="beat-line" data-say="Our first policy test is a simple Flat Tax. Every round, every single player pays the exact same percentage, fifteen percent of their cash, into a shared pool.">Policy #1: <span class='hi'>15% Flat Tax</span> on everyone.</div>
+    <div class="beat-line" data-say="Then the room divides that pool equally among all sixty players so nobody stays stuck at zero forever. Simple, fair, and identical for everyone. Let us run it.">Pool split equally among all 60 players.</div>
+  </div>
+</section>
+<section class="scene" data-scene="7">
+  <div class="caption-stack">
+    <div class="beat-line" data-say="At first, the flat tax actually helps. Look at the locked out counter: because everyone gets a small dividend each round, gray dots do not stay frozen at zero.">Good news: <span class='green'>Zero-Dollar Wall</span> is broken.</div>
+    <div class="beat-line" data-say="They get enough cash to step back into the arena and keep playing. That alone is a massive upgrade over the untaxed room.">Broke players get cash to <span class='green'>re-enter</span> the game.</div>
+    <div class="beat-line" data-say="Wait. Look closely at the top ten percent bar. Even with a fifteen percent flat tax, the golden giants are still pulling far ahead of everyone else.">Wait... the <span class='gold'>Top 10%</span> are STILL pulling ahead.</div>
+    <div class="beat-line" data-say="Why? Because a flat tax takes fifteen percent from struggling players too, slowing their recovery, while compounding still multiplies the giants at the top.">Flat tax slows the poor while <span class='gold'>giants still compound</span>.</div>
+  </div>
+</section>
+<section class="scene" data-scene="8">
+  <div class="caption-stack">
+    <div class="beat-line" data-say="Time for Experiment Two. What if we stop taxing the struggling players altogether and focus the tax only on the largest fortunes at the top?">Policy #2: Tax <span class='gold'>only the top fortunes</span>.</div>
+    <div class="beat-line" data-say="Let us turn on a Progressive Tax paired with Universal Basic Income. Anyone below one hundred dollars pays zero tax. Middle players pay a light five percent.">Under $100: <span class='green'>0% tax</span>. Middle: <span class='hi'>5%</span>.</div>
+    <div class="beat-line" data-say="Meanwhile, any player who climbs into the top bracket pays thirty five percent on their excess wealth. Every dollar collected is distributed evenly across the room.">Top bracket: <span class='gold'>35% tax</span> → shared UBI.</div>
+    <div class="beat-line" data-say="Notice we did not ban getting rich. Winning coins and compounding still reward lucky players. We only added a stronger brake at the very top. Watch what happens.">Getting rich is still allowed — with a <span class='green'>top brake</span>.</div>
+  </div>
+</section>
+<section class="scene" data-scene="9">
+  <div class="caption-stack">
+    <div class="beat-line" data-say="Look at the arena now. The entire shape of the economy just changed. Instead of one giant golden monster surrounded by gray dots, a vibrant green middle class appears.">A vibrant <span class='green'>middle class</span> emerges across the room.</div>
+    <div class="beat-line" data-say="Top players still wear crowns and still hold two or three times more cash than average. Success still exists, and the game stays exciting.">Winners still earn <span class='gold'>crowns</span> — without total monopoly.</div>
+    <div class="beat-line" data-say="Look at the top ten percent bar: instead of rocketing past ninety percent, it stabilizes right around twenty five to thirty five percent and holds steady.">Top 10% stabilizes at a <span class='green'>healthy ~30%</span>.</div>
+    <div class="beat-line" data-say="And the locked out counter stays near zero. Mathematically, progressive redistribution is the only force strong enough to counterbalance exponential compounding.">Progressive tax counterbalances <span class='gold'>compounding</span>.</div>
+  </div>
+</section>
+<section class="scene" data-scene="10">
+  <div class="caption-stack">
+    <div class="beat-line" data-say="If progressive taxes stabilize the simulation so cleanly, why does extreme inequality still explode in the real world? Because our simulation is missing one realistic rule.">Why does inequality still explode in <span class='red'>real life</span>?</div>
+    <div class="beat-line" data-say="Let us add Tax Loopholes. In this new test, we keep the exact same thirty five percent progressive tax on paper, nothing changes in the law.">Same <span class='green'>35% progressive tax</span> — on paper.</div>
+    <div class="beat-line" data-say="But once a player becomes one of the richest three dots in the room, they unlock a hidden shield: an Offshore Vault that hides seventy percent of their wealth from tax.">Top 3 unlock an <span class='red'>Offshore Vault</span> (70% shielded).</div>
+    <div class="beat-line" data-say="Every other player still follows the normal rules. Only the top three get the shield. Let us see if three shielded players can break the entire sixty player economy.">Can just <span class='red'>3 shielded players</span> break the room?</div>
+  </div>
+</section>
+<section class="scene" data-scene="11">
+  <div class="caption-stack">
+    <div class="beat-line" data-say="Watch the red shield rings appear around the top three dots. The moment they stop paying the full top rate, the mathematical brake snaps.">Red shield rings on → the <span class='red'>brake snaps</span>.</div>
+    <div class="beat-line" data-say="Their shielded cash compounds freely again, while the tax pool shrinks dramatically. Smaller players receive a much weaker safety net and start slipping downward.">Shielded wealth compounds while the <span class='red'>safety net shrinks</span>.</div>
+    <div class="beat-line" data-say="Look at the top ten percent bar climbing right back up past seventy percent. On paper, this room has a strict progressive tax. In practice, it behaves like an untaxed monopoly.">Strict tax on paper → <span class='gold'>monopoly in practice</span>.</div>
+    <div class="beat-line" data-say="That single simulation explains a massive real world paradox: a tax system is only as strong as the loopholes you leave open at the top.">A system is only as strong as its <span class='red'>loopholes</span>.</div>
+  </div>
+</section>
+<section class="scene" data-scene="12">
+  <div class="caption-stack">
+    <div class="beat-line" data-say="Let us put all four simulations side by side on one scoreboard. Same sixty players. Same one hundred dollar start. Same fair fifty fifty coin.">All 4 experiments <span class='gold'>side by side</span>.</div>
+    <div class="beat-line" data-say="In the untaxed compounding room, the top ten percent swallowed almost everything and left the room hollow. The flat tax rescued the zero floor, but inequality still climbed.">Untaxed: <span class='red'>monopoly</span>. Flat Tax: <span class='hi'>partial fix</span>.</div>
+    <div class="beat-line" data-say="Only the clean progressive tax with basic income kept the entire room alive and balanced. And the moment loopholes returned, the monopoly came roaring back.">Clean Progressive: <span class='green'>balanced</span>. Loopholes: <span class='red'>collapsed</span>.</div>
+    <div class="beat-line" data-say="Four completely different societies emerged from the exact same people, simply by flipping one mathematical rule at a time.">Same people. Different rules. <span class='gold'>Different worlds.</span></div>
+  </div>
+</section>
+<section class="scene" data-scene="13">
+  <div class="caption-stack">
+    <div class="beat-line" data-say="The biggest lesson from this experiment is simple: when you see extreme outcomes in the real world, do not only look at the players. Look at the rules of the room.">Do not only look at the players. <span class='hi'>Look at the rules.</span></div>
+    <div class="beat-line" data-say="Because even without a single cheater, tiny invisible formulas like zero floors, compounding, and loopholes quietly decide who wins and who gets locked out.">Invisible formulas quietly decide <span class='gold'>who wins</span>.</div>
+    <div class="beat-line" data-say="Now I want to hear your experiment idea. What rule should we test in the next simulation? A wealth cap, debt with interest, or forty cars creating a phantom traffic jam?">What should we simulate next? <span class='green'>Drop a comment!</span></div>
+    <div class="beat-line" data-say="Drop your rule in the comments, and subscribe to SimLogic so you do not miss next week's live simulation.">Subscribe to <span class='gold'>SimLogic</span> for weekly simulations.</div>
+  </div>
+</section>
+<script>
+(() => {
+  const CFG = {"title": "The $100 Fair Game: How Pure Math Creates a Billionaire", "seed": 20261101, "agentCount": 60, "startCash": 100, "betAmount": 20, "scenes": [{"id": 0, "chapter": 1, "mode": "solo", "badge": "CHAPTER 1 • THE PERFECTLY FAIR START", "accent": "#4ade80", "beats": [{"say": "Imagine locking sixty ordinary people inside a giant room. Every single person walks in with the exact same starting cash: one hundred dollars.", "caption": "60 people in a room. Everyone starts with <span class='green'>$100</span>."}, {"say": "There are no geniuses here, no secret connections, and no head starts. Every player has the exact same skill, the exact same odds, and zero way to cheat.", "caption": "Same skill. Same odds. <span class='hi'>Zero cheating allowed.</span>"}, {"say": "If you ask most people what happens in a completely fair game like this, their intuition says everyone should stay roughly equal, hovering somewhere near one hundred dollars.", "caption": "Intuition says: everyone should stay <span class='green'>roughly equal</span>."}, {"say": "That sounds completely logical. It is also completely wrong. Because pure mathematics has a hidden trap waiting inside fairness itself.", "caption": "That intuition is <span class='red'>completely wrong</span>."}]}, {"id": 1, "chapter": 1, "mode": "duel", "badge": "CHAPTER 1 • ONE SIMPLE RULE (50/50)", "accent": "#38bdf8", "beats": [{"say": "To see why, let us zoom in on just two players and turn on one simple rule. Whenever two people meet, they flip a perfectly fair fifty fifty coin.", "caption": "Rule #1: Every meeting = a <span class='hi'>fair 50/50 coin flip</span>."}, {"say": "Heads, the player on the left wins twenty dollars. Tails, the player on the right wins twenty dollars. No house fee, no bias, pure fifty fifty.", "caption": "Winner takes <span class='green'>+$20</span>. Loser pays <span class='red'>-$20</span>."}, {"say": "Watch that single flip resolve. In one second, perfect equality breaks. One player climbs to one hundred twenty dollars, while the other drops to eighty.", "caption": "One flip breaks symmetry: <span class='green'>$120</span> vs <span class='red'>$80</span>."}, {"say": "Still no big deal, right? The loser can easily win the next flip and bounce right back. At least, that is what happens when only two people play.", "caption": "Easy to bounce back... right? Let us <span class='hi'>zoom out</span>."}]}, {"id": 2, "chapter": 2, "mode": "fair_early", "badge": "CHAPTER 2 • 60 PLAYERS, PURE 50/50", "accent": "#38bdf8", "beats": [{"say": "Now we zoom out to all sixty players moving around the room. Total money in this economy is fixed at six thousand dollars. Not a single dollar is created or destroyed.", "caption": "60 players • Fixed economy of <span class='hi'>$6,000</span>."}, {"say": "Every time two players collide, that exact same fifty fifty coin flips and twenty dollars changes hands. At first, the room looks healthy and balanced.", "caption": "Early trades look <span class='green'>healthy and balanced</span>."}, {"say": "Some players drift up to one hundred forty dollars. Others slip down to sixty. If you look at the top ten percent bar on the right, they barely own more than anyone else.", "caption": "The <span class='gold'>Top 10%</span> barely lead at the start."}, {"say": "So far, fairness seems to be working. Everybody is still in the game, and every loss looks temporary. But watch what happens when we speed up time.", "caption": "Now let us <span class='hi'>speed up time</span>..."}]}, {"id": 3, "chapter": 2, "mode": "fair_wall", "badge": "CHAPTER 2 • THE ZERO-DOLLAR WALL", "accent": "#fb7185", "beats": [{"say": "Five hundred fair coin flips later, something eerie appears. Look at the gray dots with X eyes. Those players hit a bad streak and dropped all the way to zero dollars.", "caption": "500 fair trades later: <span class='red'>gray dots</span> hit $0."}, {"say": "Here is the mathematical trap: in this room, you cannot bet money you do not have. Once you hit zero dollars, you hit the Zero Dollar Wall.", "caption": "Hit <span class='red'>$0</span> → you hit the <span class='red'>Zero-Dollar Wall</span>."}, {"say": "You can never win a coin flip again because you have nothing left to wager. Meanwhile, the survivors have no upper ceiling. They can keep winning forever.", "caption": "Hard floor at <span class='red'>$0</span>. Zero ceiling at the <span class='gold'>top</span>."}, {"say": "Even in a one hundred percent fair game with zero cheating, random chance plus a hard zero floor quietly knocks players out and concentrates wealth at the top.", "caption": "Pure luck + a $0 floor = <span class='gold'>natural inequality</span>."}]}, {"id": 4, "chapter": 3, "mode": "compound_on", "badge": "CHAPTER 3 • FLIPPING THE +3% SWITCH", "accent": "#facc15", "beats": [{"say": "Now let us make this room look a little more like the real world. In real life, extra cash does not just sit in your pocket doing nothing.", "caption": "In real life, extra cash <span class='gold'>does not sit still</span>."}, {"say": "When you have surplus money, you invest it in stocks, real estate, or businesses that earn a return. So let us flip one tiny switch: three percent compounding.", "caption": "Flip 1 real switch: <span class='gold'>+3% compounding</span>."}, {"say": "Three percent sounds tiny and harmless. If you have one hundred dollars, you barely notice three extra dollars. But if you have five hundred dollars, you earn fifteen.", "caption": "3% of $100 = $3. 3% of $500 = <span class='gold'>$15</span>."}, {"say": "Watch the toggle switch turn gold and keep your eyes on the richest three dots in the arena. The math is about to shift from linear to exponential.", "caption": "Watch the math shift to <span class='gold'>exponential</span>."}]}, {"id": 5, "chapter": 3, "mode": "compound_boom", "badge": "CHAPTER 3 • HOW MATH MAKES A BILLIONAIRE", "accent": "#facc15", "beats": [{"say": "Within seconds, the room transforms. Richer dots can afford bigger bets and absorb small losses without flinching, while smaller dots get wiped out by one bad coin flip.", "caption": "Giants survive bad luck. Small dots get <span class='red'>wiped out</span>."}, {"say": "Scientists call this the Matthew Effect: the bigger your pile gets, the stronger its gravitational pull becomes, drawing cash from every corner of the room.", "caption": "The <span class='gold'>Matthew Effect</span>: wealth pulls more wealth."}, {"say": "Look at the top ten percent bar now. Just six players out of sixty have swallowed nearly the entire six thousand dollar economy, while dozens sit frozen at zero.", "caption": "Top 10% swallow <span class='gold'>nearly the entire room</span>."}, {"say": "Notice that nobody broke a single rule. There were no villains and no rigged dice. Pure compounding math turned total equality into an extreme monopoly.", "caption": "No villains. No rigged dice. <span class='gold'>Pure math.</span>"}]}, {"id": 6, "chapter": 4, "mode": "flat_setup", "badge": "CHAPTER 4 • EXPERIMENT 1: THE FLAT TAX", "accent": "#38bdf8", "beats": [{"say": "So here is the big question: can taxes actually save this room? Instead of arguing politics, let us reset the room to sixty equal players and test it with pure math.", "caption": "Can <span class='hi'>taxes</span> save the room? Let us test it."}, {"say": "We keep the exact same three percent compounding rule turned on. Every player starts at one hundred dollars again, and the coin flips begin.", "caption": "Reset: 60 players × $100 + <span class='gold'>+3% compounding</span>."}, {"say": "Our first policy test is a simple Flat Tax. Every round, every single player pays the exact same percentage, fifteen percent of their cash, into a shared pool.", "caption": "Policy #1: <span class='hi'>15% Flat Tax</span> on everyone."}, {"say": "Then the room divides that pool equally among all sixty players so nobody stays stuck at zero forever. Simple, fair, and identical for everyone. Let us run it.", "caption": "Pool split equally among all 60 players."}]}, {"id": 7, "chapter": 4, "mode": "flat_run", "badge": "CHAPTER 4 • FLAT TAX RESULTS", "accent": "#38bdf8", "beats": [{"say": "At first, the flat tax actually helps. Look at the locked out counter: because everyone gets a small dividend each round, gray dots do not stay frozen at zero.", "caption": "Good news: <span class='green'>Zero-Dollar Wall</span> is broken."}, {"say": "They get enough cash to step back into the arena and keep playing. That alone is a massive upgrade over the untaxed room.", "caption": "Broke players get cash to <span class='green'>re-enter</span> the game."}, {"say": "Wait. Look closely at the top ten percent bar. Even with a fifteen percent flat tax, the golden giants are still pulling far ahead of everyone else.", "caption": "Wait... the <span class='gold'>Top 10%</span> are STILL pulling ahead."}, {"say": "Why? Because a flat tax takes fifteen percent from struggling players too, slowing their recovery, while compounding still multiplies the giants at the top.", "caption": "Flat tax slows the poor while <span class='gold'>giants still compound</span>."}]}, {"id": 8, "chapter": 5, "mode": "prog_setup", "badge": "CHAPTER 5 • EXPERIMENT 2: PROGRESSIVE TAX", "accent": "#4ade80", "beats": [{"say": "Time for Experiment Two. What if we stop taxing the struggling players altogether and focus the tax only on the largest fortunes at the top?", "caption": "Policy #2: Tax <span class='gold'>only the top fortunes</span>."}, {"say": "Let us turn on a Progressive Tax paired with Universal Basic Income. Anyone below one hundred dollars pays zero tax. Middle players pay a light five percent.", "caption": "Under $100: <span class='green'>0% tax</span>. Middle: <span class='hi'>5%</span>."}, {"say": "Meanwhile, any player who climbs into the top bracket pays thirty five percent on their excess wealth. Every dollar collected is distributed evenly across the room.", "caption": "Top bracket: <span class='gold'>35% tax</span> → shared UBI."}, {"say": "Notice we did not ban getting rich. Winning coins and compounding still reward lucky players. We only added a stronger brake at the very top. Watch what happens.", "caption": "Getting rich is still allowed — with a <span class='green'>top brake</span>."}]}, {"id": 9, "chapter": 5, "mode": "prog_run", "badge": "CHAPTER 5 • THE ROOM FINDS BALANCE", "accent": "#4ade80", "beats": [{"say": "Look at the arena now. The entire shape of the economy just changed. Instead of one giant golden monster surrounded by gray dots, a vibrant green middle class appears.", "caption": "A vibrant <span class='green'>middle class</span> emerges across the room."}, {"say": "Top players still wear crowns and still hold two or three times more cash than average. Success still exists, and the game stays exciting.", "caption": "Winners still earn <span class='gold'>crowns</span> — without total monopoly."}, {"say": "Look at the top ten percent bar: instead of rocketing past ninety percent, it stabilizes right around twenty five to thirty five percent and holds steady.", "caption": "Top 10% stabilizes at a <span class='green'>healthy ~30%</span>."}, {"say": "And the locked out counter stays near zero. Mathematically, progressive redistribution is the only force strong enough to counterbalance exponential compounding.", "caption": "Progressive tax counterbalances <span class='gold'>compounding</span>."}]}, {"id": 10, "chapter": 6, "mode": "loop_setup", "badge": "CHAPTER 6 • THE REAL-WORLD TWIST", "accent": "#fb7185", "beats": [{"say": "If progressive taxes stabilize the simulation so cleanly, why does extreme inequality still explode in the real world? Because our simulation is missing one realistic rule.", "caption": "Why does inequality still explode in <span class='red'>real life</span>?"}, {"say": "Let us add Tax Loopholes. In this new test, we keep the exact same thirty five percent progressive tax on paper, nothing changes in the law.", "caption": "Same <span class='green'>35% progressive tax</span> — on paper."}, {"say": "But once a player becomes one of the richest three dots in the room, they unlock a hidden shield: an Offshore Vault that hides seventy percent of their wealth from tax.", "caption": "Top 3 unlock an <span class='red'>Offshore Vault</span> (70% shielded)."}, {"say": "Every other player still follows the normal rules. Only the top three get the shield. Let us see if three shielded players can break the entire sixty player economy.", "caption": "Can just <span class='red'>3 shielded players</span> break the room?"}]}, {"id": 11, "chapter": 6, "mode": "loop_run", "badge": "CHAPTER 6 • LOOPHOLES BREAK THE SYSTEM", "accent": "#fb7185", "beats": [{"say": "Watch the red shield rings appear around the top three dots. The moment they stop paying the full top rate, the mathematical brake snaps.", "caption": "Red shield rings on → the <span class='red'>brake snaps</span>."}, {"say": "Their shielded cash compounds freely again, while the tax pool shrinks dramatically. Smaller players receive a much weaker safety net and start slipping downward.", "caption": "Shielded wealth compounds while the <span class='red'>safety net shrinks</span>."}, {"say": "Look at the top ten percent bar climbing right back up past seventy percent. On paper, this room has a strict progressive tax. In practice, it behaves like an untaxed monopoly.", "caption": "Strict tax on paper → <span class='gold'>monopoly in practice</span>."}, {"say": "That single simulation explains a massive real world paradox: a tax system is only as strong as the loopholes you leave open at the top.", "caption": "A system is only as strong as its <span class='red'>loopholes</span>."}]}, {"id": 12, "chapter": 7, "mode": "scoreboard", "badge": "CHAPTER 7 • ALL 4 ECONOMIES COMPARED", "accent": "#facc15", "beats": [{"say": "Let us put all four simulations side by side on one scoreboard. Same sixty players. Same one hundred dollar start. Same fair fifty fifty coin.", "caption": "All 4 experiments <span class='gold'>side by side</span>."}, {"say": "In the untaxed compounding room, the top ten percent swallowed almost everything and left the room hollow. The flat tax rescued the zero floor, but inequality still climbed.", "caption": "Untaxed: <span class='red'>monopoly</span>. Flat Tax: <span class='hi'>partial fix</span>."}, {"say": "Only the clean progressive tax with basic income kept the entire room alive and balanced. And the moment loopholes returned, the monopoly came roaring back.", "caption": "Clean Progressive: <span class='green'>balanced</span>. Loopholes: <span class='red'>collapsed</span>."}, {"say": "Four completely different societies emerged from the exact same people, simply by flipping one mathematical rule at a time.", "caption": "Same people. Different rules. <span class='gold'>Different worlds.</span>"}]}, {"id": 13, "chapter": 7, "mode": "outro", "badge": "SIMLOGIC • WHAT SHOULD WE SIMULATE NEXT?", "accent": "#38bdf8", "beats": [{"say": "The biggest lesson from this experiment is simple: when you see extreme outcomes in the real world, do not only look at the players. Look at the rules of the room.", "caption": "Do not only look at the players. <span class='hi'>Look at the rules.</span>"}, {"say": "Because even without a single cheater, tiny invisible formulas like zero floors, compounding, and loopholes quietly decide who wins and who gets locked out.", "caption": "Invisible formulas quietly decide <span class='gold'>who wins</span>."}, {"say": "Now I want to hear your experiment idea. What rule should we test in the next simulation? A wealth cap, debt with interest, or forty cars creating a phantom traffic jam?", "caption": "What should we simulate next? <span class='green'>Drop a comment!</span>"}, {"say": "Drop your rule in the comments, and subscribe to SimLogic so you do not miss next week's live simulation.", "caption": "Subscribe to <span class='gold'>SimLogic</span> for weekly simulations."}]}]};
+  const SCENES = CFG.scenes || [];
+  const canvas = document.getElementById('simCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = 1920, H = 1080;
+
+  function resize() {
+    const w = window.innerWidth || 1920;
+    const h = window.innerHeight || 1080;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w; canvas.height = h;
+    }
+  }
+  resize();
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function easeOutCubic(x) {
+    const c = Math.max(0, Math.min(1, x));
+    return 1 - Math.pow(1 - c, 3);
+  }
+
+  const AX = 60, AY = 114, AW = 1230, AH = 770;
+  const N = CFG.agentCount || 60;
+  const START_CASH = CFG.startCash || 100;
+  const BET = CFG.betAmount || 20;
+  const TOTAL = N * START_CASH;
+
+  function makeInitialAgents(rng) {
+    const arr = [];
+    const cols = 10, rows = Math.ceil(N / cols);
+    for (let i = 0; i < N; i++) {
+      const c = i % cols, r = Math.floor(i / cols);
+      const gx = AX + 96 + c * ((AW - 192) / (cols - 1));
+      const gy = AY + 82 + r * ((AH - 164) / Math.max(1, rows - 1));
+      const ang = rng() * Math.PI * 2;
+      const spd = 3.0 + rng() * 2.2;
+      arr.push({
+        id: i, x: gx, y: gy,
+        vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+        cash: START_CASH
+      });
+    }
+    return arr;
+  }
+
+  function takeSnap(agents, trades, sparks, taxPool) {
+    const cash = new Float32Array(N);
+    const pos = new Float32Array(N * 2);
+    const vel = new Float32Array(N * 2);
+    let broke = 0, maxCash = 0;
+    const sorted = [];
+    for (let i = 0; i < N; i++) {
+      const a = agents[i];
+      cash[i] = a.cash;
+      pos[i * 2] = a.x; pos[i * 2 + 1] = a.y;
+      vel[i * 2] = a.vx; vel[i * 2 + 1] = a.vy;
+      if (a.cash < 1.0) broke++;
+      if (a.cash > maxCash) maxCash = a.cash;
+      sorted.push({ id: i, c: a.cash });
+    }
+    sorted.sort((a, b) => b.c - a.c);
+    const topK = Math.max(1, Math.round(N * 0.1));
+    let topSum = 0;
+    for (let i = 0; i < topK; i++) topSum += sorted[i].c;
+    return {
+      trades, broke, maxCash, taxPool: taxPool || 0,
+      top10Pct: (topSum / TOTAL) * 100,
+      topIds: [sorted[0].id, sorted[1].id, sorted[2].id],
+      cash, pos, vel, sparks
+    };
+  }
+
+  function runSim(opts) {
+    const rng = mulberry32(opts.seed);
+    const agents = makeInitialAgents(rng);
+    const snaps = [takeSnap(agents, 0, [], 0)];
+    let totalTrades = 0;
+    const ticks = opts.ticks || 200;
+
+    for (let tick = 1; tick <= ticks; tick++) {
+      const compOn = opts.compAfter != null ? (tick > opts.compAfter) : !!opts.compound;
+      const spdMul = compOn ? 1.45 : (tick <= 60 ? 1.15 : 1.65);
+
+      for (let i = 0; i < N; i++) {
+        const a = agents[i];
+        const rad = 13 + Math.sqrt(Math.max(a.cash, 0)) * 1.08;
+        const slow = a.cash < 1.0 ? 0.18 : 1.0;
+        a.x += a.vx * spdMul * slow;
+        a.y += a.vy * spdMul * slow;
+        if (a.x < AX + rad + 12) { a.x = AX + rad + 12; a.vx = Math.abs(a.vx); }
+        if (a.x > AX + AW - rad - 12) { a.x = AX + AW - rad - 12; a.vx = -Math.abs(a.vx); }
+        if (a.y < AY + rad + 12) { a.y = AY + rad + 12; a.vy = Math.abs(a.vy); }
+        if (a.y > AY + AH - rad - 12) { a.y = AY + AH - rad - 12; a.vy = -Math.abs(a.vy); }
+      }
+
+      const active = [];
+      for (let i = 0; i < N; i++) if (agents[i].cash >= BET) active.push(i);
+      const sparks = [];
+      const perTick = opts.tradesPerTick
+        ? opts.tradesPerTick(tick)
+        : (compOn ? 8 : (tick <= 60 ? 3 : 10));
+
+      for (let k = 0; k < perTick && active.length >= 2; k++) {
+        const i1 = active[Math.floor(rng() * active.length)];
+        const i2 = active[Math.floor(rng() * active.length)];
+        if (i1 === i2) continue;
+        const a = agents[i1], b = agents[i2];
+        if (a.cash < BET || b.cash < BET) continue;
+        let winA = rng() < 0.5;
+        let amt = BET;
+        if (compOn) {
+          const edge = opts.compEdge != null ? opts.compEdge : 0.21;
+          const pA = 0.5 + ((a.cash - b.cash) / Math.max(a.cash + b.cash, 1)) * edge;
+          winA = rng() < Math.max(0.22, Math.min(0.78, pA));
+          amt = Math.min(a.cash, b.cash, Math.max(BET, Math.round(Math.min(a.cash, b.cash) * 0.28)));
+        }
+        if (winA) { a.cash += amt; b.cash -= amt; }
+        else { b.cash += amt; a.cash -= amt; }
+        totalTrades++;
+        if (sparks.length < 3) {
+          sparks.push({ x1: winA ? b.x : a.x, y1: winA ? b.y : a.y, x2: winA ? a.x : b.x, y2: winA ? a.y : b.y });
+        }
+      }
+
+      // Compounding Matthew effect (strictly zero-sum)
+      if (compOn) {
+        const feeRate = opts.compFee != null ? opts.compFee : 0.016;
+        const expPow = opts.compExp != null ? opts.compExp : 1.58;
+        let pool = 0;
+        for (let i = 0; i < N; i++) {
+          if (agents[i].cash > 2) {
+            const fee = agents[i].cash * feeRate;
+            agents[i].cash -= fee;
+            pool += fee;
+          }
+        }
+        let wsum = 0;
+        const ws = new Float32Array(N);
+        for (let i = 0; i < N; i++) {
+          ws[i] = Math.pow(Math.max(agents[i].cash, 0), expPow);
+          wsum += ws[i];
+        }
+        if (wsum > 0) {
+          for (let i = 0; i < N; i++) agents[i].cash += pool * (ws[i] / wsum);
+        }
+      }
+
+      // Tax Policies
+      let taxCollected = 0;
+      if (opts.tax === 'flat' && tick % 5 === 0) {
+        for (let i = 0; i < N; i++) {
+          const t = agents[i].cash * 0.15;
+          agents[i].cash -= t;
+          taxCollected += t;
+        }
+        const ubi = taxCollected / N;
+        for (let i = 0; i < N; i++) agents[i].cash += ubi;
+      } else if ((opts.tax === 'progressive' || opts.tax === 'loophole') && tick % 4 === 0) {
+        const ranked = agents.map((a, idx) => ({ idx, c: a.cash })).sort((a, b) => b.c - a.c);
+        const shielded = new Set(opts.tax === 'loophole' ? [ranked[0].idx, ranked[1].idx, ranked[2].idx] : []);
+        for (let i = 0; i < N; i++) {
+          const c = agents[i].cash;
+          let t = 0;
+          if (c > 100 && c <= 165) {
+            t = (c - 100) * 0.05;
+          } else if (c > 165) {
+            t = 65 * 0.05 + (c - 165) * 0.35;
+          }
+          if (shielded.has(i)) t *= 0.30; // 70% shielded offshore
+          agents[i].cash -= t;
+          taxCollected += t;
+        }
+        const ubi = taxCollected / N;
+        for (let i = 0; i < N; i++) agents[i].cash += ubi;
+      }
+
+      snaps.push(takeSnap(agents, totalTrades, sparks, taxCollected));
+    }
+    return snaps;
+  }
+
+  // Pre-compute all 4 deterministic experiments
+  // 1) Main story: 0..60 fair_early | 60..210 fair_wall | 210..360 compound_on + boom
+  const SIM_MAIN = runSim({
+    seed: CFG.seed || 20261101,
+    ticks: 360,
+    compAfter: 210,
+    compFee: 0.0065,
+    compExp: 1.42,
+    compEdge: 0.13,
+    tradesPerTick: (tk) => tk <= 60 ? 3 : (tk <= 210 ? 11 : 9)
+  });
+
+  // 2) Experiment 1: 15% Flat Tax + Compounding
+  const SIM_FLAT = runSim({
+    seed: (CFG.seed || 20261101) + 101,
+    ticks: 220,
+    compound: true,
+    compFee: 0.044,
+    compExp: 1.72,
+    compEdge: 0.25,
+    tax: 'flat'
+  });
+
+  // 3) Experiment 2: Clean Progressive Tax (0% / 5% / 35%) + UBI
+  const SIM_PROG = runSim({
+    seed: (CFG.seed || 20261101) + 202,
+    ticks: 220,
+    compound: true,
+    compFee: 0.020,
+    compExp: 1.48,
+    compEdge: 0.16,
+    tax: 'progressive'
+  });
+
+  // 4) Experiment 3: Progressive Tax + Top-3 Offshore Loopholes (70% shielded)
+  const SIM_LOOP = runSim({
+    seed: (CFG.seed || 20261101) + 303,
+    ticks: 240,
+    compound: true,
+    compFee: 0.046,
+    compExp: 1.80,
+    compEdge: 0.24,
+    tax: 'loophole'
+  });
+
+  // Expose summary stats for automated audit verification
+  window.__EP01_STATS = {
+    fair_wall: {
+      top10: +SIM_MAIN[210].top10Pct.toFixed(1),
+      broke: SIM_MAIN[210].broke,
+      max: Math.round(SIM_MAIN[210].maxCash),
+      trades: SIM_MAIN[210].trades
+    },
+    compound_mid: { top10: +SIM_MAIN[275].top10Pct.toFixed(1) },
+    compound: {
+      top10: +SIM_MAIN[360].top10Pct.toFixed(1),
+      broke: SIM_MAIN[360].broke,
+      max: Math.round(SIM_MAIN[360].maxCash)
+    },
+    flat: {
+      top10: +SIM_FLAT[220].top10Pct.toFixed(1),
+      broke: SIM_FLAT[220].broke,
+      max: Math.round(SIM_FLAT[220].maxCash)
+    },
+    progressive: {
+      top10: +SIM_PROG[220].top10Pct.toFixed(1),
+      broke: SIM_PROG[220].broke,
+      max: Math.round(SIM_PROG[220].maxCash)
+    },
+    loophole: {
+      top10: +SIM_LOOP[240].top10Pct.toFixed(1),
+      broke: SIM_LOOP[240].broke,
+      max: Math.round(SIM_LOOP[240].maxCash)
+    }
+  };
+
+  function rrect(x, y, w, h, r) {
+    const rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y); ctx.lineTo(x + w - rad, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+    ctx.lineTo(x + w, y + h - rad);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+    ctx.lineTo(x + rad, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+    ctx.lineTo(x, y + rad);
+    ctx.quadraticCurveTo(x, y, x + rad, y);
+    ctx.closePath();
+  }
+
+  function drawCrown(cx, cy, s) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#713f12'; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(-s, 0); ctx.lineTo(-s * 0.85, -s * 0.95); ctx.lineTo(-s * 0.3, -s * 0.4);
+    ctx.lineTo(0, -s * 1.18); ctx.lineTo(s * 0.3, -s * 0.4); ctx.lineTo(s * 0.85, -s * 0.95);
+    ctx.lineTo(s, 0); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawBlobBody(x, y, r, cash, opts = {}) {
+    if (r < 2) return;
+    const broke = cash < 1.0;
+    const isTop = !!opts.isTop;
+    const fill = opts.fill || (broke ? '#334155' : (isTop ? '#facc15' : (cash >= 180 ? '#f59e0b' : (cash < 65 ? '#fb7185' : '#22c55e'))));
+    const stroke = opts.stroke || (broke ? '#64748b' : (isTop ? '#fef08a' : (cash >= 180 ? '#fde68a' : (cash < 65 ? '#fda4af' : '#86efac'))));
+
+    if (opts.shield) {
+      ctx.save();
+      ctx.strokeStyle = '#fb7185';
+      ctx.lineWidth = 4;
+      ctx.setLineDash([10, 6]);
+      ctx.beginPath();
+      ctx.arc(x, y, r + 13 + Math.sin((opts.time || 0) * 6) * 3, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(251, 113, 133, 0.14)';
+      ctx.fill();
+      ctx.restore();
+    } else if (isTop || opts.glow) {
+      ctx.beginPath();
+      ctx.arc(x, y, r + 11, 0, Math.PI * 2);
+      ctx.fillStyle = opts.glow || 'rgba(250, 204, 21, 0.22)';
+      ctx.fill();
+    }
+
+    ctx.beginPath();
+    ctx.ellipse(x, y + r * 0.96, r * 0.70, r * 0.16, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(0,0,0,0.32)';
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = fill; ctx.fill();
+    ctx.lineWidth = Math.max(2.2, r * 0.055);
+    ctx.strokeStyle = stroke; ctx.stroke();
+
+    const ex = r * 0.30, ey = y - r * 0.10;
+    const lx = (opts.lookX || 0) * r * 0.10;
+    if (broke) {
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = Math.max(2.2, r * 0.09);
+      const sz = r * 0.16;
+      [-ex, ex].forEach(ox => {
+        ctx.beginPath();
+        ctx.moveTo(x + ox - sz, ey - sz); ctx.lineTo(x + ox + sz, ey + sz);
+        ctx.moveTo(x + ox + sz, ey - sz); ctx.lineTo(x + ox - sz, ey + sz);
+        ctx.stroke();
+      });
+    } else {
+      const er = Math.max(2.5, r * 0.14);
+      [-ex, ex].forEach(ox => {
+        ctx.beginPath();
+        ctx.arc(x + ox + lx, ey, er, 0, Math.PI * 2);
+        ctx.fillStyle = '#0f172a'; ctx.fill();
+        ctx.beginPath();
+        ctx.arc(x + ox + lx - er * 0.3, ey - er * 0.3, er * 0.35, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff'; ctx.fill();
+      });
+      if (r >= 52) {
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4.5; ctx.lineCap = 'round';
+        ctx.beginPath();
+        if (opts.mood === 'sad') {
+          ctx.arc(x + lx, y + r * 0.36, r * 0.18, Math.PI * 1.15, Math.PI * 1.85);
+        } else if (opts.mood === 'happy') {
+          ctx.arc(x + lx, y + r * 0.14, r * 0.22, Math.PI * 0.12, Math.PI * 0.88);
+        } else {
+          ctx.arc(x + lx, y + r * 0.16, r * 0.16, Math.PI * 0.18, Math.PI * 0.82);
+        }
+        ctx.stroke();
+      }
+    }
+
+    if (opts.priceTag) {
+      const tw = 176, th = 58;
+      rrect(x - tw / 2, y - r - th - 22, tw, th, 16);
+      ctx.fillStyle = '#1e293b'; ctx.fill();
+      ctx.strokeStyle = opts.tagColor || '#4ade80'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.font = '900 34px sans-serif';
+      ctx.fillStyle = opts.tagColor || '#4ade80'; ctx.textAlign = 'center';
+      ctx.fillText(opts.priceTag, x, y - r - th + 19);
+    }
+  }
+
+  // Dedicated top-layer pass so crowns & dollar badges NEVER get covered by other dots
+  function drawTopBadgeOverlay(x, y, r, cash, hasShield) {
+    drawCrown(x, y - r - 6, Math.min(24, r * 0.50));
+    const txt = '$' + Math.round(cash).toLocaleString('en-US');
+    ctx.font = '900 20px sans-serif';
+    const tw = Math.max(76, ctx.measureText(txt).width + 22);
+    const bx = Math.max(AX + 8, Math.min(AX + AW - tw - 8, x - tw / 2));
+    const by = Math.min(AY + AH - 36, y + r + 8);
+    rrect(bx, by, tw, 30, 8);
+    ctx.fillStyle = 'rgba(11, 17, 32, 0.92)'; ctx.fill();
+    ctx.strokeStyle = hasShield ? '#fb7185' : '#facc15'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = hasShield ? '#fda4af' : '#fef08a';
+    ctx.textAlign = 'center';
+    ctx.fillText(txt, bx + tw / 2, by + 22);
+  }
+
+  function drawHeader(sc, scIdx, p) {
+    ctx.fillStyle = '#0b1120';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.09)';
+    for (let x = 36; x < W; x += 52) {
+      for (let y = 36; y < H; y += 52) ctx.fillRect(x, y, 2.2, 2.2);
+    }
+
+    // Subtle global episode progress bar at top edge
+    const globalP = (scIdx + p) / Math.max(1, SCENES.length);
+    ctx.fillStyle = 'rgba(30, 41, 59, 0.8)';
+    ctx.fillRect(0, 0, W, 6);
+    ctx.fillStyle = sc.accent || '#38bdf8';
+    ctx.fillRect(0, 0, W * globalP, 6);
+
+    // Left Chapter Pill
+    ctx.font = '800 23px sans-serif';
+    const bw = Math.max(460, ctx.measureText(sc.badge).width + 92);
+    rrect(60, 26, bw, 60, 16);
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.94)'; ctx.fill();
+    ctx.strokeStyle = sc.accent; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(94, 56, 8.5, 0, Math.PI * 2); ctx.fillStyle = sc.accent; ctx.fill();
+    ctx.fillStyle = '#f8fafc'; ctx.textAlign = 'left';
+    ctx.fillText(sc.badge, 116, 64);
+
+    // Right Brand Watermark Pill
+    rrect(1640, 26, 220, 60, 16);
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.88)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.font = '900 24px sans-serif'; ctx.fillStyle = '#facc15'; ctx.textAlign = 'center';
+    ctx.fillText('SIMLOGIC', 1750, 64);
+  }
+
+  function drawArenaAndPanel(sim, tStart, tEnd, p, t, opts) {
+    const tickF = tStart + p * (tEnd - tStart);
+    const maxIdx = sim.length - 1;
+    const i0 = Math.max(0, Math.min(maxIdx, Math.floor(tickF)));
+    const i1 = Math.max(0, Math.min(maxIdx, i0 + 1));
+    const fr = tickF - i0;
+    const s0 = sim[i0], s1 = sim[i1];
+
+    // Arena Box
+    rrect(AX, AY, AW, AH, 26);
+    ctx.fillStyle = '#111827'; ctx.fill();
+    ctx.strokeStyle = opts.arenaBorder || 'rgba(56, 189, 248, 0.35)';
+    ctx.lineWidth = 3.5; ctx.stroke();
+
+    // Arena top label + trade counter
+    const curTrades = Math.round(s0.trades + (s1.trades - s0.trades) * fr);
+    ctx.font = '800 18px sans-serif'; ctx.fillStyle = 'rgba(148,163,184,0.65)'; ctx.textAlign = 'left';
+    ctx.fillText(opts.arenaTitle || 'SIMULATION ARENA • 60 PLAYERS • $6,000 FIXED', AX + 26, AY + 34);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#38bdf8';
+    ctx.fillText('TRADES: ' + curTrades.toLocaleString('en-US'), AX + AW - 26, AY + 34);
+
+    // Sparks
+    if (opts.showSparks !== false && s1.sparks) {
+      s1.sparks.forEach(sp => {
+        ctx.strokeStyle = opts.sparkColor || 'rgba(56,189,248,0.52)';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(sp.x1, sp.y1); ctx.lineTo(sp.x2, sp.y2); ctx.stroke();
+        const cx = sp.x1 + (sp.x2 - sp.x1) * fr;
+        const cy = sp.y1 + (sp.y2 - sp.y1) * fr;
+        ctx.beginPath(); ctx.arc(cx, cy, 7.5, 0, Math.PI * 2); ctx.fillStyle = '#facc15'; ctx.fill();
+      });
+    }
+
+    // Draw agents sorted by wealth
+    const order = [];
+    for (let i = 0; i < N; i++) {
+      order.push({ i, c: s0.cash[i] + (s1.cash[i] - s0.cash[i]) * fr });
+    }
+    order.sort((a, b) => a.c - b.c);
+    const topSet = new Set(opts.showCrowns ? s1.topIds : []);
+    const topRenderList = [];
+
+    for (const it of order) {
+      const i = it.i;
+      const x = s0.pos[i * 2] + (s1.pos[i * 2] - s0.pos[i * 2]) * fr;
+      const y = s0.pos[i * 2 + 1] + (s1.pos[i * 2 + 1] - s0.pos[i * 2 + 1]) * fr;
+      const r = 13 + Math.sqrt(Math.max(it.c, 0)) * 1.08;
+      const isTop = topSet.has(i) && it.c > 135;
+      const hasShield = !!opts.showShield && topSet.has(i);
+      drawBlobBody(x, y, r, it.c, { isTop, shield: hasShield, time: t });
+      if (isTop) topRenderList.push({ x, y, r, c: it.c, shield: hasShield });
+    }
+
+    // Second pass: crowns & dollar pills on top of ALL dots
+    for (const tr of topRenderList) {
+      drawTopBadgeOverlay(tr.x, tr.y, tr.r, tr.c, tr.shield);
+    }
+
+    // Optional policy overlay banner inside arena for setup scenes
+    if (opts.setupOverlay) {
+      const ov = opts.setupOverlay;
+      const enter = easeOutCubic(Math.min(1, p * 3.0));
+      ctx.save();
+      ctx.globalAlpha = enter * 0.96;
+      const ow = 760, oh = 360;
+      const ox = AX + (AW - ow) / 2, oy = AY + (AH - oh) / 2;
+      rrect(ox, oy, ow, oh, 28);
+      ctx.fillStyle = 'rgba(11, 17, 32, 0.95)'; ctx.fill();
+      ctx.strokeStyle = ov.color; ctx.lineWidth = 4; ctx.stroke();
+
+      ctx.font = '900 22px sans-serif'; ctx.fillStyle = ov.color; ctx.textAlign = 'center';
+      ctx.fillText(ov.kicker, ox + ow / 2, oy + 56);
+
+      ctx.font = '900 44px sans-serif'; ctx.fillStyle = '#f8fafc';
+      ctx.fillText(ov.title, ox + ow / 2, oy + 116);
+
+      ov.lines.forEach((ln, li) => {
+        const ly = oy + 166 + li * 58;
+        rrect(ox + 44, ly - 32, ow - 88, 46, 12);
+        ctx.fillStyle = '#1e293b'; ctx.fill();
+        ctx.font = '800 25px sans-serif'; ctx.fillStyle = '#e2e8f0'; ctx.textAlign = 'center';
+        ctx.fillText(ln, ox + ow / 2, ly);
+      });
+      ctx.restore();
+    }
+
+    // Right Telemetry Panel
+    const RX = 1326, RW = 534;
+
+    // 1. Policy Switch Card
+    rrect(RX, AY, RW, 134, 22);
+    ctx.fillStyle = '#111827'; ctx.fill();
+    ctx.strokeStyle = opts.switchOn ? opts.switchColor : 'rgba(148,163,184,0.28)';
+    ctx.lineWidth = 3; ctx.stroke();
+
+    ctx.font = '800 25px sans-serif'; ctx.fillStyle = opts.switchOn ? opts.switchColor : '#94a3b8';
+    ctx.textAlign = 'left';
+    ctx.fillText(opts.switchLabel || '+3% COMPOUNDING', RX + 28, AY + 58);
+
+    ctx.font = '700 18px sans-serif'; ctx.fillStyle = '#94a3b8';
+    ctx.fillText(opts.switchSub || 'REAL-WORLD RULE', RX + 28, AY + 94);
+
+    const swP = opts.switchAnim ? easeOutCubic(Math.min(1, p * 4.0)) : (opts.switchOn ? 1 : 0);
+    const sx = RX + RW - 144, sy = AY + 40;
+    rrect(sx, sy, 116, 52, 26);
+    ctx.fillStyle = swP > 0.5 ? opts.switchColor : '#334155'; ctx.fill();
+    ctx.beginPath();
+    ctx.arc(sx + 26 + swP * 64, sy + 26, 20, 0, Math.PI * 2);
+    ctx.fillStyle = '#ffffff'; ctx.fill();
+
+    // 2. Giant Top 10% Gauge + Live Trend Sparkline
+    const top10 = s0.top10Pct + (s1.top10Pct - s0.top10Pct) * fr;
+    const GY = AY + 158;
+    rrect(RX, GY, RW, 342, 22);
+    ctx.fillStyle = '#111827'; ctx.fill();
+    ctx.strokeStyle = 'rgba(148,163,184,0.25)'; ctx.lineWidth = 2.5; ctx.stroke();
+
+    ctx.font = '800 22px sans-serif'; ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'left';
+    ctx.fillText('TOP 10% OWN', RX + 28, GY + 46);
+
+    const barCol = top10 >= 65 ? '#fb7185' : (top10 >= 40 ? '#facc15' : '#4ade80');
+    ctx.font = '900 94px sans-serif'; ctx.fillStyle = barCol; ctx.textAlign = 'left';
+    ctx.fillText(Math.round(top10) + '%', RX + 28, GY + 150);
+
+    // Progress bar
+    rrect(RX + 28, GY + 178, RW - 56, 34, 12);
+    ctx.fillStyle = '#1e293b'; ctx.fill();
+    rrect(RX + 28, GY + 178, Math.max(20, ((RW - 56) * Math.min(100, top10)) / 100), 34, 12);
+    ctx.fillStyle = barCol; ctx.fill();
+
+    // Mini Live Trend Sparkline (0..i1)
+    const spX = RX + 28, spY = GY + 232, spW = RW - 56, spH = 88;
+    rrect(spX, spY, spW, spH, 12);
+    ctx.fillStyle = '#0f172a'; ctx.fill();
+    ctx.beginPath();
+    const plotEnd = Math.max(1, i1);
+    const plotSpan = Math.max(1, opts.sparkMaxTick || maxIdx);
+    for (let k = 0; k <= plotEnd; k += 2) {
+      const px = spX + 10 + (k / plotSpan) * (spW - 20);
+      const py = spY + spH - 10 - (Math.min(100, sim[k].top10Pct) / 100) * (spH - 20);
+      if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    const lx = spX + 10 + (tickF / plotSpan) * (spW - 20);
+    const ly = spY + spH - 10 - (Math.min(100, top10) / 100) * (spH - 20);
+    ctx.lineTo(lx, ly);
+    ctx.strokeStyle = barCol; ctx.lineWidth = 3.5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(lx, ly, 5.5, 0, Math.PI * 2); ctx.fillStyle = '#ffffff'; ctx.fill();
+
+    // 3. Bottom Two Metric Cards
+    const BY = GY + 366;
+    const broke = Math.round(s0.broke + (s1.broke - s0.broke) * fr);
+    const maxC = Math.round(s0.maxCash + (s1.maxCash - s0.maxCash) * fr);
+
+    rrect(RX, BY, 255, 246, 22);
+    ctx.fillStyle = '#111827'; ctx.fill();
+    ctx.strokeStyle = broke > 5 ? 'rgba(251,113,133,0.45)' : 'rgba(74,222,128,0.40)';
+    ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.font = '800 20px sans-serif'; ctx.fillStyle = broke > 5 ? '#fb7185' : '#4ade80';
+    ctx.textAlign = 'center';
+    ctx.fillText('LOCKED OUT ($0)', RX + 127, BY + 50);
+    ctx.font = '900 80px sans-serif'; ctx.fillStyle = '#f8fafc';
+    ctx.fillText(String(broke), RX + 127, BY + 162);
+    ctx.font = '700 19px sans-serif'; ctx.fillStyle = '#94a3b8';
+    ctx.fillText('of ' + N + ' players', RX + 127, BY + 210);
+
+    rrect(RX + 279, BY, 255, 246, 22);
+    ctx.fillStyle = '#111827'; ctx.fill();
+    ctx.strokeStyle = 'rgba(250,204,21,0.40)'; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.font = '800 20px sans-serif'; ctx.fillStyle = '#facc15'; ctx.textAlign = 'center';
+    ctx.fillText('RICHEST PLAYER', RX + 279 + 127, BY + 50);
+    ctx.font = '900 60px sans-serif'; ctx.fillStyle = '#facc15';
+    ctx.fillText('$' + maxC.toLocaleString('en-US'), RX + 279 + 127, BY + 158);
+    ctx.font = '700 19px sans-serif'; ctx.fillStyle = '#94a3b8';
+    ctx.fillText('started at $' + START_CASH, RX + 279 + 127, BY + 210);
+  }
+
+  function syncCaptions(t, beatTimes) {
+    const activeEl = window.__mActiveEl;
+    if (!activeEl) return;
+    const beats = [...activeEl.querySelectorAll('.beat-line[data-say]')];
+    if (!beats.length || beatTimes.length !== beats.length) return;
+    let cur = 0;
+    for (let i = 0; i < beatTimes.length; i++) {
+      if (t >= beatTimes[i] - 0.05) cur = i;
+    }
+    beats.forEach((el, idx) => {
+      const on = idx === cur;
+      el.style.opacity = on ? '1' : '0';
+      el.style.visibility = on ? 'visible' : 'hidden';
+      el.style.transform = on ? 'translate(-50%, -50%) scale(1)' : 'translate(-50%, -44%) scale(0.97)';
+    });
+  }
+
+  window.__simSeek = (t, scIdx, dur, beatTimes) => {
+    resize();
+    syncCaptions(t, beatTimes || []);
+    const sc = SCENES[scIdx] || SCENES[0];
+    const p = Math.max(0, Math.min(1, t / Math.max(dur, 0.1)));
+
+    ctx.save();
+    ctx.scale(canvas.width / W, canvas.height / H);
+    drawHeader(sc, scIdx, p);
+
+    if (sc.mode === 'solo') {
+      const pop = easeOutCubic(Math.min(1, p * 4.5));
+      const shift = p > 0.28 ? easeOutCubic(Math.min(1, (p - 0.28) * 3.5)) : 0;
+      const cx = 960 - shift * 310;
+      const bob = Math.sin(t * 3.2) * 9;
+
+      drawBlobBody(cx, 505 + bob, 128 * pop, 100, {
+        mood: 'happy', glow: 'rgba(74, 222, 128, 0.22)',
+        priceTag: '$100', tagColor: '#4ade80'
+      });
+      ctx.font = '900 34px sans-serif'; ctx.fillStyle = '#e2e8f0'; ctx.textAlign = 'center';
+      ctx.fillText('PLAYER #1 (OF 60)', cx, 692 + bob);
+
+      if (p > 0.30) {
+        const cp = Math.min(1, (p - 0.30) * 2.5);
+        const cards = [
+          { txt: '✓  Same Starting Cash ($100)', col: '#4ade80' },
+          { txt: '✓  Same Skill & Equal Odds', col: '#38bdf8' },
+          { txt: '✓  Zero Cheating Allowed', col: '#38bdf8' },
+          { txt: p > 0.74 ? '✗  Intuition: Everyone Stays Equal' : '?  Prediction: Everyone Stays Equal', col: p > 0.74 ? '#fb7185' : '#facc15' }
+        ];
+        cards.forEach((c, idx) => {
+          const ip = easeOutCubic(Math.max(0, Math.min(1, cp * 3.2 - idx * 0.55)));
+          if (ip <= 0) return;
+          ctx.save();
+          ctx.globalAlpha = ip;
+          const bx = 940 + (1 - ip) * 45, by = 235 + idx * 118;
+          rrect(bx, by, 720, 92, 20);
+          ctx.fillStyle = '#111827'; ctx.fill();
+          ctx.strokeStyle = c.col; ctx.lineWidth = 3; ctx.stroke();
+          ctx.font = '800 30px sans-serif'; ctx.fillStyle = '#f8fafc'; ctx.textAlign = 'left';
+          ctx.fillText(c.txt, bx + 36, by + 56);
+          ctx.restore();
+        });
+      }
+    }
+
+    else if (sc.mode === 'duel') {
+      const resolved = p >= 0.48;
+      const flyP = resolved ? Math.min(1, (p - 0.48) / 0.22) : 0;
+      const settled = p >= 0.68;
+
+      const leftCash = settled ? 120 : 100;
+      const rightCash = settled ? 80 : 100;
+      const leftR = settled ? 118 : 104;
+      const rightR = settled ? 90 : 104;
+
+      drawBlobBody(470, 520, leftR, leftCash, {
+        lookX: 1, mood: settled ? 'happy' : 'neutral',
+        fill: '#22c55e', stroke: '#86efac',
+        glow: settled ? 'rgba(74, 222, 128, 0.30)' : null,
+        priceTag: '$' + leftCash, tagColor: '#4ade80'
+      });
+      if (settled) drawCrown(470, 520 - leftR - 92, 28);
+
+      drawBlobBody(1450, 520, rightR, rightCash, {
+        lookX: -1, mood: settled ? 'sad' : 'neutral',
+        fill: settled ? '#fb7185' : '#38bdf8', stroke: settled ? '#fda4af' : '#bae6fd',
+        priceTag: '$' + rightCash, tagColor: settled ? '#fb7185' : '#38bdf8'
+      });
+
+      // Center spinning coin
+      const coinY = resolved ? 285 : 350 - Math.abs(Math.sin(p * Math.PI * 6)) * 120;
+      const spinScale = resolved ? 1 : Math.max(0.12, Math.abs(Math.cos(p * Math.PI * 12)));
+      ctx.save();
+      ctx.translate(960, coinY);
+      ctx.scale(spinScale, 1);
+      ctx.beginPath(); ctx.arc(0, 0, 76, 0, Math.PI * 2);
+      ctx.fillStyle = '#facc15'; ctx.fill();
+      ctx.lineWidth = 6; ctx.strokeStyle = '#fef08a'; ctx.stroke();
+      ctx.font = '900 32px sans-serif'; ctx.fillStyle = '#713f12'; ctx.textAlign = 'center';
+      ctx.fillText(resolved ? 'HEADS' : '50/50', 0, 12);
+      ctx.restore();
+
+      // Flying +$20 cash bill that cleanly vanishes upon arrival (BUG FIXED)
+      if (resolved && flyP < 0.98) {
+        const bx = 1330 + (590 - 1330) * easeOutCubic(flyP);
+        const by = 510 - Math.sin(flyP * Math.PI) * 190;
+        const alpha = flyP > 0.80 ? Math.max(0, 1 - (flyP - 0.80) / 0.18) : 1;
+        const scBill = flyP > 0.80 ? 1 - (flyP - 0.80) * 1.4 : 1;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(bx, by);
+        ctx.scale(Math.max(0.2, scBill), Math.max(0.2, scBill));
+        ctx.rotate((1 - flyP) * 0.22);
+        rrect(-76, -38, 152, 76, 14);
+        ctx.fillStyle = '#16a34a'; ctx.fill();
+        ctx.strokeStyle = '#bbf7d0'; ctx.lineWidth = 4; ctx.stroke();
+        ctx.font = '900 38px sans-serif'; ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
+        ctx.fillText('+$20', 0, 14);
+        ctx.restore();
+      }
+
+      // Clean Symmetry Broken card in center after arrival
+      if (settled) {
+        const sp = easeOutCubic(Math.min(1, (p - 0.68) * 4));
+        ctx.save();
+        ctx.globalAlpha = sp;
+        rrect(755, 470, 410, 118, 22);
+        ctx.fillStyle = '#111827'; ctx.fill();
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.stroke();
+        ctx.font = '800 22px sans-serif'; ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center';
+        ctx.fillText('AFTER 1 FAIR FLIP', 960, 514);
+        ctx.font = '900 38px sans-serif'; ctx.fillStyle = '#f8fafc';
+        ctx.fillText('$120   vs   $80', 960, 562);
+        ctx.restore();
+      }
+    }
+
+    else if (sc.mode === 'fair_early') {
+      drawArenaAndPanel(SIM_MAIN, 0, 60, p, t, {
+        arenaTitle: 'PHASE 1 • FAIR 50/50 COIN FLIPS ($20 BET)',
+        switchLabel: '+3% COMPOUNDING', switchSub: 'TURNED OFF (PURE 50/50)',
+        switchOn: false, switchColor: '#facc15', showCrowns: false, sparkMaxTick: 360
+      });
+    }
+
+    else if (sc.mode === 'fair_wall') {
+      drawArenaAndPanel(SIM_MAIN, 60, 210, p, t, {
+        arenaTitle: 'PHASE 2 • THE ZERO-DOLLAR WALL (HARD $0 FLOOR)',
+        arenaBorder: 'rgba(251,113,133,0.55)',
+        switchLabel: '+3% COMPOUNDING', switchSub: 'STILL OFF (PURE CHANCE)',
+        switchOn: false, switchColor: '#facc15', showCrowns: true, sparkMaxTick: 360
+      });
+    }
+
+    else if (sc.mode === 'compound_on') {
+      drawArenaAndPanel(SIM_MAIN, 210, 275, p, t, {
+        arenaTitle: 'PHASE 3 • +3% COMPOUNDING ACTIVATED',
+        arenaBorder: 'rgba(250,204,21,0.75)',
+        sparkColor: 'rgba(250,204,21,0.60)',
+        switchLabel: '+3% COMPOUNDING', switchSub: 'SURPLUS CASH EARNS RETURN',
+        switchOn: true, switchAnim: true, switchColor: '#facc15', showCrowns: true, sparkMaxTick: 360
+      });
+    }
+
+    else if (sc.mode === 'compound_boom') {
+      drawArenaAndPanel(SIM_MAIN, 275, 360, p, t, {
+        arenaTitle: 'PHASE 3 • EXPONENTIAL MATTHEW EFFECT',
+        arenaBorder: 'rgba(250,204,21,0.85)',
+        sparkColor: 'rgba(250,204,21,0.65)',
+        switchLabel: '+3% COMPOUNDING', switchSub: 'ACTIVE (ZERO TAXES)',
+        switchOn: true, switchColor: '#facc15', showCrowns: true, sparkMaxTick: 360
+      });
+    }
+
+    else if (sc.mode === 'flat_setup') {
+      drawArenaAndPanel(SIM_FLAT, 0, 15, p, t, {
+        arenaTitle: 'EXPERIMENT 1 • RESET TO 60 × $100',
+        arenaBorder: 'rgba(56,189,248,0.65)',
+        switchLabel: '15% FLAT TAX', switchSub: 'EQUAL RATE + EQUAL SPLIT',
+        switchOn: true, switchAnim: true, switchColor: '#38bdf8', showCrowns: false, sparkMaxTick: 220,
+        setupOverlay: p > 0.22 ? {
+          color: '#38bdf8', kicker: 'POLICY EXPERIMENT #1', title: '15% FLAT TAX + UBI',
+          lines: [
+            '1. Reset all 60 players back to $100',
+            '2. Keep +3% Compounding turned ON',
+            '3. Everyone pays 15% → split equally to all 60'
+          ]
+        } : null
+      });
+    }
+
+    else if (sc.mode === 'flat_run') {
+      drawArenaAndPanel(SIM_FLAT, 15, 220, p, t, {
+        arenaTitle: 'EXPERIMENT 1 • 15% FLAT TAX RUNNING',
+        arenaBorder: 'rgba(56,189,248,0.65)',
+        sparkColor: 'rgba(56,189,248,0.55)',
+        switchLabel: '15% FLAT TAX', switchSub: 'ON • SHARED UBI ACTIVE',
+        switchOn: true, switchColor: '#38bdf8', showCrowns: true, sparkMaxTick: 220
+      });
+    }
+
+    else if (sc.mode === 'prog_setup') {
+      drawArenaAndPanel(SIM_PROG, 0, 15, p, t, {
+        arenaTitle: 'EXPERIMENT 2 • RESET TO 60 × $100',
+        arenaBorder: 'rgba(74,222,128,0.65)',
+        switchLabel: 'PROGRESSIVE TAX', switchSub: '0% / 5% / 35% + UBI',
+        switchOn: true, switchAnim: true, switchColor: '#4ade80', showCrowns: false, sparkMaxTick: 220,
+        setupOverlay: p > 0.22 ? {
+          color: '#4ade80', kicker: 'POLICY EXPERIMENT #2', title: 'PROGRESSIVE TAX + UBI',
+          lines: [
+            'Under $100: 0% Tax (Zero penalty on poor)',
+            'Middle ($100–$165): Light 5% Tax',
+            'Top Bracket ($165+): 35% Tax → Equal UBI'
+          ]
+        } : null
+      });
+    }
+
+    else if (sc.mode === 'prog_run') {
+      drawArenaAndPanel(SIM_PROG, 15, 220, p, t, {
+        arenaTitle: 'EXPERIMENT 2 • PROGRESSIVE TAX + UBI RUNNING',
+        arenaBorder: 'rgba(74,222,128,0.75)',
+        sparkColor: 'rgba(74,222,128,0.55)',
+        switchLabel: 'PROGRESSIVE TAX', switchSub: 'ON • STRONG TOP BRAKE',
+        switchOn: true, switchColor: '#4ade80', showCrowns: true, sparkMaxTick: 220
+      });
+    }
+
+    else if (sc.mode === 'loop_setup') {
+      drawArenaAndPanel(SIM_LOOP, 0, 20, p, t, {
+        arenaTitle: 'EXPERIMENT 3 • PROGRESSIVE TAX + LOOPHOLES',
+        arenaBorder: 'rgba(251,113,133,0.75)',
+        switchLabel: 'OFFSHORE VAULT', switchSub: 'TOP 3 SHIELD 70% OF WEALTH',
+        switchOn: true, switchAnim: true, switchColor: '#fb7185', showCrowns: true, showShield: true, sparkMaxTick: 240,
+        setupOverlay: p > 0.22 ? {
+          color: '#fb7185', kicker: 'REAL-WORLD TWIST', title: 'THE OFFSHORE LOOPHOLE',
+          lines: [
+            'Exact same 35% Progressive Tax stays ON paper',
+            'Top 3 richest dots unlock a Red Shield',
+            '70% of their wealth hides offshore from tax'
+          ]
+        } : null
+      });
+    }
+
+    else if (sc.mode === 'loop_run') {
+      drawArenaAndPanel(SIM_LOOP, 20, 240, p, t, {
+        arenaTitle: 'EXPERIMENT 3 • RED SHIELDS BREAK THE BRAKE',
+        arenaBorder: 'rgba(251,113,133,0.85)',
+        sparkColor: 'rgba(251,113,133,0.60)',
+        switchLabel: 'OFFSHORE VAULT', switchSub: 'ACTIVE ON TOP 3 PLAYERS',
+        switchOn: true, switchColor: '#fb7185', showCrowns: true, showShield: true, sparkMaxTick: 240
+      });
+    }
+
+    else if (sc.mode === 'scoreboard') {
+      const st = window.__EP01_STATS;
+      const cols = [
+        { title: '1. NO TAX', sub: '+3% Compounding', data: st.compound, col: '#fb7185', verdict: 'EXTREME MONOPOLY' },
+        { title: '2. FLAT TAX', sub: '15% On Everyone', data: st.flat, col: '#38bdf8', verdict: 'PARTIAL FIX' },
+        { title: '3. PROGRESSIVE', sub: '0% / 5% / 35% + UBI', data: st.progressive, col: '#4ade80', verdict: 'BALANCED ROOM' },
+        { title: '4. LOOPHOLES', sub: 'Top 3 Shield 70%', data: st.loophole, col: '#facc15', verdict: 'SYSTEM COLLAPSED' }
+      ];
+      const cw = 420, gap = 36;
+      const sx = (W - (cols.length * cw + (cols.length - 1) * gap)) / 2;
+      const cy = 136, ch = 748;
+
+      cols.forEach((c, idx) => {
+        const ip = easeOutCubic(Math.max(0, Math.min(1, p * 3.0 - idx * 0.25)));
+        const x = sx + idx * (cw + gap);
+        ctx.save();
+        ctx.globalAlpha = ip;
+        ctx.translate(0, (1 - ip) * 35);
+
+        rrect(x, cy, cw, ch, 26);
+        ctx.fillStyle = '#111827'; ctx.fill();
+        ctx.strokeStyle = c.col; ctx.lineWidth = 3.5; ctx.stroke();
+
+        ctx.font = '900 32px sans-serif'; ctx.fillStyle = '#f8fafc'; ctx.textAlign = 'center';
+        ctx.fillText(c.title, x + cw / 2, cy + 58);
+        ctx.font = '700 21px sans-serif'; ctx.fillStyle = '#94a3b8';
+        ctx.fillText(c.sub, x + cw / 2, cy + 92);
+
+        // Bar visual for Top 10%
+        const barMaxH = 260, barBaseY = cy + 410;
+        const bh = Math.max(18, (Math.min(100, c.data.top10) / 100) * barMaxH * ip);
+        rrect(x + 120, cy + 150, 180, barMaxH, 16);
+        ctx.fillStyle = '#1e293b'; ctx.fill();
+        rrect(x + 120, barBaseY - bh, 180, bh, 16);
+        ctx.fillStyle = c.col; ctx.fill();
+
+        ctx.font = '900 46px sans-serif'; ctx.fillStyle = '#f8fafc';
+        ctx.fillText(Math.round(c.data.top10) + '%', x + cw / 2, barBaseY - bh - 18);
+        ctx.font = '800 18px sans-serif'; ctx.fillStyle = '#94a3b8';
+        ctx.fillText('TOP 10% SHARE', x + cw / 2, barBaseY + 34);
+
+        // Stats box
+        rrect(x + 28, cy + 474, cw - 56, 152, 18);
+        ctx.fillStyle = '#0f172a'; ctx.fill();
+        ctx.font = '800 22px sans-serif'; ctx.fillStyle = '#cbd5e1'; ctx.textAlign = 'left';
+        ctx.fillText('Locked Out ($0):', x + 50, cy + 530);
+        ctx.fillText('Richest Dot:', x + 50, cy + 588);
+        ctx.textAlign = 'right'; ctx.fillStyle = c.col; ctx.font = '900 28px sans-serif';
+        ctx.fillText(c.data.broke + ' / 60', x + cw - 50, cy + 532);
+        ctx.fillText('$' + c.data.max.toLocaleString('en-US'), x + cw - 50, cy + 590);
+
+        // Verdict pill
+        rrect(x + 28, cy + 654, cw - 56, 62, 16);
+        ctx.fillStyle = c.col; ctx.fill();
+        ctx.font = '900 23px sans-serif'; ctx.fillStyle = '#0f172a'; ctx.textAlign = 'center';
+        ctx.fillText(c.verdict, x + cw / 2, cy + 694);
+
+        ctx.restore();
+      });
+    }
+
+    else if (sc.mode === 'outro') {
+      // Top section: 3 Hidden Formula Pillars
+      ctx.font = '900 44px sans-serif'; ctx.fillStyle = '#f8fafc'; ctx.textAlign = 'center';
+      ctx.fillText('IT IS NOT JUST THE PLAYERS — IT IS THE RULES', W / 2, 190);
+
+      const pillars = [
+        { k: '$0 FLOOR', desc: 'Bad luck locks you out permanently', col: '#fb7185' },
+        { k: '+3% COMPOUND', desc: 'Wealth multiplies faster than chance', col: '#facc15' },
+        { k: 'LOOPHOLES', desc: 'Shielding the top breaks the brake', col: '#38bdf8' }
+      ];
+      pillars.forEach((pl, idx) => {
+        const ip = easeOutCubic(Math.max(0, Math.min(1, p * 3.5 - idx * 0.2)));
+        const px = 150 + idx * 555;
+        ctx.save(); ctx.globalAlpha = ip;
+        rrect(px, 240, 510, 210, 24);
+        ctx.fillStyle = '#111827'; ctx.fill();
+        ctx.strokeStyle = pl.col; ctx.lineWidth = 3.5; ctx.stroke();
+        ctx.font = '900 40px sans-serif'; ctx.fillStyle = pl.col; ctx.textAlign = 'center';
+        ctx.fillText(pl.k, px + 255, 326);
+        ctx.font = '700 24px sans-serif'; ctx.fillStyle = '#cbd5e1';
+        ctx.fillText(pl.desc, px + 255, 386);
+        ctx.restore();
+      });
+
+      // Bottom section: Next Episode Vote Cards (revealed in second half)
+      if (p > 0.42) {
+        const np = easeOutCubic(Math.min(1, (p - 0.42) * 3.0));
+        ctx.save(); ctx.globalAlpha = np;
+        ctx.font = '900 32px sans-serif'; ctx.fillStyle = '#4ade80'; ctx.textAlign = 'center';
+        ctx.fillText('VOTE IN THE COMMENTS • NEXT SIMLOGIC EXPERIMENT', W / 2, 540);
+
+        const nexts = [
+          { num: 'A', title: 'WEALTH CAP', sub: 'Hard ceiling on max cash', col: '#4ade80' },
+          { num: 'B', title: 'DEBT & INTEREST', sub: 'Allowing negative balances', col: '#fb7185' },
+          { num: 'C', title: 'PHANTOM TRAFFIC', sub: '40 cars on a loop, zero crashes', col: '#facc15' }
+        ];
+        nexts.forEach((nx, idx) => {
+          const x = 150 + idx * 555;
+          rrect(x, 580, 510, 245, 24);
+          ctx.fillStyle = '#111827'; ctx.fill();
+          ctx.strokeStyle = nx.col; ctx.lineWidth = 3; ctx.stroke();
+          rrect(x + 215, 608, 80, 56, 14);
+          ctx.fillStyle = nx.col; ctx.fill();
+          ctx.font = '900 32px sans-serif'; ctx.fillStyle = '#0f172a'; ctx.textAlign = 'center';
+          ctx.fillText(nx.num, x + 255, 648);
+          ctx.font = '900 34px sans-serif'; ctx.fillStyle = '#f8fafc';
+          ctx.fillText(nx.title, x + 255, 728);
+          ctx.font = '700 23px sans-serif'; ctx.fillStyle = '#94a3b8';
+          ctx.fillText(nx.sub, x + 255, 776);
+        });
+        ctx.restore();
+      }
+    }
+
+    ctx.restore();
+    return true;
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "id": "fb_gold_en",
+  "name": "Gold Vault Facts (Facebook Reels)",
+  "platform": "facebook_reels",
+  "lang": "en",
+  "dir": "ltr",
+  "size": "1080x1920",
+  "fps": 30,
+  "voice_wav": "assets/voices/en_voice_girl.wav",
+  "fallback_tts": "en-US-AndrewNeural",
+  "xtts_speed": 1.02,
+  "rate": "+4%",
+  "hold": 0.2,
+  "crf": 20,
+  "delivery": "release",
+  "future_publisher": "facebook",
+  "auto_schedule": false,
+  "formats_enabled": false,
+  "default_badge": "GOLD VAULT FACTS",
+  "default_subtitle": "Real science & hidden value of gold",
+  "default_hashtags": "#Gold #GoldFacts #PreciousMetals #Finance #Reels",
+  "allowed_themes": [
+    "sand_terracotta",
+    "clean_editorial",
+    "carbon_gold",
+    "emerald_finance"
+  ],
+  "topics_file": "data/topics_fb_gold_en.txt",
+  "history_file": "data/history_fb_gold_en.json",
+  "rss_feeds": []
+}

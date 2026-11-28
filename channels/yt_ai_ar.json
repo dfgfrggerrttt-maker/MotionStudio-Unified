@@ -1,0 +1,36 @@
+{
+  "id": "yt_ai_ar",
+  "name": "أدوات الذكاء الاصطناعي وتحديثاتها",
+  "platform": "youtube_shorts",
+  "lang": "ar",
+  "dir": "rtl",
+  "size": "1080x1920",
+  "fps": 30,
+  "voice_wav": "assets/voices/ar_voice_girl.wav",
+  "fallback_tts": "ar-KW-NouraNeural",
+  "xtts_speed": 1.06,
+  "rate": "+6%",
+  "hold": 0.18,
+  "crf": 20,
+  "delivery": "telegram",
+  "future_publisher": "youtube",
+  "auto_schedule": true,
+  "formats_enabled": true,
+  "default_badge": "أدوات الذكاء الاصطناعي",
+  "default_subtitle": "شرح عملي سريع في أقل من دقيقة",
+  "default_hashtags": "#ذكاء_اصطناعي #تقنية #أدوات_الذكاء_الاصطناعي #شورتس",
+  "allowed_themes": [
+    "clean_editorial",
+    "modern_daylight",
+    "warm_sand_yellow",
+    "carbon_matte",
+    "crimson_breaking",
+    "emerald_finance"
+  ],
+  "topics_file": "data/topics_yt_ai_ar.txt",
+  "history_file": "data/history_yt_ai_ar.json",
+  "rss_feeds": [
+    "https://www.tech-wd.com/wd/feed/",
+    "https://aitnews.com/feed/"
+  ]
+}

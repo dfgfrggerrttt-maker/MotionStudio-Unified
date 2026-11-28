@@ -1,0 +1,342 @@
+{
+  "episode": "ep04",
+  "title": "Bubble & Crash: How 60 Traders Chased Hype Until the Crash",
+  "scenes": [
+    {
+      "id": 0,
+      "chapter": "CHAPTER 1 • THE FOMO MARKET HOOK",
+      "mode": "intro",
+      "arena_label": "SETUP • 60 TRADERS • $1,000 EACH • ASSET STARTS AT $100",
+      "beats": [
+        {
+          "say": "Sixty traders enter a market where an asset starts at one hundred dollars, and almost everyone wants in the moment prices start climbing.",
+          "caption": "60 traders start with <g>$1,000</g> each — asset starts at <c>$100</c>."
+        },
+        {
+          "say": "In real markets and viral trends, rising prices pull in buyers chasing momentum, pushing the price far above fair value until the crowd runs out of buyers.",
+          "caption": "Rising prices pull in <y>momentum buyers</y> above fair value."
+        },
+        {
+          "say": "The moment fear replaces greed, the exit door gets narrow — and late buyers often feel the sharpest drop.",
+          "caption": "When <r>fear replaces greed</r>, late buyers face the sharpest drop."
+        },
+        {
+          "say": "In SimLogic Episode Four, we simulate eighty rounds across four market rules to see how bubbles form, how crashes hit, and what changes the outcome.",
+          "caption": "Test <c>80 rounds</c> across <y>4 market rules</y> on <g>SimLogic</g>."
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "chapter": "CHAPTER 1 • PRICE VS. HYPE MECHANICS",
+      "mode": "mechanics",
+      "arena_label": "THE MECHANICS • FAIR VALUE, HYPE & PANIC SELLING",
+      "beats": [
+        {
+          "say": "To understand a bubble, watch the gap between the steady fair-value line and the live market price driven by hype and order flow.",
+          "caption": "Watch the gap between <g>fair value</g> and <y>hype-driven price</y>."
+        },
+        {
+          "say": "During the build-up phase, traders buy more aggressively as hype rises, lifting the price to a peak well above one hundred dollars.",
+          "caption": "Momentum buying pushes the price into a <y>bubble peak</y>."
+        },
+        {
+          "say": "Once hype reverses, sellers rush to lock in cash or cut losses, driving the price down across the second half of the simulation.",
+          "caption": "When hype flips, <r>selling pressure</r> drives the price down."
+        },
+        {
+          "say": "Let us run the baseline FOMO-and-panic room first and watch the chart in real time.",
+          "caption": "Start with <r>FOMO + Panic Selling</r> over 80 rounds."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "chapter": "CHAPTER 2 • EXPERIMENT 1: HYPE BUILD-UP",
+      "mode": "fomo_intro",
+      "arena_label": "EXPERIMENT 1 • FOMO BUYING UP TO ROUND 42",
+      "beats": [
+        {
+          "say": "In Experiment One, sixty traders start with one thousand dollars each and buy when momentum heats up across the first forty-two rounds.",
+          "caption": "Traders buy into rising momentum through <y>Round 42</y>."
+        },
+        {
+          "say": "Each trader tile shows live portfolio value in green, yellow, or red compared to their starting one thousand dollars.",
+          "caption": "Tiles track live portfolio value vs. <c>$1,000</c> start."
+        },
+        {
+          "say": "Notice how excitement builds week after week as the price climbs away from the dashed fair-value baseline.",
+          "caption": "Price climbs away from the <g>fair-value baseline</g>."
+        },
+        {
+          "say": "Let us watch the run-up toward the peak.",
+          "caption": "Watch the <y>bubble climb</y> toward its peak."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "chapter": "CHAPTER 2 • BUBBLE PEAK AT $233.76",
+      "mode": "fomo_peak",
+      "arena_label": "EXPERIMENT 1 • PEAK REACHES $233.76 AT ROUND 42",
+      "beats": [
+        {
+          "say": "By round forty-two, the asset price surges from one hundred dollars to a peak of two hundred thirty-three dollars and seventy-six cents.",
+          "caption": "Peak hits <y>$233.76</y> at <c>Round 42</c>."
+        },
+        {
+          "say": "At the top, the chart shows a wide gap between the soaring price line and the fair-value line below it.",
+          "caption": "Wide gap between <y>$233.76 price</y> and <g>fair value</g>."
+        },
+        {
+          "say": "Everyone watching the rally sees green numbers — right before the trend turns.",
+          "caption": "Rally looks strong right before the <r>reversal</r>."
+        },
+        {
+          "say": "Now watch what happens after round forty-two when selling kicks in.",
+          "caption": "Next: <r>panic selling</r> after Round 42."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "chapter": "CHAPTER 3 • THE CRASH TO $58.37",
+      "mode": "fomo_crash",
+      "arena_label": "EXPERIMENT 1 • SELL-OFF DROPS PRICE TO $58.37",
+      "beats": [
+        {
+          "say": "After round forty-two, hype turns negative and traders sell into a falling market, sending the price sliding down toward fifty-eight dollars and thirty-seven cents by round eighty.",
+          "caption": "Price slides to <r>$58.37</r> by <c>Round 80</c>."
+        },
+        {
+          "say": "Look at the price curve dropping sharply from above two hundred dollars down below the fair-value line.",
+          "caption": "Price drops from <y>$233.76</y> down to <r>$58.37</r>."
+        },
+        {
+          "say": "Three traders end round eighty underwater on their positions, while top-six portfolio share sits at twelve point two percent.",
+          "caption": "<r>3 traders</r> underwater; top-6 share at <y>12.2%</y>."
+        },
+        {
+          "say": "What if a circuit breaker dampens sharp drops? Let us test that next.",
+          "caption": "Next: test a <c>Circuit Breaker</c> rule."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "chapter": "CHAPTER 4 • EXPERIMENT 2: CIRCUIT BREAKER",
+      "mode": "breaker_intro",
+      "arena_label": "EXPERIMENT 2 • DAMPENING SHARP PRICE DROPS",
+      "beats": [
+        {
+          "say": "In Experiment Two, we add a circuit-breaker rule that dampens downward momentum whenever the price slips.",
+          "caption": "Rule: <c>Circuit Breaker</c> dampens downward price slides."
+        },
+        {
+          "say": "The goal is to see whether slowing sudden drops keeps the price higher than an unbuffered crash.",
+          "caption": "Does dampening drops keep the price <g>higher</g>?"
+        },
+        {
+          "say": "We keep the same sixty traders and start from the exact same market setup.",
+          "caption": "Same <c>60 traders</c> and <g>$1,000</g> starting cash."
+        },
+        {
+          "say": "Let us run eighty rounds and watch the price trajectory.",
+          "caption": "Run <c>80 rounds</c> with <c>Circuit Breaker</c> active."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "chapter": "CHAPTER 4 • CIRCUIT BREAKER RESULTS",
+      "mode": "breaker_run",
+      "arena_label": "EXPERIMENT 2 • PRICE ENDS AT $164.98 • 13 TRIPS",
+      "beats": [
+        {
+          "say": "With thirteen circuit-breaker trips damping the slide, the price finishes round eighty at one hundred sixty-four dollars and ninety-eight cents.",
+          "caption": "Round 80 price: <g>$164.98</g> with <c>13 trips</c>."
+        },
+        {
+          "say": "Compared to the unbuffered crash at fifty-eight dollars and thirty-seven cents, the price stays well above fair value.",
+          "caption": "<g>$164.98</g> vs. <r>$58.37</r> in the unbuffered crash."
+        },
+        {
+          "say": "Zero traders finish underwater at round eighty, and top-six portfolio share stays near eleven point two percent.",
+          "caption": "<g>0 underwater</g> at Round 80; top-6 share <c>11.2%</c>."
+        },
+        {
+          "say": "Now let us test a disciplined profit-taking and dip-buying rule.",
+          "caption": "Next: test a <g>Profit-Taking Rule</g>."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "chapter": "CHAPTER 5 • EXPERIMENT 3: PROFIT-TAKING RULE",
+      "mode": "profit_intro",
+      "arena_label": "EXPERIMENT 3 • SELLING STRENGTH & BUYING DIPS",
+      "beats": [
+        {
+          "say": "In Experiment Three, twenty-two traders follow a profit-taking and dip-buying rule: trimming above one hundred forty dollars and buying below ninety-five dollars after round forty-five.",
+          "caption": "22 traders <g>trim above $140</g> and <c>buy below $95</c>."
+        },
+        {
+          "say": "Instead of chasing every spike blindly, part of the room leans against extremes.",
+          "caption": "Leaning against extremes <g>tames the peak</g>."
+        },
+        {
+          "say": "Let us run eighty rounds and check both the peak price and round-eighty outcome.",
+          "caption": "Run <c>80 rounds</c> and measure peak & finish."
+        },
+        {
+          "say": "Watch the price curve in the arena.",
+          "caption": "Watch the <g>Profit-Taking Rule</g> over 80 rounds."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "chapter": "CHAPTER 5 • PROFIT-TAKING RESULTS",
+      "mode": "profit_run",
+      "arena_label": "EXPERIMENT 3 • PEAK $161.17 • FINISH $93.47",
+      "beats": [
+        {
+          "say": "With profit-taking active, the bubble peak is held to one hundred sixty-one dollars and seventeen cents instead of two hundred thirty-three dollars.",
+          "caption": "Peak capped at <y>$161.17</y> (vs. <r>$233.76</r>)."
+        },
+        {
+          "say": "By round eighty, the price settles at ninety-three dollars and forty-seven cents, with twenty-two traders underwater and top-six share at eleven point five percent.",
+          "caption": "Round 80 price: <y>$93.47</y> • <r>22</r> underwater."
+        },
+        {
+          "say": "Trimming high prices cools the frenzy, though buying dips below ninety-five dollars still exposes dip buyers when prices drift lower.",
+          "caption": "Smaller bubble, yet <y>dip buyers</y> still feel pressure."
+        },
+        {
+          "say": "Finally, what happens when late buyers jump in near the top?",
+          "caption": "Next: test <r>Late Buyers</r> entering near the peak."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "chapter": "CHAPTER 6 • EXPERIMENT 4: LATE BUYERS AT THE TOP",
+      "mode": "late_intro",
+      "arena_label": "EXPERIMENT 4 • CROWD JUMPS IN AFTER ROUND 28",
+      "beats": [
+        {
+          "say": "In Experiment Four, late buyers wait on the sidelines until rounds twenty-eight through forty-two when prices look hot above one hundred forty-five dollars.",
+          "caption": "Late buyers enter <r>rounds 28–42</r> above <y>$145</y>."
+        },
+        {
+          "say": "That is classic late-cycle entry: buying after a big run-up when excitement is loudest.",
+          "caption": "Classic <r>late-cycle entry</r> after a big rally."
+        },
+        {
+          "say": "Let us run eighty rounds and see what happens when the rally reverses.",
+          "caption": "Run <c>80 rounds</c> and watch late-buyer impact."
+        },
+        {
+          "say": "Watch the late-entry simulation unfold.",
+          "caption": "Simulate <r>Late Buyers</r> across 80 rounds."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "chapter": "CHAPTER 6 • LATE BUYERS OUTCOME",
+      "mode": "late_run",
+      "arena_label": "EXPERIMENT 4 • PEAK $236.80 • FINISH $60.49",
+      "beats": [
+        {
+          "say": "Late buying pushes the peak slightly higher to two hundred thirty-six dollars and eighty cents, before the price drops to sixty dollars and forty-nine cents by round eighty.",
+          "caption": "Peak <y>$236.80</y> -> Round 80 price <r>$60.49</r>."
+        },
+        {
+          "say": "Twenty-two traders finish underwater, and top-six portfolio share reaches thirteen point five percent — the highest concentration of all four runs.",
+          "caption": "<r>22 underwater</r>; top-6 share reaches <y>13.5%</y>."
+        },
+        {
+          "say": "Buying late into an overheated rally leaves traders vulnerable when momentum fades.",
+          "caption": "Late hype entries carry <r>heavy reversal risk</r>."
+        },
+        {
+          "say": "Now let us put all four rules on one scoreboard.",
+          "caption": "Compare all <y>4 market rules</y> side by side."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "chapter": "CHAPTER 7 • ALL 4 MARKET RULES COMPARED",
+      "mode": "compare",
+      "arena_label": "FINAL SCOREBOARD • ROUND 80 MARKET COMPARISON",
+      "beats": [
+        {
+          "say": "Here is how all four market rules compare at round eighty on the exact same sixty-trader room.",
+          "caption": "Same 60 traders at <c>Round 80</c> across <y>4 rules</y>."
+        },
+        {
+          "say": "FOMO and panic ends at fifty-eight dollars and thirty-seven cents with three underwater, while late buyers end at sixty dollars and forty-nine cents with twenty-two underwater.",
+          "caption": "FOMO: <r>$58.37</r> (3 under) • Late: <r>$60.49</r> (22 under)."
+        },
+        {
+          "say": "The profit-taking rule caps the peak at one hundred sixty-one dollars and seventeen cents and finishes at ninety-three dollars and forty-seven cents.",
+          "caption": "Profit rule: peak <y>$161.17</y>, finish <y>$93.47</y>."
+        },
+        {
+          "say": "And the circuit breaker finishes at one hundred sixty-four dollars and ninety-eight cents with thirteen trips and zero underwater.",
+          "caption": "Breaker: <g>$164.98</g>, <c>13 trips</c>, <g>0</g> underwater."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "chapter": "CHAPTER 7 • KEY TAKEAWAYS & CHANNEL GROWTH",
+      "mode": "lesson",
+      "arena_label": "WHAT BUBBLES & CRASHES TEACH ABOUT RISK",
+      "beats": [
+        {
+          "say": "First, price momentum can carry a market far above fair value, and reversing that momentum hurts late buyers most.",
+          "caption": "Momentum stretches price — <r>reversals hit late buyers</r>."
+        },
+        {
+          "say": "Second, rules like profit-taking and circuit breakers change the shape of the curve, though no rule removes market risk completely.",
+          "caption": "Rules reshape the curve, but <y>risk never disappears</y>."
+        },
+        {
+          "say": "If you want more clear visual simulations like this, subscribing to SimLogic helps every new experiment reach more viewers.",
+          "caption": "Subscribe to <c>SimLogic</c> and vote for <g>Episode 5</g>!"
+        },
+        {
+          "say": "Let us look at the three options for Episode Five.",
+          "caption": "Vote <g>A</g>, <c>B</c>, or <y>C</y> for <g>Episode 5</g>."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "chapter": "SIMLOGIC • VOTE FOR EPISODE 5",
+      "mode": "finale",
+      "arena_label": "VOTE IN THE COMMENTS • NEXT SIMLOGIC EXPERIMENT",
+      "beats": [
+        {
+          "say": "Three key lessons from today: FOMO inflates peaks, late entries face steep reversals, and rules like circuit breakers reshape the path.",
+          "caption": "<y>FOMO peaks</y> • <r>Late entries risk more</r> • <g>Rules reshape</g>."
+        },
+        {
+          "say": "Vote in the comments for Episode Five: Option A is a Hard Wealth Cap above five hundred dollars.",
+          "caption": "Option <g>A</g>: <g>Hard Wealth Cap</g> above $500."
+        },
+        {
+          "say": "Option B is the Prisoner's Dilemma where cooperators, cheaters, and tit-for-tat players compete over repeated rounds.",
+          "caption": "Option <c>B</c>: <c>Prisoner's Dilemma</c> evolution."
+        },
+        {
+          "say": "Option C is a Tax and Redistribution Room testing flat versus progressive tax rules. Comment A, B, or C and subscribe to SimLogic!",
+          "caption": "Option <y>C</y>: <y>Tax & Redistribution</y> — Vote <g>A</g>, <c>B</c>, or <y>C</y>!"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+{
+  "episode": "ep02",
+  "title": "40 Cars, Zero Crashes: Why Traffic Jams Appear Out of Nowhere",
+  "scenes": [
+    {
+      "id": 0,
+      "chapter": "CHAPTER 1 • THE PERFECT HIGHWAY",
+      "mode": "intro",
+      "arena_label": "SETUP • 40 IDENTICAL CARS • 60 KM/H",
+      "beats": [
+        {
+          "say": "Imagine a brand-new circular highway with forty ordinary cars spaced evenly apart. Every single driver cruises at the exact same speed: sixty kilometers per hour.",
+          "caption": "40 identical cars cruising at <c>60 km/h</c> on a flawless ring road."
+        },
+        {
+          "say": "There are no red lights, no merge lanes, no potholes, and no accidents anywhere on the asphalt.",
+          "caption": "Zero red lights, zero crashes, <g>zero obstacles</g> anywhere."
+        },
+        {
+          "say": "If you ask any commuter what happens on a flawless road like this, their intuition is obvious: everyone should glide around the loop forever without ever touching the brakes.",
+          "caption": "Intuition: smooth traffic should <g>glide forever</g>."
+        },
+        {
+          "say": "That sounds completely reasonable. It is also completely wrong. Because hidden inside human reaction time is a mathematical chain reaction waiting to turn smooth traffic into total gridlock.",
+          "caption": "That intuition is <r>completely wrong</r>."
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "chapter": "CHAPTER 1 • ONE 0.5-SECOND BRAKE TAP",
+      "mode": "duel",
+      "arena_label": "CHAIN REACTION • 0.8s HUMAN DELAY",
+      "beats": [
+        {
+          "say": "To see the trap, let us zoom in on just three cars rolling down the highway at sixty kilometers per hour.",
+          "caption": "Zoom in on <c>3 cars</c> cruising at steady highway speed."
+        },
+        {
+          "say": "Now watch Car One tap its brakes for just half a second — maybe a bird flew past, or the driver glanced at the radio. That tiny tap drops its speed slightly.",
+          "caption": "Car 1 taps the brake for just <y>0.5 seconds</y>."
+        },
+        {
+          "say": "Here is the catch: Car Two does not react instantly. A human driver takes roughly zero point eight seconds to notice brake lights and press the pedal.",
+          "caption": "Humans need <r>~0.8 seconds</r> just to react to brake lights."
+        },
+        {
+          "say": "Because Car Two reacted late, it has to brake harder than Car One. Then Car Three reacts even later and brakes harder still, amplifying a tiny dip into a sudden stop.",
+          "caption": "Late reaction forces <r>harder braking</r> on every car behind."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "chapter": "CHAPTER 2 • 40 HUMAN DRIVERS",
+      "mode": "human_early",
+      "arena_label": "PHASE 1 • 40 HUMAN DRIVERS (BASELINE)",
+      "beats": [
+        {
+          "say": "Now let us zoom out to the full ring of forty human drivers. At the start, every car glows green and holds a comfortable, steady rhythm.",
+          "caption": "All <g>40 human drivers</g> start evenly spaced and cruising smoothly."
+        },
+        {
+          "say": "Look at the average speed gauge on the right: the entire highway is flowing smoothly near free-flow speed with zero stopped cars.",
+          "caption": "Free-flow speed with <g>0 stopped cars</g> on the entire ring."
+        },
+        {
+          "say": "For the first few seconds, everything looks like an engineer's dream. Then Car One taps its brake pedal for just half a second and immediately tries to speed back up.",
+          "caption": "One <y>0.5-second brake tap</y> hits the ring."
+        },
+        {
+          "say": "Watch the ripple spread backward behind it. At first it looks tiny and harmless, like a small dip that should fade away on its own.",
+          "caption": "Watch the tiny ripple begin to <y>spread backward</y>..."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "chapter": "CHAPTER 2 • THE PHANTOM TRAFFIC JAM",
+      "mode": "human_late",
+      "arena_label": "PHASE 2 • SELF-SUSTAINING SHOCKWAVE",
+      "beats": [
+        {
+          "say": "Watch what happens as we let the simulation run. Instead of fading away, that tiny half-second tap grows bigger with every car it touches.",
+          "caption": "The tiny dip <r>grows bigger</r> with every car it hits."
+        },
+        {
+          "say": "Mathematicians call this string instability: whenever each driver amplifies the braking of the car ahead by even ten percent, a wave becomes self-sustaining.",
+          "caption": "<y>String Instability</y>: each driver amplifies the slowdown ahead."
+        },
+        {
+          "say": "Look at the bright red cluster forming on the ring. Cars are slamming to a crawl while the road directly ahead of them is wide open.",
+          "caption": "Cars crawl to a stop with <g>open road</g> right ahead."
+        },
+        {
+          "say": "Even more bizarre, watch which direction the jam moves. While every car drives clockwise, the red traffic jam travels backward counter-clockwise around the loop forever.",
+          "caption": "Cars move clockwise — the <r>red jam wave</r> travels backward."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "chapter": "CHAPTER 3 • THE ACCORDION EFFECT",
+      "mode": "human_cost",
+      "arena_label": "PHASE 2 • PERMANENT STOP-AND-GO LOOP",
+      "beats": [
+        {
+          "say": "Look closely at the scoreboard on the right. Not a single accident happened. Not a single lane closed.",
+          "caption": "Zero crashes. Zero closed lanes. <r>Total gridlock.</r>"
+        },
+        {
+          "say": "Yet average speed has collapsed sharply, and a big chunk of the highway is trapped crawling in stop-and-go misery at any given moment.",
+          "caption": "Average speed collapses as cars get <r>trapped in waves</r>."
+        },
+        {
+          "say": "Every time you escape the front of the red wave, you accelerate back up to highway speed, only to drive straight into the tail of the exact same wave seconds later.",
+          "caption": "Escape the wave, accelerate, then <r>hit the same wave</r> again."
+        },
+        {
+          "say": "This is a phantom traffic jam, and it explains why you can sit in bumper-to-bumper traffic for twenty minutes and never see a single crash when it finally clears.",
+          "caption": "A <y>phantom jam</y> has no obstacle — only delayed reactions."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "chapter": "CHAPTER 3 • THE HIDDEN RELAY BATON",
+      "mode": "human_relay",
+      "arena_label": "PHASE 2 • ENERGY & THROUGHPUT LOSS",
+      "beats": [
+        {
+          "say": "Notice the hidden cost of this accordion motion. Smooth driving uses very little energy, but constant braking and re-accelerating wastes huge amounts of fuel and slashes road capacity.",
+          "caption": "Constant braking and surging <r>slashes road capacity</r>."
+        },
+        {
+          "say": "Every single driver stuck in this loop assumes someone far ahead must be blocking the highway.",
+          "caption": "Every driver blames someone <y>far ahead</y>."
+        },
+        {
+          "say": "In reality, nobody is blocking anything. The drivers themselves are passing the same half-second mistake backward from bumper to bumper like a relay baton that never drops.",
+          "caption": "Drivers pass the same <r>0.5s mistake</r> backward like a baton."
+        },
+        {
+          "say": "Once a human highway crosses a critical density, smooth flow becomes mathematically unstable, and even the tiniest wobble locks the system into permanent shockwaves.",
+          "caption": "Past critical density, <y>pure math</y> locks in the jam."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "chapter": "CHAPTER 4 • EXPERIMENT 1: HIGHER SPEED LIMIT",
+      "mode": "speed_intro",
+      "arena_label": "EXPERIMENT 1 • +50% MAX SPEED LIMIT",
+      "beats": [
+        {
+          "say": "So how do we fix a phantom traffic jam? Ask most commuters and you will hear the exact same instinct: raise the speed limit and let everyone drive faster.",
+          "caption": "Common instinct: <y>raise the speed limit</y> to clear traffic."
+        },
+        {
+          "say": "Instead of guessing, let us reset all forty human drivers to the exact same starting loop and test it with pure physics.",
+          "caption": "Reset all 40 cars — test <y>+50% speed</y> with pure physics."
+        },
+        {
+          "say": "In Experiment One, we keep the exact same human reaction delay, the exact same forty cars, and the exact same half-second brake tap.",
+          "caption": "Same 40 humans. Same <r>0.8s lag</r>. Same 0.5s brake tap."
+        },
+        {
+          "say": "The only rule we change is raising the maximum speed limit by fifty percent. Faster cars should mean faster traffic, right? Let us run it.",
+          "caption": "Only one change: <y>+50% higher speed limit</y>."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "chapter": "CHAPTER 4 • HIGHER SPEED RESULTS",
+      "mode": "speed_run",
+      "arena_label": "EXPERIMENT 1 • VIOLENT SHOCKWAVES",
+      "beats": [
+        {
+          "say": "At first, the higher speed limit looks exciting as cars surge forward through the open gaps of the ring.",
+          "caption": "Cars surge faster into the <y>open gaps</y> of the ring..."
+        },
+        {
+          "say": "Then the tiny brake tap hits, and look at what happens to the math. Higher speed increases the gap between cruising and stopping, making string instability even stronger.",
+          "caption": "Higher speed makes <r>string instability stronger</r>."
+        },
+        {
+          "say": "Drivers now race into the tail of the jam much faster and have to slam their brakes far harder just to avoid a collision.",
+          "caption": "Faster approach = <r>much harder emergency braking</r>."
+        },
+        {
+          "say": "Look at the hard-brakes counter exploding on the right. Instead of dissolving the jam, raising the speed limit turns mild slowdowns into violent stop-and-go waves.",
+          "caption": "Higher speed limits create <r>more violent shockwaves</r>."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "chapter": "CHAPTER 5 • EXPERIMENT 2: 10% SMART CARS",
+      "mode": "smart_intro",
+      "arena_label": "EXPERIMENT 2 • 4 SMART BUFFER CARS (10%)",
+      "beats": [
+        {
+          "say": "Time for Experiment Two, inspired by a famous real-world test conducted by traffic researchers.",
+          "caption": "Experiment 2: inspired by real-world <c>AV traffic trials</c>."
+        },
+        {
+          "say": "What if we do not widen the road, do not raise the speed limit, and do not retrain thirty-six human drivers?",
+          "caption": "Keep the same road and <y>36 ordinary human drivers</y>."
+        },
+        {
+          "say": "Instead, we replace just four cars out of forty — only ten percent of the loop — with smart buffer cars glowing in cyan.",
+          "caption": "Replace just <c>4 cars (10%)</c> with cyan Smart Buffer Cars."
+        },
+        {
+          "say": "Notice what these four cars do differently. They do not speed and they do not tailgate. They simply hold a steady cushion gap and brake smoothly. Can four calm cars rescue thirty-six humans?",
+          "caption": "Can just <c>4 shock-absorber cars</c> heal the whole highway?"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "chapter": "CHAPTER 5 • THE HIGHWAY HEALS ITSELF",
+      "mode": "smart_run",
+      "arena_label": "EXPERIMENT 2 • SHOCKWAVES DISSOLVED",
+      "beats": [
+        {
+          "say": "Keep your eyes on the four cyan cars as the exact same half-second brake tap triggers the wave.",
+          "caption": "Watch the <c>4 cyan cars</c> meet the incoming red wave..."
+        },
+        {
+          "say": "The moment a red braking ripple rushes backward and hits a cyan car, something extraordinary happens. Instead of slamming the brakes, it glides into its cushion gap and absorbs the wave.",
+          "caption": "The cushion gap <c>absorbs the shockwave</c> instead of amplifying it."
+        },
+        {
+          "say": "Watch the red clusters shrink and vanish right off the asphalt. Every single human driver behind a cyan car gets pulled back into smooth, steady motion.",
+          "caption": "Red jam clusters <g>vanish completely</g> off the ring."
+        },
+        {
+          "say": "Look at the dashboard on the right: stopped cars drop all the way to zero, hard braking collapses, and average speed climbs right back to smooth free flow.",
+          "caption": "<g>0 stopped cars</g> — just 10% smart cars healed all 40."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "chapter": "CHAPTER 6 • THE REAL-WORLD TWIST",
+      "mode": "cutin_intro",
+      "arena_label": "REAL-WORLD TWIST • 4 AGGRESSIVE GAP JUMPERS",
+      "beats": [
+        {
+          "say": "If leaving a smooth cushion gap eliminates phantom jams so cleanly, why do real highways still clog up every single rush hour?",
+          "caption": "If buffers work so well, why do <y>real highways</y> still jam?"
+        },
+        {
+          "say": "Because our clean simulation is missing one painfully familiar real-world behavior: impatient gap jumpers.",
+          "caption": "Missing real-world rule: <r>aggressive gap jumpers</r>."
+        },
+        {
+          "say": "In Experiment Three, we keep the exact same four cyan smart cars active on the ring. Nothing changes in their software.",
+          "caption": "The exact same <c>4 smart cars</c> stay active on the road."
+        },
+        {
+          "say": "But now we convert just four cars into aggressive tailgaters highlighted in fiery orange. Whenever a smart car leaves a protective cushion ahead, an aggressive driver floors the gas and steals the gap.",
+          "caption": "Just <r>4 orange tailgaters</r> aggressively steal every buffer."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "chapter": "CHAPTER 6 • 4 GAP JUMPERS BREAK THE ROAD",
+      "mode": "cutin_run",
+      "arena_label": "REAL-WORLD TWIST • BUFFER COLLAPSE",
+      "beats": [
+        {
+          "say": "Watch what happens the moment those four orange cars start attacking the buffers.",
+          "caption": "Watch the <r>4 orange cars</r> collapse the safety cushions."
+        },
+        {
+          "say": "Every time a cyan car builds a small cushion to absorb an incoming ripple, an aggressive driver surges tightly into that space, leaving zero margin for error.",
+          "caption": "Stealing the cushion leaves <r>zero margin</r> to absorb waves."
+        },
+        {
+          "say": "When traffic slows even slightly ahead, the cushion is gone, forcing sudden emergency braking that shoots a brand-new red shockwave backward down the ring.",
+          "caption": "Emergency braking <r>re-ignites the red shockwave</r>."
+        },
+        {
+          "say": "Look at the scoreboard on the right: stopped cars climb right back up, hard brakes surge, and average speed falls apart again. Four impatient drivers broke the fix for everyone.",
+          "caption": "Just <r>4 impatient drivers</r> broke the cushion for all 40."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "chapter": "CHAPTER 7 • ALL 4 ROADS COMPARED",
+      "mode": "compare",
+      "arena_label": "FINAL SCOREBOARD • 40 CARS • 4 RULES",
+      "beats": [
+        {
+          "say": "Let us put all four highway experiments side by side on one scoreboard. Same forty cars, same circular loop, same half-second brake tap.",
+          "caption": "Same 40 cars. Same loop. <y>Four completely different commutes.</y>"
+        },
+        {
+          "say": "In the human baseline, delayed over-braking trapped the ring in endless backward shockwaves. Raising the speed limit made the waves even more violent and pushed hard braking through the roof.",
+          "caption": "Higher speed limits <r>worsened hard braking</r> instead of helping."
+        },
+        {
+          "say": "Only ten percent smart buffer cars broke the amplification chain, cutting stopped cars to zero and restoring smooth cruising speed across the entire highway.",
+          "caption": "Only <g>10% smart buffer cars</g> cut stopped cars to zero."
+        },
+        {
+          "say": "And the moment four aggressive gap jumpers stole those cushions, the phantom jam roared right back to life. Four completely different commutes from the exact same piece of asphalt.",
+          "caption": "Same road. Different rules. <c>Different worlds.</c>"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "chapter": "SIMLOGIC • WHAT SHOULD WE SIMULATE NEXT?",
+      "mode": "finale",
+      "arena_label": "VOTE IN THE COMMENTS • EPISODE 3",
+      "beats": [
+        {
+          "say": "The biggest lesson from this experiment applies far beyond highways. When a system gets stuck in painful stop-and-go cycles, the culprit is often not a broken road or a single villain.",
+          "caption": "Stop-and-go chaos is born from <y>delayed feedback</y>."
+        },
+        {
+          "say": "It is delayed feedback that amplifies small mistakes. A tiny buffer absorbs chaos; stealing that buffer brings the chaos right back.",
+          "caption": "A tiny buffer <g>absorbs chaos</g> — stealing it breaks the system."
+        },
+        {
+          "say": "Now you decide what SimLogic simulates next. Should we test Debt and Interest inside the hundred-dollar room, a Hard Wealth Cap, or the Prisoner's Dilemma where cooperators battle cheaters?",
+          "caption": "Vote <g>A</g>, <r>B</r>, or <c>C</c> in the comments for Episode 3."
+        },
+        {
+          "say": "Drop your vote in the comments below, and subscribe to SimLogic so you do not miss next week's visual simulation.",
+          "caption": "Subscribe to <c>SimLogic</c> for weekly visual simulations."
+        }
+      ]
+    }
+  ]
+}

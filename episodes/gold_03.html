@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0">
+<title>999 vs 916 Gold — Assay Certificate</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #080808;
+    color: #F5F0E1;
+    font-family: 'Georgia', 'Times New Roman', serif;
+  }
+  .scene {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    background: radial-gradient(circle at 50% 28%, #1A160B 0%, #080808 75%);
+    padding: 130px 135px 250px 75px;
+    display: flex;
+    flex-direction: column;
+  }
+  [data-say], [data-say].active, [data-say].speaking, [data-say].is-speaking {
+    outline: none !important;
+  }
+
+  /* === SWISS BULLION DOUBLE FRAME === */
+  .cert-frame {
+    flex: 1;
+    border: 4px solid #D4AF37;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, rgba(212,175,55,0.05) 0%, rgba(10,10,10,0.92) 100%);
+    position: relative;
+  }
+  .cert-inner {
+    flex: 1;
+    border: 1.5px solid rgba(212, 175, 55, 0.55);
+    padding: 36px 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .mono {
+    font-family: 'Courier New', Courier, monospace;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+  }
+  .cert-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid rgba(212, 175, 55, 0.45);
+    padding-bottom: 18px;
+    font-size: 24px;
+    color: #D4AF37;
+    font-weight: 700;
+  }
+  .cert-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 2px solid rgba(212, 175, 55, 0.45);
+    padding-top: 18px;
+    font-size: 23px;
+    color: #A89F81;
+    font-weight: 700;
+  }
+  .gold-grad {
+    background: linear-gradient(135deg, #FFF3B0 0%, #FACC15 45%, #B45309 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-num {
+    font-size: 132px;
+    font-weight: 900;
+    line-height: 0.95;
+    text-align: center;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+  }
+  .headline {
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+    color: #FFFDF7;
+  }
+  .subline {
+    font-size: 36px;
+    line-height: 1.38;
+    text-align: center;
+    color: #E5DEC9;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-weight: 500;
+  }
+  .divider {
+    height: 2px;
+    width: 100%;
+    background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+    margin: 12px 0;
+  }
+  .ingot-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px 0;
+  }
+
+  /* === SPEC TABLE (NO CARDS) === */
+  .spec-table {
+    width: 100%;
+    border-top: 2px solid #D4AF37;
+    border-bottom: 2px solid #D4AF37;
+  }
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 10px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+  }
+  .spec-row:last-child { border-bottom: none; }
+  .spec-k {
+    font-size: 30px;
+    color: #A89F81;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+  .spec-v {
+    font-size: 36px;
+    color: #FACC15;
+    font-weight: 800;
+  }
+  .spec-v-white {
+    font-size: 36px;
+    color: #FFFFFF;
+    font-weight: 800;
+  }
+  .seal-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+  }
+  .seal {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 4px double #D4AF37;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #FACC15;
+    font-family: 'Courier New', monospace;
+    font-weight: 900;
+    font-size: 26px;
+    line-height: 1.15;
+    background: rgba(212, 175, 55, 0.08);
+  }
+  .quote-bar {
+    border-left: 6px solid #D4AF37;
+    padding: 14px 26px;
+    font-size: 36px;
+    line-height: 1.38;
+    color: #FFFDF7;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-weight: 600;
+    background: rgba(212, 175, 55, 0.07);
+  }
+</style>
+</head>
+<body>
+
+  <!-- SCENE 1: ASSAY CERTIFICATE COVER (VISIBLE AT FRAME 0.0s) -->
+  <section class="scene" id="s1">
+    <div class="cert-frame">
+      <div class="cert-inner">
+        <div class="cert-top mono">
+          <span>ASSAY CERT</span>
+          <span>NO. GV-2026-03</span>
+        </div>
+
+        <div class="ingot-wrap">
+          <svg width="260" height="320" viewBox="0 0 260 320">
+            <defs>
+              <linearGradient id="bullion" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFF3B0"/>
+                <stop offset="45%" stop-color="#FACC15"/>
+                <stop offset="100%" stop-color="#92400E"/>
+              </linearGradient>
+            </defs>
+            <rect x="28" y="16" width="204" height="288" rx="22" fill="url(#bullion)" stroke="#FEF08A" stroke-width="4"/>
+            <rect x="44" y="32" width="172" height="256" rx="14" fill="none" stroke="#78350F" stroke-width="2.5"/>
+            <text x="130" y="96" text-anchor="middle" fill="#1C1917" font-family="Georgia,serif" font-size="24" font-weight="700">FINE GOLD</text>
+            <text x="130" y="168" text-anchor="middle" fill="#0A0A0A" font-family="Segoe UI,sans-serif" font-size="56" font-weight="900">999.9</text>
+            <line x1="70" y1="196" x2="190" y2="196" stroke="#78350F" stroke-width="2"/>
+            <text x="130" y="236" text-anchor="middle" fill="#1C1917" font-family="Courier New,monospace" font-size="24" font-weight="700">VS 916</text>
+          </svg>
+        </div>
+
+        <h1 class="headline" data-say="Stop buying gold before you know the real difference between nine-nine-nine and nine-one-six.">
+          <span class="gold-grad">999</span> vs <span class="gold-grad">916</span> Gold
+        </h1>
+
+        <div class="divider"></div>
+
+        <div class="subline" data-say="Picking the wrong purity can cost you hundreds of dollars when you sell it back.">
+          Picking the wrong purity can cost you hundreds on resale.
+        </div>
+
+        <div class="cert-bottom mono">
+          <span>GOLD VAULT FACTS</span>
+          <span>VERIFIED</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 2: 999 FINE GOLD SPEC SHEET -->
+  <section class="scene" id="s2">
+    <div class="cert-frame">
+      <div class="cert-inner">
+        <div class="cert-top mono">
+          <span>GRADE A • 24K</span>
+          <span>999.9 FINE</span>
+        </div>
+
+        <div>
+          <div class="hero-num gold-grad">99.9%</div>
+          <div class="subline" style="margin-top:12px;">PURE INVESTMENT BULLION</div>
+        </div>
+
+        <div class="spec-table" data-say="Nine-nine-nine gold is ninety-nine point nine percent pure gold. It holds the highest value for every single gram.">
+          <div class="spec-row"><span class="spec-k">Purity</span><span class="spec-v">999.9 / 1000</span></div>
+          <div class="spec-row"><span class="spec-k">Hardness</span><span class="spec-v-white">Very Soft</span></div>
+          <div class="spec-row"><span class="spec-k">Best Form</span><span class="spec-v">Bars &amp; Coins</span></div>
+        </div>
+
+        <div class="quote-bar" data-say="Because it bends easily, smart savers lock it away as bars rather than wearing it daily.">
+          Too soft for daily rings — built purely for long-term wealth.
+        </div>
+
+        <div class="cert-bottom mono">
+          <span>ASSAY: 24 KARAT</span>
+          <span>RESALE: MAX</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 3: 916 GOLD SPEC SHEET -->
+  <section class="scene" id="s3">
+    <div class="cert-frame">
+      <div class="cert-inner">
+        <div class="cert-top mono">
+          <span>GRADE B • 22K</span>
+          <span>916 ALLOY</span>
+        </div>
+
+        <div>
+          <div class="hero-num gold-grad">91.6%</div>
+          <div class="subline" style="margin-top:12px;">DURABLE JEWELRY STANDARD</div>
+        </div>
+
+        <div class="spec-table" data-say="Nine-one-six gold is ninety-one point six percent pure gold, blended with copper or silver for real strength.">
+          <div class="spec-row"><span class="spec-k">Gold Content</span><span class="spec-v">91.6%</span></div>
+          <div class="spec-row"><span class="spec-k">Strong Alloy</span><span class="spec-v-white">8.4% Metal</span></div>
+          <div class="spec-row"><span class="spec-k">Best Form</span><span class="spec-v">Rings &amp; Chains</span></div>
+        </div>
+
+        <div class="quote-bar" data-say="That added strength makes nine-one-six the number one favorite for bracelets, chains, and wedding jewelry.">
+          Strong enough to wear every day without bending out of shape.
+        </div>
+
+        <div class="cert-bottom mono">
+          <span>ASSAY: 22 KARAT</span>
+          <span>DURABILITY: HIGH</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 4: THE HIDDEN FEE AUDIT -->
+  <section class="scene" id="s4">
+    <div class="cert-frame">
+      <div class="cert-inner">
+        <div class="cert-top mono">
+          <span>COST AUDIT</span>
+          <span>MAKING FEE</span>
+        </div>
+
+        <h2 class="headline" data-say="Here is what most buyers miss: jewelry adds high workmanship fees that vanish the moment you sell.">
+          The Hidden <span class="gold-grad">Making Fee</span>
+        </h2>
+
+        <div class="seal-row">
+          <div class="seal">
+            <span>999 BAR</span>
+            <span style="font-size:34px;color:#FFF;">0%</span>
+            <span>DESIGN</span>
+          </div>
+          <div class="seal" style="border-color:#94A3B8;color:#CBD5E1;">
+            <span>916 RING</span>
+            <span style="font-size:34px;color:#F87171;">+FEE</span>
+            <span>CRAFT</span>
+          </div>
+        </div>
+
+        <div class="quote-bar" data-say="With nine-nine-nine gold bars, almost every dollar you spend goes straight into real gold weight.">
+          With 999 bars, you pay for pure gold weight — not design markups.
+        </div>
+
+        <div class="cert-bottom mono">
+          <span>SPREAD CHECK</span>
+          <span>SAVE MONEY</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 5: FINAL VERDICT & CTA -->
+  <section class="scene" id="s5">
+    <div class="cert-frame">
+      <div class="cert-inner">
+        <div class="cert-top mono">
+          <span>FINAL VERDICT</span>
+          <span>SAVE THIS</span>
+        </div>
+
+        <div class="spec-table" data-say="Remember this simple rule: buy nine-nine-nine to grow your wealth, and buy nine-one-six to wear your wealth.">
+          <div class="spec-row"><span class="spec-k">Pure Saving</span><span class="spec-v">999 GOLD ✓</span></div>
+          <div class="spec-row"><span class="spec-k">Fast Resale</span><span class="spec-v">999 GOLD ✓</span></div>
+          <div class="spec-row"><span class="spec-k">Daily Wear</span><span class="spec-v-white">916 GOLD ✓</span></div>
+          <div class="spec-row"><span class="spec-k">Gifts</span><span class="spec-v-white">916 GOLD ✓</span></div>
+        </div>
+
+        <h2 class="headline" style="font-size:56px;" data-say="Comment nine-nine-nine or nine-one-six below, and follow Gold Vault Facts for daily gold guides.">
+          Team <span class="gold-grad">999</span> or Team <span class="gold-grad">916</span>?
+        </h2>
+
+        <div class="subline">Comment your pick below 👇</div>
+
+        <div class="cert-bottom mono">
+          <span>GOLD VAULT FACTS</span>
+          <span>999.9 FINE</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

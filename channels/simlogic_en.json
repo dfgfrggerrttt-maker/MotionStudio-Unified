@@ -1,0 +1,33 @@
+{
+  "id": "simlogic_en",
+  "name": "SimLogic (YouTube Simulations)",
+  "platform": "youtube",
+  "lang": "en",
+  "dir": "ltr",
+  "size": "1920x1080",
+  "shorts_size": "1080x1920",
+  "fps": 24,
+  "shorts_fps": 30,
+  "voice_wav": "assets/voices/en_voice_girl.wav",
+  "fallback_tts": "en-US-AndrewNeural",
+  "xtts_speed": 1.0,
+  "rate": "+6%",
+  "hold": 0.22,
+  "crf": 20,
+  "delivery": "release",
+  "future_publisher": "youtube",
+  "auto_schedule": false,
+  "formats_enabled": false,
+  "default_badge": "SIMLOGIC EXPERIMENT",
+  "default_subtitle": "Visualizing hidden rules & real-world math",
+  "default_hashtags": "#SimLogic #Simulation #Math #Economics #Explainer",
+  "allowed_themes": [
+    "carbon_matte",
+    "modern_daylight",
+    "clean_editorial",
+    "emerald_finance"
+  ],
+  "topics_file": "data/topics_simlogic_en.txt",
+  "history_file": "data/history_simlogic_en.json",
+  "rss_feeds": []
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0">
+<title>Why All the Gold on Earth Fits in 1 Olympic Pool</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0B1120; color: #F8FAFC; font-family: 'Segoe UI', system-ui, sans-serif; }
+  .scene { position: absolute; inset: 0; width: 1080px; height: 1920px; background: radial-gradient(circle at 50% 25%, #1E293B 0%, #0B1120 72%); padding: 140px 135px 250px 75px; display: flex; flex-direction: column; justify-content: space-between; }
+  .badge { display: inline-block; align-self: flex-start; background: rgba(250, 204, 21, 0.14); border: 2px solid #FACC15; color: #FACC15; font-size: 28px; font-weight: 800; letter-spacing: 3px; padding: 12px 26px; border-radius: 999px; text-transform: uppercase; }
+  .title { font-size: 74px; font-weight: 900; line-height: 1.12; color: #FFFFFF; margin-top: 28px; }
+  .gold { color: #FACC15; }
+  .card { background: rgba(15, 23, 42, 0.88); border: 2px solid rgba(250, 204, 21, 0.35); border-radius: 28px; padding: 42px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
+  .big-num { font-size: 112px; font-weight: 900; color: #FACC15; line-height: 1; margin-bottom: 16px; }
+  .desc { font-size: 40px; line-height: 1.38; color: #E2E8F0; font-weight: 600; }
+  .visual-box { display: flex; align-items: center; justify-content: center; height: 520px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(250, 204, 21, 0.22); border-radius: 28px; }
+  .bar-row { display: flex; flex-direction: column; gap: 24px; width: 100%; }
+  .bar-item { display: flex; flex-direction: column; gap: 10px; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 32px; font-weight: 700; color: #CBD5E1; }
+  .bar-track { width: 100%; height: 30px; background: #1E293B; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, #F59E0B, #FACC15); border-radius: 999px; }
+  .footer-tag { font-size: 28px; color: #94A3B8; font-weight: 700; letter-spacing: 2px; }
+</style>
+</head>
+<body>
+  <section class="scene" id="s1">
+    <div><div class="badge">GOLD REALITY CHECK</div><h1 class="title" data-say="Every single ounce of gold ever mined in human history is shockingly small.">All Human <span class="gold">Gold</span> Is Shockingly Small.</h1></div>
+    <div class="visual-box"><svg width="380" height="380" viewBox="0 0 200 200"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FEF08A"/><stop offset="50%" stop-color="#FACC15"/><stop offset="100%" stop-color="#B45309"/></linearGradient></defs><polygon points="100,20 175,60 100,100 25,60" fill="#FEF08A"/><polygon points="25,60 100,100 100,180 25,140" fill="url(#g1)"/><polygon points="175,60 100,100 100,180 175,140" fill="#B45309"/></svg></div>
+    <div class="card"><div class="desc" data-say="If you melted every ring, coin, and bank bar on Earth into one cube, how big would it be?">Melt every ring, coin, and vault bar into <span class="gold">one solid cube</span>...</div></div>
+  </section>
+  <section class="scene" id="s2">
+    <div><div class="badge">TOTAL EXTRACTED</div><h2 class="title">5,000 Years of Mining</h2></div>
+    <div class="card"><div class="big-num" data-say="Across five thousand years of civilization, humans have mined about two hundred and twelve thousand metric tons of gold.">212,000 Tons</div><div class="desc">Total gold extracted in recorded human history.</div></div>
+    <div class="card"><div class="desc" data-say="Sounds massive, right? Until you look at gold's extreme density.">Sounds massive — until you check its <span class="gold">density</span>.</div></div>
+  </section>
+  <section class="scene" id="s3">
+    <div><div class="badge">THE CUBE</div><h2 class="title" data-say="Because gold is nineteen times denser than water, all of it fits inside a single cube just twenty-two meters wide.">Just <span class="gold">22 Meters</span> Wide.</h2></div>
+    <div class="visual-box"><svg width="420" height="420" viewBox="0 0 240 240"><rect x="40" y="40" width="160" height="160" rx="14" fill="rgba(250,204,21,0.18)" stroke="#FACC15" stroke-width="6"/><line x1="40" y1="220" x2="200" y2="220" stroke="#FACC15" stroke-width="4"/><line x1="220" y1="40" x2="220" y2="200" stroke="#FACC15" stroke-width="4"/></svg></div>
+    <div class="card"><div class="desc" data-say="That is roughly the size of a single tennis court stacked into a cube.">Roughly the footprint of <span class="gold">one tennis court</span>.</div></div>
+  </section>
+  <section class="scene" id="s4">
+    <div><div class="badge">VISUAL SCALE</div><h2 class="title" data-say="Put it next to an Olympic swimming pool, and all the gold on Earth fills only about three and a half pools.">Only <span class="gold">3.5</span> Olympic Pools.</h2></div>
+    <div class="card"><div class="bar-row"><div class="bar-item"><div class="bar-label"><span>All Human Gold</span><span class="gold">11,000 m³</span></div><div class="bar-track"><div class="bar-fill" style="width: 35%;"></div></div></div><div class="bar-item"><div class="bar-label"><span>10 Olympic Pools</span><span>25,000 m³</span></div><div class="bar-track"><div class="bar-fill" style="width: 85%; background: #38BDF8;"></div></div></div></div></div>
+    <div class="card"><div class="desc" data-say="Every empire, crown, and central bank vault in history fits right there.">Every empire and central bank vault in history — right there.</div></div>
+  </section>
+  <section class="scene" id="s5">
+    <div><div class="badge">WHERE IS IT NOW?</div><h2 class="title" data-say="Almost half of that cube is worn as jewelry, while central banks lock away about seventeen percent.">Who Holds the <span class="gold">Cube</span>?</h2></div>
+    <div class="card"><div class="bar-row"><div class="bar-item"><div class="bar-label"><span>Jewelry</span><span class="gold">45%</span></div><div class="bar-track"><div class="bar-fill" style="width: 45%;"></div></div></div><div class="bar-item"><div class="bar-label"><span>Bars &amp; Coins</span><span class="gold">22%</span></div><div class="bar-track"><div class="bar-fill" style="width: 22%;"></div></div></div><div class="bar-item"><div class="bar-label"><span>Central Banks</span><span class="gold">17%</span></div><div class="bar-track"><div class="bar-fill" style="width: 17%;"></div></div></div><div class="bar-item"><div class="bar-label"><span>Tech &amp; Other</span><span class="gold">16%</span></div><div class="bar-track"><div class="bar-fill" style="width: 16%;"></div></div></div></div></div>
+    <div class="footer-tag">SOURCE: WORLD GOLD COUNCIL ESTIMATES</div>
+  </section>
+  <section class="scene" id="s6">
+    <div><div class="badge">THE VALUE</div><h2 class="title" data-say="That tiny twenty-two meter cube is worth over eighteen trillion dollars, because true scarcity never goes out of style.">Worth Over <span class="gold">$18 Trillion</span>.</h2></div>
+    <div class="card"><div class="big-num">$18T+</div><div class="desc" data-say="Follow for more rare wealth facts and visual breakdowns every day.">Follow for daily <span class="gold">rare wealth</span> &amp; visual breakdowns.</div></div>
+    <div class="footer-tag">GOLD VAULT FACTS • RARE &amp; VISUAL</div>
+  </section>
+</body>
+</html>

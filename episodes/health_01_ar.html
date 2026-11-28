@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0">
+<title>كيف تتخلص من ألم أسفل الظهر في 3 خطوات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@600;700&family=Tajawal:wght@500;700;800;900&display=swap">
+<link rel="stylesheet" href="../assets/motion_kit.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: #0A192F; color: #F8FAFC;
+    font-family: 'Tajawal', 'Noto Naskh Arabic', system-ui, sans-serif;
+  }
+  [data-say], [data-say].m-beat-active { outline: none !important; box-shadow: none !important; }
+
+  /* THUMBNAIL LOCK AT FRAME 0.00s */
+  #s1 .cover-lock { opacity: 1 !important; visibility: visible !important; }
+
+  /* 9:16 SAFE ZONES (Right >120px, Bottom >220px) */
+  .scene {
+    position: absolute; inset: 0; width: 1080px; height: 1920px;
+    padding: 120px 135px 240px 75px;
+    display: flex; flex-direction: column; justify-content: center; gap: 32px;
+    overflow: hidden;
+  }
+  .z2 { position: relative; z-index: 2; }
+  .ltr { direction: ltr; display: inline-block; unicode-bidi: embed; }
+
+  /* FRESH MEDICAL-FITNESS PALETTES */
+  .bg-med-dark { background: radial-gradient(circle at 50% 20%, #112A46 0%, #071324 78%); color: #F8FAFC; }
+  .bg-clinical { background: linear-gradient(180deg, #F8FAFC 0%, #E2E8F0 100%); color: #0F172A; }
+  .bg-mint     { background: radial-gradient(circle at 50% 25%, #0B3B33 0%, #041D19 80%); color: #F8FAFC; }
+  .bg-slate    { background: linear-gradient(160deg, #1E293B 0%, #0F172A 100%); color: #F8FAFC; }
+
+  .badge-cyan {
+    display: inline-block; align-self: flex-start;
+    background: rgba(56,189,248,0.14); border: 2px solid #38BDF8; color: #38BDF8;
+    font-size: 26px; font-weight: 800; padding: 8px 24px; border-radius: 999px;
+  }
+  .badge-navy {
+    display: inline-block; align-self: flex-start;
+    background: #0F172A; color: #38BDF8;
+    font-size: 26px; font-weight: 800; padding: 8px 24px; border-radius: 999px;
+  }
+  .badge-mint {
+    display: inline-block; align-self: flex-start;
+    background: rgba(16,185,129,0.16); border: 2px solid #10B981; color: #34D399;
+    font-size: 26px; font-weight: 800; padding: 8px 24px; border-radius: 999px;
+  }
+
+  .title-lg { font-size: 74px; font-weight: 900; line-height: 1.22; margin-top: 12px; }
+  .title-md { font-size: 62px; font-weight: 900; line-height: 1.24; margin-top: 12px; }
+  .cyan   { color: #38BDF8; }
+  .mint   { color: #34D399; }
+  .coral  { color: #F97316; }
+  .red    { color: #EF4444; }
+
+  /* LAB VISUAL STAGES */
+  .lab-stage {
+    position: relative; height: 370px; border-radius: 28px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; gap: 40px;
+    background: rgba(15, 23, 42, 0.72); border: 2px solid rgba(56,189,248,0.35);
+  }
+  .lab-stage-light {
+    position: relative; height: 360px; border-radius: 28px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    background: #FFFFFF; border: 2px solid #CBD5E1;
+    box-shadow: 0 16px 38px rgba(15,23,42,0.08);
+  }
+  /* Laser Scan Line (Signature Lab Trick) */
+  .scan-line {
+    position: absolute; left: 0; right: 0; height: 4px; pointer-events: none;
+    background: linear-gradient(90deg, transparent, #38BDF8, #E0F2FE, #38BDF8, transparent);
+    box-shadow: 0 0 18px #38BDF8;
+    animation: labScan 3.4s ease-in-out infinite alternate;
+  }
+  @keyframes labScan {
+    0%   { top: 14%; opacity: 0.5; }
+    50%  { opacity: 1; }
+    100% { top: 86%; opacity: 0.5; }
+  }
+
+  .beat-stack { display: flex; flex-direction: column; gap: 20px; }
+  .beat-dark {
+    background: rgba(15,23,42,0.88); border-right: 8px solid #38BDF8;
+    border-radius: 20px 0 0 20px; padding: 24px 30px;
+    font-size: 35px; line-height: 1.5; font-weight: 700; color: #E2E8F0;
+  }
+  .beat-light {
+    background: #FFFFFF; border-right: 8px solid #0284C7;
+    border-radius: 20px 0 0 20px; padding: 24px 30px;
+    font-size: 35px; line-height: 1.5; font-weight: 700; color: #1E293B;
+    box-shadow: 0 12px 28px rgba(15,23,42,0.07);
+  }
+  .beat-mint {
+    background: rgba(6, 44, 38, 0.92); border-right: 8px solid #10B981;
+    border-radius: 20px 0 0 20px; padding: 24px 30px;
+    font-size: 35px; line-height: 1.5; font-weight: 700; color: #ECFDF5;
+  }
+
+  /* SPLIT COMPARISON */
+  .split-scene { padding: 0; gap: 0; justify-content: flex-start; }
+  .split-top {
+    height: 49%; padding: 115px 135px 38px 75px;
+    background: linear-gradient(160deg, #2A0F15 0%, #0F172A 100%);
+    border-bottom: 5px solid #38BDF8;
+    display: flex; flex-direction: column; justify-content: center; gap: 18px;
+  }
+  .split-bot {
+    height: 51%; padding: 45px 135px 240px 75px;
+    background: linear-gradient(160deg, #06281E 0%, #0B192C 100%);
+    display: flex; flex-direction: column; justify-content: center; gap: 18px;
+  }
+  .split-title { font-size: 56px; font-weight: 900; line-height: 1.2; }
+  .split-sub   { font-size: 34px; line-height: 1.48; color: #E2E8F0; font-weight: 600; }
+
+  /* CLIMAX CHECKLIST */
+  .check-row {
+    display: flex; align-items: center; gap: 22px;
+    background: rgba(30, 41, 59, 0.95); border: 2px solid rgba(56,189,248,0.38);
+    border-radius: 22px; padding: 24px 28px;
+    font-size: 34px; font-weight: 800; color: #FFFFFF;
+  }
+  .check-num {
+    width: 58px; height: 58px; border-radius: 14px; flex-shrink: 0;
+    background: linear-gradient(135deg, #38BDF8, #0284C7); color: #071324;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; font-weight: 900;
+  }
+  .cta-pill {
+    background: linear-gradient(135deg, #10B981, #059669); color: #FFFFFF;
+    border-radius: 22px; padding: 26px 30px; text-align: center;
+    font-size: 35px; font-weight: 900; line-height: 1.4;
+    box-shadow: 0 18px 40px rgba(16,185,129,0.28);
+  }
+</style>
+</head>
+<body>
+
+  <!-- SCENE 1: COVER (100% VISIBLE AT FRAME 0.00s) -->
+  <section class="scene bg-med-dark" id="s1">
+    <div class="z2 cover-lock">
+      <div class="badge-cyan">دليل الصحة البصري</div>
+      <h1 class="title-lg">كيف تتخلص من <span class="cyan">ألم أسفل الظهر</span> في <span class="ltr">3</span> خطوات؟</h1>
+    </div>
+
+    <div class="lab-stage z2 cover-lock cam-zoom-in">
+      <div class="scan-line"></div>
+      <!-- Spine Curve vs Aligned Vector (No Arabic text inside SVG) -->
+      <svg width="360" height="290" viewBox="0 0 360 290">
+        <!-- Curved / Strained Spine -->
+        <path d="M105,30 C135,95 65,175 115,255" fill="none" stroke="#F97316" stroke-width="14" stroke-linecap="round" stroke-dasharray="18 10"/>
+        <circle cx="95" cy="185" r="28" fill="rgba(249,115,22,0.25)" stroke="#F97316" stroke-width="4"/>
+        <!-- Arrow -->
+        <path d="M155,145 L205,145" stroke="#38BDF8" stroke-width="7" stroke-linecap="round"/>
+        <polygon points="200,130 225,145 200,160" fill="#38BDF8"/>
+        <!-- Healthy Aligned Spine -->
+        <path d="M265,30 C272,100 258,180 265,255" fill="none" stroke="#34D399" stroke-width="14" stroke-linecap="round" stroke-dasharray="18 10"/>
+        <circle cx="265" cy="185" r="24" fill="rgba(52,211,153,0.22)" stroke="#34D399" stroke-width="4"/>
+      </svg>
+    </div>
+
+    <div class="beat-stack z2">
+      <div class="beat-dark enter-right" data-sfx="impact" data-anim="right" data-say="أغلب آلام أسفل الظهر لا تحتاج مسكنات، بل سببها الجلوس الطويل وضعف توازن عضلات الحوض.">
+        السبب الحقيقي غالباً هو <span class="cyan">الجلوس الطويل</span> وشدّ عضلات الحوض.
+      </div>
+      <div class="beat-dark enter-left mk-d1" data-sfx="pop" data-anim="left" data-say="إليك ثلاث خطوات عملية بمدة ثلاث دقائق يومياً لإراحة فقراتك فوراً.">
+        <span class="cyan"><span class="ltr">3</span> دقائق يومياً</span> تكفي لتخفيف الضغط عن فقراتك تدريجياً.
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 2: CLINICAL WHITE (STEP 1: HIP FLEXOR STRETCH) -->
+  <section class="scene bg-clinical" id="s2">
+    <div class="z2" data-hero="1">
+      <div class="badge-navy">الخطوة الأولى • فكّ الشدّ</div>
+      <h2 class="title-md">إطالة عضلة <span class="coral">الورك الأمامية</span></h2>
+    </div>
+
+    <div class="lab-stage-light z2 cam-pan-soft" data-hero="1">
+      <svg width="380" height="270" viewBox="0 0 380 270">
+        <!-- Minimalist Lunge Stretch Diagram -->
+        <line x1="40" y1="230" x2="340" y2="230" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="190" cy="52" r="22" fill="#0F172A"/>
+        <line x1="190" y1="76" x2="190" y2="155" stroke="#0F172A" stroke-width="14" stroke-linecap="round"/>
+        <!-- Front leg -->
+        <polyline points="190,155 265,155 265,228" fill="none" stroke="#0284C7" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Back kneeling leg -->
+        <polyline points="190,155 125,228 70,228" fill="none" stroke="#F97316" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Stretch focus ring -->
+        <circle cx="172" cy="175" r="26" fill="rgba(249,115,22,0.22)" stroke="#F97316" stroke-width="4"/>
+      </svg>
+    </div>
+
+    <div class="beat-stack z2">
+      <div class="beat-light enter-right" data-sfx="whoosh" data-anim="right" data-say="الجلوس لساعات يقصّر عضلة الورك الأمامية، فتسحب أسفل ظهرك للأمام وتسبب التقوّس والألم.">
+        الجلوس يقصّر عضلة الورك فتسحب <span class="coral">أسفل الظهر للأمام</span>.
+      </div>
+      <div class="beat-light enter-left mk-d1" data-sfx="pop" data-anim="left" data-say="انزل على ركبة واحدة وادفع حوضك للأمام برفق لمدة ثلاثين ثانية لكل جهة.">
+        اثبت في وضعية الإطالة <span class="ltr coral">30</span> ثانية لكل جهة يومياً.
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 3: DEEP MINT (STEP 2: GLUTE BRIDGE & CORE) -->
+  <section class="scene bg-mint" id="s3">
+    <div class="z2" data-hero="1">
+      <div class="badge-mint">الخطوة الثانية • التثبيت</div>
+      <h2 class="title-md">تفعيل <span class="mint">الأرداف والبطن</span></h2>
+    </div>
+
+    <div class="lab-stage z2" style="border-color:rgba(52,211,153,0.4);" data-hero="1">
+      <svg width="390" height="260" viewBox="0 0 390 260">
+        <!-- Glute Bridge Diagram -->
+        <line x1="35" y1="215" x2="355" y2="215" stroke="#1E4D44" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="80" cy="192" r="20" fill="#E2E8F0"/>
+        <line x1="102" y1="196" x2="225" y2="128" stroke="#34D399" stroke-width="16" stroke-linecap="round"/>
+        <polyline points="225,128 285,128 310,212" fill="none" stroke="#38BDF8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Upward activation arrows -->
+        <path d="M210,108 L210,62" stroke="#FACC15" stroke-width="6" stroke-linecap="round"/>
+        <polygon points="198,70 210,48 222,70" fill="#FACC15"/>
+      </svg>
+    </div>
+
+    <div class="beat-stack z2">
+      <div class="beat-mint enter-right" data-sfx="whoosh" data-anim="right" data-say="بعد إرخاء الشد، تحتاج إلى تقوية العضلات التي تحمي فقراتك، وأهمها عضلات الأرداف والبطن العميقة.">
+        عضلات <span class="mint">الأرداف والبطن</span> هي الحزام الطبيعي الذي يحمي عمودك الفقري.
+      </div>
+      <div class="beat-mint enter-left mk-d1" data-sfx="pop" data-anim="left" data-say="مارس تمرين الجسر برفع الحوض ببطء لخمس عشرة عدة، مع شدّ البطن في كل رفعة.">
+        نفّذ تمرين الجسر <span class="ltr mint">15</span> عدة ببطء مع شدّ البطن.
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 4: HIGH-CONTRAST SPLIT (WRONG vs RIGHT POSTURE) -->
+  <section class="scene split-scene" id="s4">
+    <div class="split-top">
+      <div class="badge-cyan" data-hero="1">الخطوة الثالثة • قاعدة الجلوس</div>
+      <div class="split-title red enter-right" data-sfx="impact" data-anim="right" data-say="تجنّب الجلوس المتواصل لأكثر من خمس وأربعين دقيقة دون حركة لأن الضغط يتضاعف على الغضاريف.">
+        الخطأ الشائع ✕
+      </div>
+      <div class="split-sub">الجلوس المتواصل أكثر من <span class="ltr coral">45</span> دقيقة يضاعف الضغط على الغضاريف.</div>
+    </div>
+
+    <div class="split-bot">
+      <div class="split-title mint enter-left" data-sfx="pop" data-anim="left" data-say="الحل البسيط: قف وتمشّ لدقيقتين كل ساعة، واجعل مستوى الشاشة بمحاذاة عينيك تماماً.">
+        القاعدة الذهبية ✓
+      </div>
+      <div class="split-sub">قف وتمشّ <span class="ltr mint">2</span> دقيقة كل ساعة، واجعل الشاشة بمستوى عينيك.</div>
+    </div>
+  </section>
+
+  <!-- SCENE 5: INTERACTIVE SUMMARY & CTA -->
+  <section class="scene bg-slate" id="s5">
+    <div class="z2" data-hero="1">
+      <div class="badge-mint">ملخص روتين الـ 3 دقائق</div>
+      <h2 class="title-md">احفظ هذه <span class="cyan">الخطوات</span></h2>
+    </div>
+
+    <div class="beat-stack z2">
+      <div class="check-row enter-right interactive-card" style="--cd:0.8s;" data-sfx="pop" data-anim="right" data-say="أولاً: إطالة عضلة الورك ثلاثين ثانية لكل جهة.">
+        <span class="check-num">1</span><span>إطالة الورك <span class="ltr cyan">30s</span> لكل جهة</span>
+      </div>
+      <div class="check-row enter-left interactive-card mk-d1" style="--cd:1.4s;" data-sfx="pop" data-anim="left" data-say="ثانياً: تمرين الجسر خمس عشرة عدة لتقوية الحوض.">
+        <span class="check-num">2</span><span>تمرين الجسر <span class="ltr cyan">15</span> عدة</span>
+      </div>
+      <div class="check-row enter-bottom interactive-card mk-d2" style="--cd:2.0s;" data-sfx="pop" data-anim="bottom" data-say="ثالثاً: الوقوف والحركة لدقيقتين كل ساعة جلوس.">
+        <span class="check-num">3</span><span>حركة دقيقتين كل ساعة جلوس</span>
+      </div>
+    </div>
+
+    <div class="cta-pill z2 soft-pulse" data-sfx="kaching" data-anim="pop" data-say="هل تعاني من ألم أسفل الظهر بسبب الجلوس؟ اكتب نعم أو لا في التعليقات، واشترك للمزيد من الشروحات الصحية البصرية.">
+      هل تعاني من ألم أسفل الظهر؟ 👇<br>اكتب (نعم) أو (لا) واشترك بالقناة!
+    </div>
+  </section>
+
+</body>
+</html>

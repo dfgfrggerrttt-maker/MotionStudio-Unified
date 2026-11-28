@@ -1,0 +1,49 @@
+name: Unified Factory CI & Channel Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-all-channels:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install FFmpeg & Fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg libsndfile1 fontconfig fonts-noto-core fonts-noto-color-emoji
+          mkdir -p ~/.local/share/fonts
+          cp -f ./fonts/*.ttf ~/.local/share/fonts/ 2>/dev/null || true
+          fc-cache -f
+      - name: Install Test Dependencies
+        run: pip install -r requirements-test.txt
+      - name: Cache Playwright Chromium
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+      - name: Install Chromium
+        run: |
+          if [ "${{ steps.pw-cache.outputs.cache-hit }}" != "true" ]; then playwright install chromium; fi
+          playwright install-deps chromium
+      - name: Syntax Check & Environment Doctor
+        run: |
+          python -m compileall -q engine pipeline publishers bot tests
+          python engine/environment_doctor.py --deep --strict
+      - name: Run Full Channel, Thumbnail, Silence Cutter & Bot Tests
+        env:
+          USE_PLAYWRIGHT_CHROMIUM: "1"
+        run: python -m unittest discover -s tests -v

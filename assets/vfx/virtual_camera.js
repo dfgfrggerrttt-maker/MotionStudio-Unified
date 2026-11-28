@@ -20,7 +20,7 @@
         if (!scene.querySelector(".ms-camera-rig")) {
           rig = document.createElement("div");
           rig.className = "ms-camera-rig";
-          rig.style.cssText = "width:100%;height:100%;transform-origin:50% 45%;will-change:transform;";
+          rig.style.cssText = "width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;gap:36px;transform-origin:50% 45%;will-change:transform;";
           Array.from(scene.children).filter((ch) =>
             !ch.classList.contains("ms30-bg-svg") && !ch.classList.contains("ms-volumetric-rays") &&
             !ch.classList.contains("ms-live-spotlight") && !ch.classList.contains("ms-vfx-particles") &&

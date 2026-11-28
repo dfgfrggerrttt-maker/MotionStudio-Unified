@@ -133,7 +133,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="render-${{ inputs.channel }}-run${{ github.run_number }}"
-          gh release create "$TAG" "out/${{ inputs.channel }}"/* \
+          gh release create -R "${{ github.repository }}" "$TAG" "out/${{ inputs.channel }}"/* \
             --title "${{ inputs.channel }} Render #${{ github.run_number }}" \
             --notes "MP4 + standalone thumbnail.jpg (${{ inputs.size_mode }})"
 
@@ -143,7 +143,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.name "render-bot"
+          git config --global --add safe.directory "*" && git config user.name "render-bot"
           git config user.email "render-bot@users.noreply.github.com"
           git rm -rq "jobs/${{ inputs.job_id }}" || exit 0
           git commit -qm "cleanup job ${{ inputs.job_id }}" || exit 0

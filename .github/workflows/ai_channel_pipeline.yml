@@ -82,13 +82,13 @@ jobs:
           CH: ${{ github.event.inputs.channel }}
         run: |
           TAG="${CH}-run${{ github.run_number }}"
-          gh release create "$TAG" "out/${CH}"/* \
+          gh release create -R "${{ github.repository }}" "$TAG" "out/${CH}"/* \
             --title "${CH} Render #${{ github.run_number }}" \
             --notes "Direct download: MP4 + standalone thumbnail.jpg + metadata.json"
 
       - name: Save Channel History
         run: |
-          git config user.name "github-actions[bot]"
+          git config --global --add safe.directory "*" && git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/history_*.json
           if ! git diff --staged --quiet; then

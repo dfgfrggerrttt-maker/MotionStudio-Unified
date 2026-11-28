@@ -62,6 +62,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "cut-run${{ github.run_number }}" out/silence_cut/*.mp4 \
+          gh release create -R "${{ github.repository }}" "cut-run${{ github.run_number }}" out/silence_cut/*.mp4 \
             --title "Cleaned Video #${{ github.run_number }}" \
             --notes "Silence cut + denoise + -14 LUFS + speed ${{ inputs.speed }}x"

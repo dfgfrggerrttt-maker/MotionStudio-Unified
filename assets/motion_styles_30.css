@@ -1,0 +1,115 @@
+/* MotionStudio-Unified v4.0 — 30 Bright Motion Graphics Styles, 10 Card Systems & 10 Compositions */
+.scene[data-style], .scene[data-style-blend] {
+  background: var(--ms-bg-grad, var(--ms-bg, #FFFDF8)) !important;
+  color: var(--ms-text, #1F2430) !important;
+  position: absolute;
+  overflow: hidden;
+}
+.ms30-bg-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.scene[data-style] > *:not(.ms30-bg-svg),
+.scene[data-style-blend] > *:not(.ms30-bg-svg) {
+  position: relative;
+  z-index: 2;
+}
+.scene[data-style] .badge, .scene[data-style-blend] .badge {
+  background: var(--ms-accent) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+.scene[data-style] h1, .scene[data-style-blend] h1 {
+  color: var(--ms-text) !important;
+  text-shadow: none !important;
+}
+.scene[data-style] .card, .scene[data-style-blend] .card {
+  background: var(--ms-surface) !important;
+  color: var(--ms-text) !important;
+  border: 2.5px solid var(--ms-border) !important;
+  border-radius: var(--ms-radius, 22px) !important;
+  box-shadow: var(--ms-shadow) !important;
+}
+.scene[data-style] .card-kicker, .scene[data-style-blend] .card-kicker {
+  color: var(--ms-accent) !important;
+}
+.scene[data-style] .card-title, .scene[data-style-blend] .card-title {
+  color: var(--ms-text) !important;
+}
+.scene[data-style] .card-desc, .scene[data-style-blend] .card-desc {
+  color: var(--ms-muted) !important;
+}
+
+/* === 10 CARD SYSTEMS === */
+/* 1. Floating Cards */
+[data-card-system="floating"] .card {
+  border-left: 10px solid var(--ms-accent) !important;
+}
+/* 2. Layered Stack (overlapping depth & offset) */
+[data-card-system="layered"] .slot-deck { gap: 10px; }
+[data-card-system="layered"] .card:nth-child(even) {
+  transform: translateX(18px);
+  background: var(--ms-surface2) !important;
+}
+/* 3. Expanding Cards */
+[data-card-system="expanding"] .card {
+  border-top: 8px solid var(--ms-accent2) !important;
+}
+/* 4. Horizontal Carousel */
+[data-card-system="carousel"] .slot-deck {
+  grid-template-columns: repeat(2, 1fr) !important;
+  grid-template-rows: repeat(2, 1fr) !important;
+  gap: 20px;
+}
+[data-card-system="carousel"] .card[data-slot="1"] { grid-row: 1; grid-column: 1; }
+[data-card-system="carousel"] .card[data-slot="2"] { grid-row: 1; grid-column: 2; }
+[data-card-system="carousel"] .card[data-slot="3"] { grid-row: 2; grid-column: 1; }
+[data-card-system="carousel"] .card[data-slot="4"] { grid-row: 2; grid-column: 2; }
+/* 5. Modular Grid (Bento asymmetric sizes) */
+[data-card-system="modular"] .slot-deck {
+  grid-template-columns: 1.15fr 0.85fr !important;
+  grid-template-rows: repeat(2, 1fr) !important;
+}
+[data-card-system="modular"] .card[data-slot="1"] { grid-row: 1; grid-column: 1; }
+[data-card-system="modular"] .card[data-slot="2"] { grid-row: 1; grid-column: 2; background: var(--ms-surface2) !important; }
+[data-card-system="modular"] .card[data-slot="3"] { grid-row: 2; grid-column: 1 / 3; }
+/* 6. Split Cards (Dual contrast columns) */
+[data-card-system="split"] .slot-deck {
+  grid-template-columns: 1fr 1fr !important;
+  grid-template-rows: 1fr 1fr !important;
+}
+[data-card-system="split"] .card[data-slot="1"] { grid-row: 1; grid-column: 1; border-top: 10px solid var(--ms-accent) !important; }
+[data-card-system="split"] .card[data-slot="2"] { grid-row: 1; grid-column: 2; border-top: 10px solid var(--ms-accent2) !important; }
+[data-card-system="split"] .card[data-slot="3"] { grid-row: 2; grid-column: 1 / 3; }
+/* 7. Timeline Cards (Connected vertical milestone rail) */
+[data-card-system="timeline"] .slot-deck {
+  padding-left: 44px;
+  position: relative;
+}
+[data-card-system="timeline"] .card::before {
+  content: "";
+  position: absolute;
+  left: -34px; top: 50%; transform: translateY(-50%);
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--ms-accent);
+  border: 4px solid #FFFFFF;
+  box-shadow: 0 0 0 4px var(--ms-accent2);
+}
+/* 8. Staggered Cards */
+[data-card-system="staggered"] .card:nth-child(odd) { margin-right: 26px; }
+[data-card-system="staggered"] .card:nth-child(even) { margin-left: 26px; }
+/* 9. Morphing Cards */
+[data-card-system="morphing"] .card {
+  border-radius: 36px 14px 36px 14px !important;
+}
+/* 10. Magazine Cards (Editorial asymmetric layout) */
+[data-card-system="magazine"] .slot-deck {
+  grid-template-columns: 1fr 1fr !important;
+  grid-template-rows: 1.15fr 0.85fr !important;
+}
+[data-card-system="magazine"] .card[data-slot="1"] { grid-row: 1; grid-column: 1 / 3; border-left: 14px solid var(--ms-accent) !important; }
+[data-card-system="magazine"] .card[data-slot="2"] { grid-row: 2; grid-column: 1; }
+[data-card-system="magazine"] .card[data-slot="3"] { grid-row: 2; grid-column: 2; background: var(--ms-surface2) !important; }

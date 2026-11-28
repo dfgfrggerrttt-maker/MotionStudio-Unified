@@ -1614,7 +1614,13 @@ def _v34_auto_hydrate_argv():
         for _idx in range(1, len(sys.argv)):
             _arg = sys.argv[_idx]
             if _arg.lower().endswith((".html", ".htm")) and Path(_arg).is_file():
-                _new_p = hydrate_html(Path(_arg).resolve())
+                _src_p = Path(_arg).resolve()
+                from engine.style_system_30 import inject_style_system_into_html
+                _styled_html = inject_style_system_into_html(_src_p.read_text(encoding='utf-8'))
+                _styled_p = Path(_root) / 'work' / f'{_src_p.stem}_styled30.html'
+                _styled_p.parent.mkdir(parents=True, exist_ok=True)
+                _styled_p.write_text(_styled_html, encoding='utf-8')
+                _new_p = _styled_p
                 sys.argv[_idx] = str(_new_p)
                 print(f"[auto_visuals] Active HTML -> {_new_p}", flush=True)
                 break

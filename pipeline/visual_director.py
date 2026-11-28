@@ -1,3 +1,9 @@
+
+# STYLE_SYSTEM_30 INTEGRATION
+try:
+    from engine.style_system_30 import STYLES_30, choose_style_for_scene, resolve_blended_style
+except Exception:
+    STYLES_30 = []
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
@@ -74,7 +80,10 @@ Pick the layout that best serves each scene's information (NEVER repeat two cons
 * Local stickers available (`../assets/emoji/NAME.png`): [{emojis_csv}]
 * Vary transitions/entrances (`data-anim`: `top`, `right`, `left`, `bottom`, `pop`, `slam`, `tilt`) and SFX (`data-sfx`: `bubble`, `pop`, `ding`, `kaching`, `impact`, `sparkle`).
 
-=== 4. AUTOMATIC CINEMATIC VISUALS + ROLLING CARD SLOT REPLACEMENT (v3.4) ===
+=== 4. 30 BRIGHT MOTION GRAPHICS STYLES + 10 CARD SYSTEMS + 70/30 BLENDING (v4.0) ===
+* STRICTLY BRIGHT & VIBRANT PALETTES ONLY (Cream, Peach, Coral, Sky Blue, Mint, Lavender, Sunshine Yellow). NEVER use black or dark navy backgrounds.
+* ZERO EXTERNAL IMAGES: Never use PNG/JPG/WebP URLs or data-bg-prompt internet images. Use `data-style="<style-id>"` or `data-style-blend="<primary>+<secondary>"` (75%/25%) on each `<section class="scene">`.
+* CONTENT-AWARE SCENE MATCHING: Comparisons -> `split-cards` or `modular-grid`; Stats -> `data-dashboard`; Steps -> `timeline-cards` or `process-flow`; Bold Headlines -> `kinetic-typography`; Science -> `scientific-cards`; Story -> `cinematic-color`; Multi-items -> `floating-cards` or `layered-stack`.
 * NEVER ask the user for images. For cinematic/story/science scenes, add `data-bg-prompt="cinematic dark moody ..."` directly on `<section class="scene">`, or `<img data-img-prompt="..." />`. The engine automatically generates & caches them with Ken Burns motion.
 * SEQUENTIAL CHOREOGRAPHY (TITLE FIRST -> FULL SCREEN -> ROLLING REPLACEMENT):
   1. Put `data-hero="1"` AND `data-say="..."` on the scene `<h1>` so the title appears immediately at Frame 0 and speaks FIRST.

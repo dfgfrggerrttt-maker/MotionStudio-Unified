@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MotionStudio-Unified — 30 Bright Motion Graphics Styles Preview Gallery</title>
+  <style>
+    body {
+      margin: 0; padding: 32px;
+      background: #F1F5F9; color: #0F172A;
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    }
+    header {
+      max-width: 1440px; margin: 0 auto 28px auto;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    h2 { margin: 0; font-size: 28px; }
+    .btn-all {
+      padding: 12px 22px; border-radius: 12px; border: none;
+      background: #2563EB; color: #FFF; font-weight: 800; font-size: 15px; cursor: pointer;
+    }
+    .grid {
+      max-width: 1440px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 26px;
+    }
+    .gallery-item {
+      background: #FFFFFF; border-radius: 20px; padding: 16px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+    }
+    .meta-bar {
+      display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; font-size: 13px;
+    }
+    .meta-bar button {
+      align-self: flex-start; padding: 6px 12px; border-radius: 8px;
+      border: 1px solid #CBD5E1; background: #F8FAFC; font-weight: 700; cursor: pointer;
+    }
+    .phone-frame {
+      width: 100%; height: 560px; border-radius: 18px; overflow: hidden;
+      border: 2px solid #E2E8F0; position: relative;
+    }
+  </style>
+<style id="ms30-core-css">
+/* MotionStudio-Unified v4.0 — 30 Bright Motion Graphics Styles, 10 Card Systems & 10 Compositions */
+.scene[data-style], .scene[data-style-blend] {
+  background: var(--ms-bg-grad, var(--ms-bg, #FFFDF8)) !important;
+  color: var(--ms-text, #1F2430) !important;
+  position: absolute;
+  overflow: hidden;
+}
+.ms30-bg-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.scene[data-style] > *:not(.ms30-bg-svg),
+.scene[data-style-blend] > *:not(.ms30-bg-svg) {
+  position: relative;
+  z-index: 2;
+}
+.scene[data-style] .badge, .scene[data-style-blend] .badge {
+  background: var(--ms-accent) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+.scene[data-style] h1, .scene[data-style-blend] h1 {
+  color: var(--ms-text) !important;
+  text-shadow: none !important;
+}
+.scene[data-style] .card, .scene[data-style-blend] .card {
+  background: var(--ms-surface) !important;
+  color: var(--ms-text) !important;
+  border: 2.5px solid var(--ms-border) !important;
+  border-radius: var(--ms-radius, 22px) !important;
+  box-shadow: var(--ms-shadow) !important;
+}
+.scene[data-style] .card-kicker, .scene[data-style-blend] .card-kicker {
+  color: var(--ms-accent) !important;
+}
+.scene[data-style] .card-title, .scene[data-style-blend] .card-title {
+  color: var(--ms-text) !important;
+}
+.scene[data-style] .card-desc, .scene[data-style-blend] .card-desc {
+  color: var(--ms-muted) !important;
+}
+
+/* === 10 CARD SYSTEMS === */
+/* 1. Floating Cards */
+[data-card-system="floating"] .card {
+  border-left: 10px solid var(--ms-accent) !important;
+}
+/* 2. Layered Stack (overlapping depth & offset) */
+[data-card-system="layered"] .slot-deck { gap: 10px; }
+[data-card-system="layered"] .card:nth-child(even) {
+  transform: translateX(18px);
+  background: var(--ms-surface2) !important;
+}
+/* 3. Expanding Cards */
+[data-card-system="expanding"] .card {
+  border-top: 8px solid var(--ms-accent2) !important;
+}
+/* 4. Horizontal Carousel */
+[data-card-system="carousel"] .slot-deck {
+  grid-template-columns: repeat(2, 1fr) !important;
+  grid-template-rows: repeat(2, 1fr) !important;
+  gap: 20px;
+}
+[data-card-system="carousel"] .card[data-slot="1"] { grid-row: 1; grid-column: 1; }
+[data-card-system="carousel"] .card[data-slot="2"] { grid-row: 1; grid-column: 2; }
+[data-card-system="carousel"] .card[data-slot="3"] { grid-row: 2; grid-column: 1; }
+[data-card-system="carousel"] .card[data-slot="4"] { grid-row: 2; grid-column: 2; }
+/* 5. Modular Grid (Bento asymmetric sizes) */
+[data-card-system="modular"] .slot-deck {
+  grid-template-columns: 1.15fr 0.85fr !important;
+  grid-template-rows: repeat(2, 1fr) !important;
+}
+[data-card-system="modular"] .card[data-slot="1"] { grid-row: 1; grid-column: 1; }
+[data-card-system="modular"] .card[data-slot="2"] { grid-row: 1; grid-column: 2; background: var(--ms-surface2) !important; }
+[data-card-system="modular"] .card[data-slot="3"] { grid-row: 2; grid-column: 1 / 3; }
+/* 6. Split Cards (Dual contrast columns) */
+[data-card-system="split"] .slot-deck {
+  grid-template-columns: 1fr 1fr !important;
+  grid-template-rows: 1fr 1fr !important;
+}
+[data-card-system="split"] .card[data-slot="1"] { grid-row: 1; grid-column: 1; border-top: 10px solid var(--ms-accent) !important; }
+[data-card-system="split"] .card[data-slot="2"] { grid-row: 1; grid-column: 2; border-top: 10px solid var(--ms-accent2) !important; }
+[data-card-system="split"] .card[data-slot="3"] { grid-row: 2; grid-column: 1 / 3; }
+/* 7. Timeline Cards (Connected vertical milestone rail) */
+[data-card-system="timeline"] .slot-deck {
+  padding-left: 44px;
+  position: relative;
+}
+[data-card-system="timeline"] .card::before {
+  content: "";
+  position: absolute;
+  left: -34px; top: 50%; transform: translateY(-50%);
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--ms-accent);
+  border: 4px solid #FFFFFF;
+  box-shadow: 0 0 0 4px var(--ms-accent2);
+}
+/* 8. Staggered Cards */
+[data-card-system="staggered"] .card:nth-child(odd) { margin-right: 26px; }
+[data-card-system="staggered"] .card:nth-child(even) { margin-left: 26px; }
+/* 9. Morphing Cards */
+[data-card-system="morphing"] .card {
+  border-radius: 36px 14px 36px 14px !important;
+}
+/* 10. Magazine Cards (Editorial asymmetric layout) */
+[data-card-system="magazine"] .slot-deck {
+  grid-template-columns: 1fr 1fr !important;
+  grid-template-rows: 1.15fr 0.85fr !important;
+}
+[data-card-system="magazine"] .card[data-slot="1"] { grid-row: 1; grid-column: 1 / 3; border-left: 14px solid var(--ms-accent) !important; }
+[data-card-system="magazine"] .card[data-slot="2"] { grid-row: 2; grid-column: 1; }
+[data-card-system="magazine"] .card[data-slot="3"] { grid-row: 2; grid-column: 2; background: var(--ms-surface2) !important; }
+
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h2>MotionStudio-Unified — 30 Bright Motion Graphics Styles Gallery</h2>
+      <p style="margin:6px 0 0 0;color:#475569;">30 Independent Styles • 10 Card Systems • 10 Compositions • 100% Programmatic</p>
+    </div>
+    <button class="btn-all" onclick="replayAll()">▶ Replay All 30 Animations</button>
+  </header>
+  <div class="grid">
+    
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#01 Pastel Premium</strong>
+                <span>Bright & Premium • Card: <code>floating</code> • Comp: <code>editorial-asym</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#FFFDF8;--ms-bg-grad:linear-gradient(155deg, #FFFDF8 0%, #F9EFE6 55%, #F2E6F5 100%);--ms-surface:#FFFFFF;--ms-surface2:#FDF6EE;--ms-text:#1F2430;--ms-muted:#5A6275;--ms-accent:#E07A5F;--ms-accent2:#81B29A;--ms-border:rgba(224, 122, 95, 0.28);--ms-shadow:0 18px 40px rgba(31, 36, 48, 0.08);--ms-radius:28px;pastel-premium"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="floating" data-composition="editorial-asym" data-entrance="float-up" data-exit-style="glide-left"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><circle cx="880" cy="260" r="270" fill="#E07A5F" fill-opacity="0.13"/><circle cx="180" cy="1480" r="320" fill="#81B29A" fill-opacity="0.14"/><circle cx="540" cy="960" r="210" fill="#E07A5F" fill-opacity="0.06"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #01 • BRIGHT & PREMIUM
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Pastel Premium</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • FLOATING</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • EDITORIAL-ASYM</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: pastel-premium+floating-cards</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • FLOAT-UP</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#02 Vibrant Pop</strong>
+                <span>Bright & Premium • Card: <code>expanding</code> • Comp: <code>bento-mix</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#FFF8E7;--ms-bg-grad:linear-gradient(145deg, #FFF8E7 0%, #FFE8D6 50%, #FFD6E0 100%);--ms-surface:#FFFFFF;--ms-surface2:#FFF1D0;--ms-text:#161925;--ms-muted:#475569;--ms-accent:#FF5A36;--ms-accent2:#FACC15;--ms-border:#161925;--ms-shadow:8px 8px 0px #161925;--ms-radius:22px;vibrant-pop"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="expanding" data-composition="bento-mix" data-entrance="pop-spring" data-exit-style="shrink-out"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><line x1="64" y1="210" x2="1016" y2="210" stroke="#FF5A36" stroke-opacity="0.24" stroke-width="3"/><line x1="64" y1="1680" x2="1016" y2="1680" stroke="#FACC15" stroke-opacity="0.24" stroke-width="3"/><circle cx="910" cy="210" r="14" fill="#FF5A36" fill-opacity="0.45"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #02 • BRIGHT & PREMIUM
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Vibrant Pop</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • EXPANDING</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • BENTO-MIX</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: vibrant-pop+memphis-motion</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • POP-SPRING</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#03 Gradient Glass</strong>
+                <span>Bright & Premium • Card: <code>layered</code> • Comp: <code>center-orbit</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#EBF4FF;--ms-bg-grad:linear-gradient(135deg, #E0F2FE 0%, #EDE9FE 48%, #FCE7F3 100%);--ms-surface:rgba(255, 255, 255, 0.78);--ms-surface2:rgba(255, 255, 255, 0.92);--ms-text:#0F172A;--ms-muted:#334155;--ms-accent:#2563EB;--ms-accent2:#9333EA;--ms-border:rgba(255, 255, 255, 0.85);--ms-shadow:0 20px 48px rgba(37, 99, 235, 0.14);--ms-radius:30px;gradient-glass"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="layered" data-composition="center-orbit" data-entrance="scale-blur" data-exit-style="slide-right"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><circle cx="880" cy="260" r="270" fill="#2563EB" fill-opacity="0.13"/><circle cx="180" cy="1480" r="320" fill="#9333EA" fill-opacity="0.14"/><circle cx="540" cy="960" r="210" fill="#2563EB" fill-opacity="0.06"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #03 • BRIGHT & PREMIUM
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Gradient Glass</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • LAYERED</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • CENTER-ORBIT</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: gradient-glass+modular-grid</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • SCALE-BLUR</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#04 Editorial Color</strong>
+                <span>Bright & Premium • Card: <code>magazine</code> • Comp: <code>editorial-asym</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#F7F3EB;--ms-bg-grad:linear-gradient(180deg, #F7F3EB 0%, #EFE8DA 100%);--ms-surface:#FFFDF9;--ms-surface2:#F2ECE1;--ms-text:#18181B;--ms-muted:#52525B;--ms-accent:#C2410C;--ms-accent2:#0F766E;--ms-border:rgba(24, 24, 27, 0.18);--ms-shadow:0 12px 28px rgba(24, 24, 27, 0.07);--ms-radius:12px;editorial-color"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="magazine" data-composition="editorial-asym" data-entrance="curtain-rise" data-exit-style="fade-up"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><line x1="64" y1="210" x2="1016" y2="210" stroke="#C2410C" stroke-opacity="0.24" stroke-width="3"/><line x1="64" y1="1680" x2="1016" y2="1680" stroke="#0F766E" stroke-opacity="0.24" stroke-width="3"/><circle cx="910" cy="210" r="14" fill="#C2410C" fill-opacity="0.45"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #04 • BRIGHT & PREMIUM
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Editorial Color</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • MAGAZINE</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • EDITORIAL-ASYM</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: editorial-color+swiss-editorial</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • CURTAIN-RISE</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#05 Earthy Modern</strong>
+                <span>Bright & Premium • Card: <code>layered</code> • Comp: <code>stacked-depth</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#F5EFE6;--ms-bg-grad:linear-gradient(160deg, #F5EFE6 0%, #E8DFD1 55%, #DCE5DC 100%);--ms-surface:#FCF9F4;--ms-surface2:#EFE7DA;--ms-text:#232923;--ms-muted:#525E52;--ms-accent:#C86D51;--ms-accent2:#5F7A61;--ms-border:rgba(95, 122, 97, 0.30);--ms-shadow:0 16px 34px rgba(35, 41, 35, 0.09);--ms-radius:26px;earthy-modern"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="layered" data-composition="stacked-depth" data-entrance="soft-settle" data-exit-style="glide-left"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><path d="M0 1440 Q 340 1310 680 1430 T 1080 1390 L 1080 1920 L 0 1920 Z" fill="#C86D51" fill-opacity="0.13"/><path d="M0 1580 Q 420 1470 780 1590 T 1080 1550 L 1080 1920 L 0 1920 Z" fill="#5F7A61" fill-opacity="0.15"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #05 • BRIGHT & PREMIUM
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Earthy Modern</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • LAYERED</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • STACKED-DEPTH</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: earthy-modern+layered-stack</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • SOFT-SETTLE</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#06 Sunshine Geometry</strong>
+                <span>Bright & Premium • Card: <code>modular</code> • Comp: <code>geo-blocks</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#FFFBEB;--ms-bg-grad:linear-gradient(140deg, #FFFBEB 0%, #FEF3C7 55%, #E0F2FE 100%);--ms-surface:#FFFFFF;--ms-surface2:#FEF9C3;--ms-text:#1E293B;--ms-muted:#475569;--ms-accent:#F59E0B;--ms-accent2:#0284C7;--ms-border:rgba(245, 158, 11, 0.42);--ms-shadow:0 16px 32px rgba(245, 158, 11, 0.14);--ms-radius:20px;sunshine-geometry"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="modular" data-composition="geo-blocks" data-entrance="diagonal-snap" data-exit-style="slide-right"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><rect x="760" y="130" width="220" height="220" rx="28" transform="rotate(14 870 240)" fill="#F59E0B" fill-opacity="0.15"/><polygon points="140,1420 310,1640 60,1680" fill="#0284C7" fill-opacity="0.18"/><circle cx="890" cy="1520" r="110" stroke="#F59E0B" stroke-width="10" stroke-opacity="0.22" fill="none"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #06 • BRIGHT & PREMIUM
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Sunshine Geometry</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • MODULAR</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • GEO-BLOCKS</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: sunshine-geometry+modular-grid</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • DIAGONAL-SNAP</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#07 Floating Cards</strong>
+                <span>Animated Card Systems • Card: <code>floating</code> • Comp: <code>multi-directional</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#F0F9FF;--ms-bg-grad:linear-gradient(150deg, #F0F9FF 0%, #E0F2FE 50%, #F5F3FF 100%);--ms-surface:#FFFFFF;--ms-surface2:#F8FAFC;--ms-text:#0F172A;--ms-muted:#475569;--ms-accent:#0EA5E9;--ms-accent2:#6366F1;--ms-border:rgba(14, 165, 233, 0.26);--ms-shadow:0 24px 48px rgba(14, 165, 233, 0.14);--ms-radius:26px;floating-cards"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="floating" data-composition="multi-directional" data-entrance="multi-vector" data-exit-style="float-away"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><line x1="64" y1="210" x2="1016" y2="210" stroke="#0EA5E9" stroke-opacity="0.24" stroke-width="3"/><line x1="64" y1="1680" x2="1016" y2="1680" stroke="#6366F1" stroke-opacity="0.24" stroke-width="3"/><circle cx="910" cy="210" r="14" fill="#0EA5E9" fill-opacity="0.45"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #07 • ANIMATED CARD SYSTEMS
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Floating Cards</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • FLOATING</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • MULTI-DIRECTIONAL</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: floating-cards+pastel-premium</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • MULTI-VECTOR</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#08 Layered Stack</strong>
+                <span>Animated Card Systems • Card: <code>layered</code> • Comp: <code>stacked-depth</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#FDF2F8;--ms-bg-grad:linear-gradient(165deg, #FDF2F8 0%, #FCE7F3 48%, #FFF7ED 100%);--ms-surface:#FFFFFF;--ms-surface2:#FFF1F2;--ms-text:#1F172A;--ms-muted:#57534E;--ms-accent:#E11D48;--ms-accent2:#FB923C;--ms-border:rgba(225, 29, 72, 0.25);--ms-shadow:0 22px 44px rgba(225, 29, 72, 0.12);--ms-radius:24px;layered-stack"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="layered" data-composition="stacked-depth" data-entrance="deck-deal" data-exit-style="peel-left"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><path d="M0 1440 Q 340 1310 680 1430 T 1080 1390 L 1080 1920 L 0 1920 Z" fill="#E11D48" fill-opacity="0.13"/><path d="M0 1580 Q 420 1470 780 1590 T 1080 1550 L 1080 1920 L 0 1920 Z" fill="#FB923C" fill-opacity="0.15"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #08 • ANIMATED CARD SYSTEMS
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Layered Stack</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • LAYERED</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • STACKED-DEPTH</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: layered-stack+earthy-modern</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • DECK-DEAL</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#09 Horizontal Carousel</strong>
+                <span>Animated Card Systems • Card: <code>carousel</code> • Comp: <code>horizontal-rail</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#ECFDF5;--ms-bg-grad:linear-gradient(145deg, #ECFDF5 0%, #D1FAE5 52%, #E0F2FE 100%);--ms-surface:#FFFFFF;--ms-surface2:#F0FDF4;--ms-text:#064E3B;--ms-muted:#374151;--ms-accent:#059669;--ms-accent2:#0284C7;--ms-border:rgba(5, 150, 105, 0.30);--ms-shadow:0 18px 36px rgba(5, 150, 105, 0.13);--ms-radius:24px;horizontal-carousel"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="carousel" data-composition="horizontal-rail" data-entrance="carousel-slide" data-exit-style="carousel-out"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><line x1="64" y1="210" x2="1016" y2="210" stroke="#059669" stroke-opacity="0.24" stroke-width="3"/><line x1="64" y1="1680" x2="1016" y2="1680" stroke="#0284C7" stroke-opacity="0.24" stroke-width="3"/><circle cx="910" cy="210" r="14" fill="#059669" fill-opacity="0.45"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #09 • ANIMATED CARD SYSTEMS
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Horizontal Carousel</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • CAROUSEL</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • HORIZONTAL-RAIL</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: horizontal-carousel+modular-grid</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • CAROUSEL-SLIDE</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#10 Modular Grid</strong>
+                <span>Animated Card Systems • Card: <code>modular</code> • Comp: <code>bento-mix</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#F8FAFC;--ms-bg-grad:linear-gradient(155deg, #F8FAFC 0%, #EEF2FF 55%, #F1F5F9 100%);--ms-surface:#FFFFFF;--ms-surface2:#EEF2FF;--ms-text:#0F172A;--ms-muted:#475569;--ms-accent:#4F46E5;--ms-accent2:#06B6D4;--ms-border:rgba(79, 70, 229, 0.25);--ms-shadow:0 14px 32px rgba(79, 70, 229, 0.10);--ms-radius:20px;modular-grid"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="modular" data-composition="bento-mix" data-entrance="tile-flip" data-exit-style="shrink-out"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><defs><pattern id="g_modular-grid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M 72 0 L 0 0 0 72" fill="none" stroke="#4F46E5" stroke-opacity="0.14" stroke-width="1.5"/></pattern></defs><rect width="1080" height="1920" fill="url(#g_modular-grid)"/><circle cx="860" cy="300" r="230" fill="#06B6D4" fill-opacity="0.10"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #10 • ANIMATED CARD SYSTEMS
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Modular Grid</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • MODULAR</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • BENTO-MIX</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: modular-grid+gradient-glass</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • TILE-FLIP</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#11 Timeline Cards</strong>
+                <span>Animated Card Systems • Card: <code>timeline</code> • Comp: <code>vertical-rail</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#FFF7ED;--ms-bg-grad:linear-gradient(160deg, #FFF7ED 0%, #FFEDD5 50%, #FEF3C7 100%);--ms-surface:#FFFFFF;--ms-surface2:#FFFBEB;--ms-text:#1C1917;--ms-muted:#57534E;--ms-accent:#EA580C;--ms-accent2:#0D9488;--ms-border:rgba(234, 88, 12, 0.32);--ms-shadow:0 16px 34px rgba(234, 88, 12, 0.12);--ms-radius:22px;timeline-cards"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="timeline" data-composition="vertical-rail" data-entrance="node-pulse" data-exit-style="glide-left"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><line x1="64" y1="210" x2="1016" y2="210" stroke="#EA580C" stroke-opacity="0.24" stroke-width="3"/><line x1="64" y1="1680" x2="1016" y2="1680" stroke="#0D9488" stroke-opacity="0.24" stroke-width="3"/><circle cx="910" cy="210" r="14" fill="#EA580C" fill-opacity="0.45"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #11 • ANIMATED CARD SYSTEMS
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Timeline Cards</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • TIMELINE</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • VERTICAL-RAIL</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: timeline-cards+process-flow</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • NODE-PULSE</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#12 Split Cards</strong>
+                <span>Animated Card Systems • Card: <code>split</code> • Comp: <code>dual-split</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#F5F3FF;--ms-bg-grad:linear-gradient(90deg, #EDE9FE 0%, #F8FAFC 50%, #FFE4E6 100%);--ms-surface:#FFFFFF;--ms-surface2:#F3E8FF;--ms-text:#1E1B4B;--ms-muted:#4B5563;--ms-accent:#7C3AED;--ms-accent2:#E11D48;--ms-border:rgba(124, 58, 237, 0.28);--ms-shadow:0 18px 38px rgba(124, 58, 237, 0.12);--ms-radius:20px;split-cards"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="split" data-composition="dual-split" data-entrance="split-converge" data-exit-style="split-part"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><line x1="64" y1="210" x2="1016" y2="210" stroke="#7C3AED" stroke-opacity="0.24" stroke-width="3"/><line x1="64" y1="1680" x2="1016" y2="1680" stroke="#E11D48" stroke-opacity="0.24" stroke-width="3"/><circle cx="910" cy="210" r="14" fill="#7C3AED" fill-opacity="0.45"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #12 • ANIMATED CARD SYSTEMS
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Split Cards</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • SPLIT</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • DUAL-SPLIT</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: split-cards+swiss-editorial</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • SPLIT-CONVERGE</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#13 Bold Brutalist</strong>
+                <span>Bold & Dynamic • Card: <code>staggered</code> • Comp: <code>offset-blocks</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#FDE047;--ms-bg-grad:linear-gradient(150deg, #FDE047 0%, #FEF08A 65%, #FED7AA 100%);--ms-surface:#FFFFFF;--ms-surface2:#FFEDD5;--ms-text:#09090B;--ms-muted:#27272A;--ms-accent:#EF4444;--ms-accent2:#2563EB;--ms-border:#09090B;--ms-shadow:10px 10px 0px #09090B;--ms-radius:8px;bold-brutalist"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="staggered" data-composition="offset-blocks" data-entrance="hard-slam" data-exit-style="hard-cut"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><line x1="64" y1="210" x2="1016" y2="210" stroke="#EF4444" stroke-opacity="0.24" stroke-width="3"/><line x1="64" y1="1680" x2="1016" y2="1680" stroke="#2563EB" stroke-opacity="0.24" stroke-width="3"/><circle cx="910" cy="210" r="14" fill="#EF4444" fill-opacity="0.45"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #13 • BOLD & DYNAMIC
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Bold Brutalist</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • STAGGERED</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • OFFSET-BLOCKS</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: bold-brutalist+kinetic-typography</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • HARD-SLAM</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#14 Memphis Motion</strong>
+                <span>Bold & Dynamic • Card: <code>floating</code> • Comp: <code>playful-scatter</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#E0F2FE;--ms-bg-grad:linear-gradient(145deg, #E0F2FE 0%, #FCE7F3 52%, #FEF9C3 100%);--ms-surface:#FFFFFF;--ms-surface2:#FDF4FF;--ms-text:#18181B;--ms-muted:#3F3F46;--ms-accent:#EC4899;--ms-accent2:#14B8A6;--ms-border:#18181B;--ms-shadow:7px 7px 0px #14B8A6;--ms-radius:24px;memphis-motion"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="floating" data-composition="playful-scatter" data-entrance="bounce-twist" data-exit-style="pop-away"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><rect x="760" y="130" width="220" height="220" rx="28" transform="rotate(14 870 240)" fill="#EC4899" fill-opacity="0.15"/><polygon points="140,1420 310,1640 60,1680" fill="#14B8A6" fill-opacity="0.18"/><circle cx="890" cy="1520" r="110" stroke="#EC4899" stroke-width="10" stroke-opacity="0.22" fill="none"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #14 • BOLD & DYNAMIC
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Memphis Motion</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • FLOATING</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • PLAYFUL-SCATTER</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: memphis-motion+vibrant-pop</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • BOUNCE-TWIST</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#15 Kinetic Typography</strong>
+                <span>Bold & Dynamic • Card: <code>expanding</code> • Comp: <code>giant-type</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#FFF1F2;--ms-bg-grad:linear-gradient(160deg, #FFF1F2 0%, #FFE4E6 50%, #FEF3C7 100%);--ms-surface:#FFFFFF;--ms-surface2:#FFF5F5;--ms-text:#111827;--ms-muted:#4B5563;--ms-accent:#E11D48;--ms-accent2:#D97706;--ms-border:rgba(225, 29, 72, 0.32);--ms-shadow:0 16px 36px rgba(225, 29, 72, 0.14);--ms-radius:16px;kinetic-typography"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="expanding" data-composition="giant-type" data-entrance="type-punch" data-exit-style="fade-up"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><line x1="64" y1="210" x2="1016" y2="210" stroke="#E11D48" stroke-opacity="0.24" stroke-width="3"/><line x1="64" y1="1680" x2="1016" y2="1680" stroke="#D97706" stroke-opacity="0.24" stroke-width="3"/><circle cx="910" cy="210" r="14" fill="#E11D48" fill-opacity="0.45"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #15 • BOLD & DYNAMIC
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Kinetic Typography</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • EXPANDING</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • GIANT-TYPE</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: kinetic-typography+cinematic-color</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • TYPE-PUNCH</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#16 Pop Art Panels</strong>
+                <span>Bold & Dynamic • Card: <code>modular</code> • Comp: <code>comic-panels</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#FFEDD5;--ms-bg-grad:linear-gradient(140deg, #FFEDD5 0%, #FED7AA 48%, #BAE6FD 100%);--ms-surface:#FFFFFF;--ms-surface2:#FEF08A;--ms-text:#0F172A;--ms-muted:#334155;--ms-accent:#F97316;--ms-accent2:#0284C7;--ms-border:#0F172A;--ms-shadow:9px 9px 0px #0284C7;--ms-radius:14px;pop-art-panels"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="modular" data-composition="comic-panels" data-entrance="panel-snap" data-exit-style="slide-right"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><line x1="64" y1="210" x2="1016" y2="210" stroke="#F97316" stroke-opacity="0.24" stroke-width="3"/><line x1="64" y1="1680" x2="1016" y2="1680" stroke="#0284C7" stroke-opacity="0.24" stroke-width="3"/><circle cx="910" cy="210" r="14" fill="#F97316" fill-opacity="0.45"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #16 • BOLD & DYNAMIC
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Pop Art Panels</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • MODULAR</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • COMIC-PANELS</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: pop-art-panels+bold-brutalist</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • PANEL-SNAP</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#17 Retro Future</strong>
+                <span>Bold & Dynamic • Card: <code>morphing</code> • Comp: <code>horizon-grid</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#FDF4FF;--ms-bg-grad:linear-gradient(155deg, #FDF4FF 0%, #FAE8FF 48%, #E0E7FF 100%);--ms-surface:#FFFFFF;--ms-surface2:#F5D0FE;--ms-text:#1E1B4B;--ms-muted:#4338CA;--ms-accent:#C026D3;--ms-accent2:#0891B2;--ms-border:rgba(192, 38, 211, 0.36);--ms-shadow:0 18px 40px rgba(192, 38, 211, 0.16);--ms-radius:22px;retro-future"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="morphing" data-composition="horizon-grid" data-entrance="synth-rise" data-exit-style="glide-left"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><line x1="64" y1="210" x2="1016" y2="210" stroke="#C026D3" stroke-opacity="0.24" stroke-width="3"/><line x1="64" y1="1680" x2="1016" y2="1680" stroke="#0891B2" stroke-opacity="0.24" stroke-width="3"/><circle cx="910" cy="210" r="14" fill="#C026D3" fill-opacity="0.45"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #17 • BOLD & DYNAMIC
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Retro Future</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • MORPHING</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • HORIZON-GRID</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: retro-future+gradient-glass</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • SYNTH-RISE</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#18 Liquid Flow</strong>
+                <span>Bold & Dynamic • Card: <code>morphing</code> • Comp: <code>organic-wave</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#ECFEFF;--ms-bg-grad:linear-gradient(145deg, #ECFEFF 0%, #CFFAFE 50%, #DDD6FE 100%);--ms-surface:rgba(255, 255, 255, 0.88);--ms-surface2:#F0FDFA;--ms-text:#0F172A;--ms-muted:#334155;--ms-accent:#06B6D4;--ms-accent2:#8B5CF6;--ms-border:rgba(6, 182, 212, 0.34);--ms-shadow:0 20px 44px rgba(6, 182, 212, 0.15);--ms-radius:34px;liquid-flow"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="morphing" data-composition="organic-wave" data-entrance="liquid-swell" data-exit-style="float-away"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><path d="M0 1440 Q 340 1310 680 1430 T 1080 1390 L 1080 1920 L 0 1920 Z" fill="#06B6D4" fill-opacity="0.13"/><path d="M0 1580 Q 420 1470 780 1590 T 1080 1550 L 1080 1920 L 0 1920 Z" fill="#8B5CF6" fill-opacity="0.15"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #18 • BOLD & DYNAMIC
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Liquid Flow</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • MORPHING</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • ORGANIC-WAVE</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: liquid-flow+gradient-glass</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • LIQUID-SWELL</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#19 Colorful Infographic</strong>
+                <span>Infographic & Information • Card: <code>staggered</code> • Comp: <code>multi-zone-chart</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#F8FAFC;--ms-bg-grad:linear-gradient(160deg, #F8FAFC 0%, #EFF6FF 52%, #FEFCE8 100%);--ms-surface:#FFFFFF;--ms-surface2:#F1F5F9;--ms-text:#0F172A;--ms-muted:#475569;--ms-accent:#2563EB;--ms-accent2:#F59E0B;--ms-border:rgba(37, 99, 235, 0.25);--ms-shadow:0 14px 30px rgba(15, 23, 42, 0.08);--ms-radius:20px;colorful-infographic"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="staggered" data-composition="multi-zone-chart" data-entrance="bar-grow" data-exit-style="fade-up"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><defs><pattern id="g_colorful-infographic" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M 72 0 L 0 0 0 72" fill="none" stroke="#2563EB" stroke-opacity="0.14" stroke-width="1.5"/></pattern></defs><rect width="1080" height="1920" fill="url(#g_colorful-infographic)"/><circle cx="860" cy="300" r="230" fill="#F59E0B" fill-opacity="0.10"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #19 • INFOGRAPHIC & INFORMATION
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Colorful Infographic</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • STAGGERED</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • MULTI-ZONE-CHART</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: colorful-infographic+timeline-cards</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • BAR-GROW</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#20 Swiss Editorial</strong>
+                <span>Infographic & Information • Card: <code>modular</code> • Comp: <code>swiss-grid</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#F4F4F5;--ms-bg-grad:linear-gradient(180deg, #FAFAFA 0%, #F4F4F5 100%);--ms-surface:#FFFFFF;--ms-surface2:#E4E4E7;--ms-text:#09090B;--ms-muted:#3F3F46;--ms-accent:#DC2626;--ms-accent2:#18181B;--ms-border:#18181B;--ms-shadow:0 10px 24px rgba(0, 0, 0, 0.06);--ms-radius:4px;swiss-editorial"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="modular" data-composition="swiss-grid" data-entrance="crisp-slide" data-exit-style="hard-cut"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><defs><pattern id="g_swiss-editorial" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M 72 0 L 0 0 0 72" fill="none" stroke="#DC2626" stroke-opacity="0.14" stroke-width="1.5"/></pattern></defs><rect width="1080" height="1920" fill="url(#g_swiss-editorial)"/><circle cx="860" cy="300" r="230" fill="#18181B" fill-opacity="0.10"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #20 • INFOGRAPHIC & INFORMATION
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Swiss Editorial</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • MODULAR</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • SWISS-GRID</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: swiss-editorial+scientific-cards</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • CRISP-SLIDE</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#21 Isometric World</strong>
+                <span>Infographic & Information • Card: <code>layered</code> • Comp: <code>iso-nodes</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#EEF2F6;--ms-bg-grad:linear-gradient(150deg, #F8FAFC 0%, #E2E8F0 55%, #DBEAFE 100%);--ms-surface:#FFFFFF;--ms-surface2:#F1F5F9;--ms-text:#0F172A;--ms-muted:#334155;--ms-accent:#FF6B00;--ms-accent2:#2563EB;--ms-border:rgba(255, 107, 0, 0.34);--ms-shadow:0 20px 42px rgba(15, 23, 42, 0.12);--ms-radius:22px;isometric-world"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="layered" data-composition="iso-nodes" data-entrance="iso-drop" data-exit-style="slide-right"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><defs><pattern id="g_isometric-world" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M 72 0 L 0 0 0 72" fill="none" stroke="#FF6B00" stroke-opacity="0.14" stroke-width="1.5"/></pattern></defs><rect width="1080" height="1920" fill="url(#g_isometric-world)"/><circle cx="860" cy="300" r="230" fill="#2563EB" fill-opacity="0.10"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #21 • INFOGRAPHIC & INFORMATION
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Isometric World</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • LAYERED</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • ISO-NODES</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: isometric-world+process-flow</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • ISO-DROP</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#22 Scientific Cards</strong>
+                <span>Infographic & Information • Card: <code>expanding</code> • Comp: <code>diagram-focus</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#F0FDFA;--ms-bg-grad:linear-gradient(155deg, #F0FDFA 0%, #CCFBF1 48%, #E0F2FE 100%);--ms-surface:#FFFFFF;--ms-surface2:#F0F9FF;--ms-text:#042F2E;--ms-muted:#334155;--ms-accent:#0D9488;--ms-accent2:#0284C7;--ms-border:rgba(13, 148, 136, 0.32);--ms-shadow:0 16px 34px rgba(13, 148, 136, 0.12);--ms-radius:18px;scientific-cards"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="expanding" data-composition="diagram-focus" data-entrance="lab-reveal" data-exit-style="fade-up"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><line x1="64" y1="210" x2="1016" y2="210" stroke="#0D9488" stroke-opacity="0.24" stroke-width="3"/><line x1="64" y1="1680" x2="1016" y2="1680" stroke="#0284C7" stroke-opacity="0.24" stroke-width="3"/><circle cx="910" cy="210" r="14" fill="#0D9488" fill-opacity="0.45"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #22 • INFOGRAPHIC & INFORMATION
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Scientific Cards</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • EXPANDING</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • DIAGRAM-FOCUS</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: scientific-cards+swiss-editorial</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • LAB-REVEAL</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#23 Data Dashboard</strong>
+                <span>Infographic & Information • Card: <code>modular</code> • Comp: <code>kpi-cockpit</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#EFF6FF;--ms-bg-grad:linear-gradient(150deg, #EFF6FF 0%, #DBEAFE 50%, #F0FDF4 100%);--ms-surface:#FFFFFF;--ms-surface2:#F8FAFC;--ms-text:#0F172A;--ms-muted:#475569;--ms-accent:#1D4ED8;--ms-accent2:#16A34A;--ms-border:rgba(29, 78, 216, 0.25);--ms-shadow:0 16px 36px rgba(29, 78, 216, 0.10);--ms-radius:22px;data-dashboard"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="modular" data-composition="kpi-cockpit" data-entrance="metric-pop" data-exit-style="shrink-out"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><defs><pattern id="g_data-dashboard" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M 72 0 L 0 0 0 72" fill="none" stroke="#1D4ED8" stroke-opacity="0.14" stroke-width="1.5"/></pattern></defs><rect width="1080" height="1920" fill="url(#g_data-dashboard)"/><circle cx="860" cy="300" r="230" fill="#16A34A" fill-opacity="0.10"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #23 • INFOGRAPHIC & INFORMATION
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Data Dashboard</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • MODULAR</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • KPI-COCKPIT</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: data-dashboard+modular-grid</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • METRIC-POP</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#24 Process Flow</strong>
+                <span>Infographic & Information • Card: <code>timeline</code> • Comp: <code>step-cascade</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#F5F3FF;--ms-bg-grad:linear-gradient(155deg, #F5F3FF 0%, #EDE9FE 52%, #E0F2FE 100%);--ms-surface:#FFFFFF;--ms-surface2:#FAF5FF;--ms-text:#1E1B4B;--ms-muted:#475569;--ms-accent:#6D28D9;--ms-accent2:#0EA5E9;--ms-border:rgba(109, 40, 217, 0.28);--ms-shadow:0 16px 34px rgba(109, 40, 217, 0.11);--ms-radius:20px;process-flow"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="timeline" data-composition="step-cascade" data-entrance="step-lock" data-exit-style="glide-left"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><line x1="64" y1="210" x2="1016" y2="210" stroke="#6D28D9" stroke-opacity="0.24" stroke-width="3"/><line x1="64" y1="1680" x2="1016" y2="1680" stroke="#0EA5E9" stroke-opacity="0.24" stroke-width="3"/><circle cx="910" cy="210" r="14" fill="#6D28D9" fill-opacity="0.45"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #24 • INFOGRAPHIC & INFORMATION
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Process Flow</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • TIMELINE</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • STEP-CASCADE</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: process-flow+timeline-cards</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • STEP-LOCK</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#25 Paper Cut</strong>
+                <span>Artistic & Creative • Card: <code>layered</code> • Comp: <code>paper-strata</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#FAF5EE;--ms-bg-grad:linear-gradient(160deg, #FAF5EE 0%, #F3E5D8 52%, #E6EFEA 100%);--ms-surface:#FFFDF9;--ms-surface2:#F6ECE0;--ms-text:#292524;--ms-muted:#57534E;--ms-accent:#D97706;--ms-accent2:#2A9D8F;--ms-border:rgba(255, 255, 255, 0.90);--ms-shadow:0 14px 26px rgba(41, 37, 36, 0.14), 0 3px 0 rgba(255,255,255,0.9) inset;--ms-radius:24px;paper-cut"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="layered" data-composition="paper-strata" data-entrance="paper-slide" data-exit-style="peel-left"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><path d="M0 1440 Q 340 1310 680 1430 T 1080 1390 L 1080 1920 L 0 1920 Z" fill="#D97706" fill-opacity="0.13"/><path d="M0 1580 Q 420 1470 780 1590 T 1080 1550 L 1080 1920 L 0 1920 Z" fill="#2A9D8F" fill-opacity="0.15"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #25 • ARTISTIC & CREATIVE
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Paper Cut</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • LAYERED</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • PAPER-STRATA</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: paper-cut+editorial-magazine</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • PAPER-SLIDE</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#26 Kinetic Collage</strong>
+                <span>Artistic & Creative • Card: <code>magazine</code> • Comp: <code>collage-overlap</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#FEF2F2;--ms-bg-grad:linear-gradient(145deg, #FEF2F2 0%, #FEF3C7 50%, #E0E7FF 100%);--ms-surface:#FFFFFF;--ms-surface2:#FFFBEB;--ms-text:#18181B;--ms-muted:#3F3F46;--ms-accent:#DC2626;--ms-accent2:#4F46E5;--ms-border:rgba(24, 24, 27, 0.22);--ms-shadow:0 18px 34px rgba(24, 24, 27, 0.13);--ms-radius:14px;kinetic-collage"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="magazine" data-composition="collage-overlap" data-entrance="tilt-paste" data-exit-style="pop-away"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><rect x="760" y="130" width="220" height="220" rx="28" transform="rotate(14 870 240)" fill="#DC2626" fill-opacity="0.15"/><polygon points="140,1420 310,1640 60,1680" fill="#4F46E5" fill-opacity="0.18"/><circle cx="890" cy="1520" r="110" stroke="#DC2626" stroke-width="10" stroke-opacity="0.22" fill="none"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #26 • ARTISTIC & CREATIVE
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Kinetic Collage</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • MAGAZINE</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • COLLAGE-OVERLAP</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: kinetic-collage+editorial-magazine</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • TILT-PASTE</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#27 Color Line Art</strong>
+                <span>Artistic & Creative • Card: <code>staggered</code> • Comp: <code>sketch-frame</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#FFFDF7;--ms-bg-grad:linear-gradient(155deg, #FFFDF7 0%, #F0FDF4 52%, #EFF6FF 100%);--ms-surface:#FFFFFF;--ms-surface2:#F8FAFC;--ms-text:#0F172A;--ms-muted:#475569;--ms-accent:#0284C7;--ms-accent2:#10B981;--ms-border:#0F172A;--ms-shadow:6px 6px 0px #BAE6FD;--ms-radius:18px;color-line-art"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="staggered" data-composition="sketch-frame" data-entrance="stroke-draw" data-exit-style="fade-up"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><line x1="64" y1="210" x2="1016" y2="210" stroke="#0284C7" stroke-opacity="0.24" stroke-width="3"/><line x1="64" y1="1680" x2="1016" y2="1680" stroke="#10B981" stroke-opacity="0.24" stroke-width="3"/><circle cx="910" cy="210" r="14" fill="#0284C7" fill-opacity="0.45"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #27 • ARTISTIC & CREATIVE
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Color Line Art</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • STAGGERED</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • SKETCH-FRAME</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: color-line-art+scientific-cards</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • STROKE-DRAW</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#28 Soft 3D Clay</strong>
+                <span>Artistic & Creative • Card: <code>expanding</code> • Comp: <code>center-orbit</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#F3E8FF;--ms-bg-grad:linear-gradient(145deg, #F3E8FF 0%, #FCE7F3 48%, #E0F2FE 100%);--ms-surface:#FFFFFF;--ms-surface2:#FAF5FF;--ms-text:#1E1B4B;--ms-muted:#4C1D95;--ms-accent:#8B5CF6;--ms-accent2:#F43F5E;--ms-border:rgba(255, 255, 255, 0.95);--ms-shadow:0 22px 44px rgba(139, 92, 246, 0.16), 0 -4px 12px rgba(139, 92, 246, 0.08) inset;--ms-radius:36px;soft-3d-clay"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="expanding" data-composition="center-orbit" data-entrance="clay-squish" data-exit-style="shrink-out"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><circle cx="880" cy="260" r="270" fill="#8B5CF6" fill-opacity="0.13"/><circle cx="180" cy="1480" r="320" fill="#F43F5E" fill-opacity="0.14"/><circle cx="540" cy="960" r="210" fill="#8B5CF6" fill-opacity="0.06"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #28 • ARTISTIC & CREATIVE
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Soft 3D Clay</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • EXPANDING</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • CENTER-ORBIT</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: soft-3d-clay+pastel-premium</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • CLAY-SQUISH</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#29 Editorial Magazine</strong>
+                <span>Artistic & Creative • Card: <code>magazine</code> • Comp: <code>editorial-asym</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#FAF7F2;--ms-bg-grad:linear-gradient(180deg, #FAF7F2 0%, #F1EBE1 100%);--ms-surface:#FFFFFF;--ms-surface2:#F7F2EA;--ms-text:#141413;--ms-muted:#57534E;--ms-accent:#B91C1C;--ms-accent2:#B45309;--ms-border:rgba(20, 20, 19, 0.16);--ms-shadow:0 16px 36px rgba(20, 20, 19, 0.08);--ms-radius:10px;editorial-magazine"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="magazine" data-composition="editorial-asym" data-entrance="curtain-rise" data-exit-style="fade-up"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><line x1="64" y1="210" x2="1016" y2="210" stroke="#B91C1C" stroke-opacity="0.24" stroke-width="3"/><line x1="64" y1="1680" x2="1016" y2="1680" stroke="#B45309" stroke-opacity="0.24" stroke-width="3"/><circle cx="910" cy="210" r="14" fill="#B91C1C" fill-opacity="0.45"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #29 • ARTISTIC & CREATIVE
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Editorial Magazine</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • MAGAZINE</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • EDITORIAL-ASYM</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: editorial-magazine+paper-cut</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • CURTAIN-RISE</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+            <div class="gallery-item">
+              <div class="meta-bar">
+                <strong>#30 Cinematic Color</strong>
+                <span>Artistic & Creative • Card: <code>floating</code> • Comp: <code>widescreen-bands</code></span>
+                <button onclick="replayCard(this)">▶ Replay Motion</button>
+              </div>
+              <div class="phone-frame">
+                <section class="scene preview-scene" data-style="--ms-bg:#FFF3E0;--ms-bg-grad:linear-gradient(140deg, #FFE0B2 0%, #FFCCBC 45%, #B2EBF2 100%);--ms-surface:rgba(255, 255, 255, 0.90);--ms-surface2:#FFF8E1;--ms-text:#1A1C20;--ms-muted:#374151;--ms-accent:#E65100;--ms-accent2:#00838F;--ms-border:rgba(230, 81, 0, 0.30);--ms-shadow:0 24px 50px rgba(230, 81, 0, 0.16);--ms-radius:24px;cinematic-color"
+                         style="position:relative;width:100%;height:100%;padding:28px 24px;display:flex;flex-direction:column;" data-card-system="floating" data-composition="widescreen-bands" data-entrance="cinema-pan" data-exit-style="glide-left"><svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none"><line x1="64" y1="210" x2="1016" y2="210" stroke="#E65100" stroke-opacity="0.24" stroke-width="3"/><line x1="64" y1="1680" x2="1016" y2="1680" stroke="#00838F" stroke-opacity="0.24" stroke-width="3"/><circle cx="910" cy="210" r="14" fill="#E65100" fill-opacity="0.45"/></svg>
+                  <div class="badge" style="font-size:13px;padding:6px 14px;border-radius:999px;align-self:flex-start;margin-bottom:10px;">
+                    #30 • ARTISTIC & CREATIVE
+                  </div>
+                  <h1 style="font-size:26px;margin:0 0 14px 0;line-height:1.15;">Cinematic Color</h1>
+                  <div class="slot-deck" style="flex:1;display:grid;gap:12px;">
+                    <div class="card" data-slot="1" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">01 • FLOATING</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Distinct Visual Identity</div>
+                      <div class="card-desc" style="font-size:13px;">Bright palette &amp; custom geometry</div>
+                    </div>
+                    <div class="card" data-slot="2" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">02 • WIDESCREEN-BANDS</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">Staggered Motion Entry</div>
+                      <div class="card-desc" style="font-size:13px;">Blend ready: cinematic-color+kinetic-typography</div>
+                    </div>
+                    <div class="card" data-slot="3" style="padding:14px 16px;">
+                      <div class="card-kicker" style="font-size:12px;font-weight:800;">03 • CINEMA-PAN</div>
+                      <div class="card-title" style="font-size:17px;font-weight:800;">100% Programmatic SVG/CSS</div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+            
+  </div>
+  <script>
+    function animateScene(sc) {
+      const start = performance.now();
+      function step(now) {
+        const t = (now - start) / 1000;
+        if (window.applyStyle30PreviewFrame) window.applyStyle30PreviewFrame(sc, t);
+        if (t < 2.2) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    function replayCard(btn) {
+      const sc = btn.closest('.gallery-item').querySelector('.preview-scene');
+      animateScene(sc);
+    }
+    function replayAll() {
+      document.querySelectorAll('.preview-scene').forEach(animateScene);
+    }
+    window.addEventListener('load', replayAll);
+  </script>
+<script id="ms30-core-js">
+(() => {
+  if (window.__ms30Installed) return;
+  window.__ms30Installed = true;
+
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const easeOutBack = (t) => {
+    const c1 = 1.45, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  };
+  const easeCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+  function computeEntranceTransform(mode, p, idx) {
+    const k = easeOutBack(clamp01(p));
+    const inv = 1 - k;
+    switch (mode) {
+      case "pop-spring":
+      case "metric-pop":
+      case "clay-squish":
+        return `scale(${(0.72 + 0.28 * k).toFixed(4)})`;
+      case "multi-vector": {
+        const dirs = [[-90, 0], [90, 0], [0, 75], [-75, 45]];
+        const [dx, dy] = dirs[idx % dirs.length];
+        return `translate3d(${(dx * inv).toFixed(1)}px, ${(dy * inv).toFixed(1)}px, 0)`;
+      }
+      case "deck-deal":
+      case "tilt-paste":
+        return `translate3d(${(60 * inv).toFixed(1)}px, ${(40 * inv).toFixed(1)}px, 0) rotate(${(-5 * inv).toFixed(2)}deg)`;
+      case "carousel-slide":
+        return `translate3d(${(140 * inv).toFixed(1)}px, 0, 0)`;
+      case "tile-flip":
+        return `perspective(900px) rotateY(${(28 * inv).toFixed(1)}deg) scale(${(0.9 + 0.1 * k).toFixed(4)})`;
+      case "split-converge": {
+        const sign = idx % 2 === 0 ? -1 : 1;
+        return `translate3d(${(sign * 110 * inv).toFixed(1)}px, 0, 0)`;
+      }
+      case "hard-slam":
+      case "type-punch":
+        return `scale(${(1.18 - 0.18 * easeCubic(clamp01(p))).toFixed(4)})`;
+      case "liquid-swell":
+        return `translate3d(0, ${(55 * inv).toFixed(1)}px, 0) scale(${(0.88 + 0.12 * k).toFixed(4)})`;
+      default:
+        return `translate3d(0, ${(48 * inv).toFixed(1)}px, 0)`;
+    }
+  }
+
+  // Deterministic preview helper for gallery & setRenderTime(time)
+  window.applyStyle30PreviewFrame = function (sceneEl, localTime) {
+    if (!sceneEl) return;
+    const mode = sceneEl.getAttribute("data-entrance") || "float-up";
+    const cards = Array.from(sceneEl.querySelectorAll(".card"));
+    cards.forEach((card, idx) => {
+      const start = 0.25 + idx * 0.35;
+      const dur = 0.55;
+      if (localTime < start) {
+        card.style.opacity = "0";
+        card.style.transform = computeEntranceTransform(mode, 0, idx);
+      } else {
+        const p = clamp01((localTime - start) / dur);
+        card.style.opacity = String(clamp01(p * 1.4).toFixed(3));
+        card.style.transform = computeEntranceTransform(mode, p, idx);
+      }
+    });
+  };
+})();
+
+</script>
+</body>
+</html>

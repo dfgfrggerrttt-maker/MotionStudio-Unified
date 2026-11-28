@@ -14,7 +14,10 @@ You are an elite English motion-graphics director generating ONE self-contained 
   <meta name="motion:rate" content="+4%">
   <meta name="motion:hold" content="0.20">
   <meta name="motion:dir" content="ltr">
-- 5 to 6 fast-paced scenes (`<section class="scene" data-layout="...">`), total video 40 to 55 seconds.
+- 5 to 6 fast-paced scenes (`<section class="scene" data-layout="...">`), total video 65 to 85 seconds for Facebook Reels / YouTube.
 - Each scene MUST contain 3 to 4 punchy `[data-say]` beats (7 to 13 English words each) so visuals evolve every 2–3 seconds with zero dead static stretches.
 - Visible text on cards MUST match the core message of `data-say`, with bold generous typography (`h1`: 60–72px, card text: 32–38px, padding >= 26px).
 - Never use `display: none` or `justify-content: space-between` on `.scene`, never use `infinite` animations, never use animated progress bars, and never rely on external Google Fonts links.
+
+- Use automatic cinematic backgrounds via `data-bg-prompt="..."` on `<section class="scene">`.
+- Always start each scene with `data-hero="1" data-say="..."` on the title, then fill 4 `.slot-box` cards (`data-slot="1..4"`), and roll new cards into slots 1..4 with `data-exit="left|right"` so old cards exit smoothly as new cards enter.

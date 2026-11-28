@@ -3,12 +3,17 @@
 """
 engine/thumbnail_studio.py
 ==========================
-High-CTR Programmatic Thumbnail Studio.
-Generates 3 distinct A/B thumbnail HTML templates (v1_bold_stat, v2_split_contrast, v3_editorial_hook)
-using Style System 30 bright palettes + 3D extruded headline + focal number.
-Supports both Arabic (RTL) and English (LTR), 9:16 and 16:9.
+High-CTR Programmatic Thumbnail Studio (EP100 + EP102):
+  * Generates 3 distinct A/B thumbnail HTML templates (v1_bold_stat, v2_split_contrast, v3_editorial_hook).
+  * Renders HTML templates to high-contrast PNGs via Playwright Chromium when available.
+  * Optionally sends rendered PNGs directly to Telegram (clean skip if secrets missing).
 """
+import argparse
 import html as html_lib
+import json
+import os
+import urllib.request
+import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -93,3 +98,77 @@ def generate_ab_thumbnails(
         fp.write_text(doc, encoding="utf-8")
         files.append(fp)
     return files
+
+
+def render_ab_thumbnails_png(html_files: list[Path], aspect: str = "16:9") -> list[Path]:
+    """Render HTML thumbnails to PNG via Playwright Chromium; skips cleanly if Playwright unavailable."""
+    try:
+        from playwright.sync_api import sync_playwright
+    except Exception:
+        return []
+
+    w, h = (1280, 720) if aspect == "16:9" else (1080, 1920)
+    rendered = []
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_page(viewport={"width": w, "height": h})
+        for hf in html_files:
+            hp = Path(hf).resolve()
+            out_png = hp.with_suffix(".png")
+            page.goto(hp.as_uri(), wait_until="load")
+            page.screenshot(path=str(out_png), type="png")
+            rendered.append(out_png)
+        browser.close()
+    return rendered
+
+
+def send_thumbnails_telegram(png_files: list[Path], caption_prefix: str = "A/B Thumbnail") -> list[dict]:
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not (token and chat_id):
+        return [{"status": "skipped", "reason": "missing_telegram_secrets"}]
+
+    results = []
+    url = f"https://api.telegram.org/bot{token}/sendPhoto"
+    for idx, img in enumerate(png_files, 1):
+        p = Path(img)
+        if not p.is_file():
+            continue
+        boundary = f"----MSThumb{uuid.uuid4().hex}"
+        body = bytearray()
+        for name, val in (("chat_id", chat_id), ("caption", f"{caption_prefix} #{idx}: {p.stem}")):
+            body.extend(f"--{boundary}\r\nContent-Disposition: form-data; name=\"{name}\"\r\n\r\n{val}\r\n".encode("utf-8"))
+        body.extend(
+            f"--{boundary}\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"{p.name}\"\r\nContent-Type: image/png\r\n\r\n".encode("utf-8")
+        )
+        body.extend(p.read_bytes())
+        body.extend(f"\r\n--{boundary}--\r\n".encode("utf-8"))
+
+        req = urllib.request.Request(url, data=bytes(body), headers={"Content-Type": f"multipart/form-data; boundary={boundary}"}, method="POST")
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            results.append({"file": p.name, "status": "sent", "response": json.loads(resp.read().decode("utf-8"))})
+    return results
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Generate & optionally render/send A/B High-CTR thumbnails")
+    ap.add_argument("--headline", required=True)
+    ap.add_argument("--stat", required=True)
+    ap.add_argument("--badge", default="SIMLOGIC")
+    ap.add_argument("--lang", choices=["en", "ar"], default="en")
+    ap.add_argument("--aspect", choices=["16:9", "9:16"], default="16:9")
+    ap.add_argument("--render-png", action="store_true")
+    ap.add_argument("--telegram", action="store_true")
+    args = ap.parse_args()
+
+    htmls = generate_ab_thumbnails(args.headline, args.stat, badge=args.badge, lang=args.lang, aspect=args.aspect)
+    print(f"[thumbnail_studio] Generated {len(htmls)} HTML variants")
+    if args.render_png:
+        pngs = render_ab_thumbnails_png(htmls, aspect=args.aspect)
+        print(f"[thumbnail_studio] Rendered {len(pngs)} PNG thumbnails")
+        if args.telegram and pngs:
+            print(send_thumbnails_telegram(pngs, caption_prefix=args.badge))
+
+
+if __name__ == "__main__":
+    main()

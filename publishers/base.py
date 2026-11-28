@@ -30,3 +30,33 @@ def publish(channel: dict, video_path: Path, thumb_path: Path, meta: dict, reply
         return deliver_telegram(channel, video_path, thumb_path, meta, reply_to=reply_to)
     from publishers.release_pub import deliver_release
     return deliver_release(channel, video_path, thumb_path, meta)
+
+
+def dispatch_multi_platform(ch: dict, video_path, title: str = "", caption: str = "", tags: list | None = None) -> list:
+    """EP100 Multi-Channel & Multi-Page publisher dispatcher + Phone Movies auto-router."""
+    from pathlib import Path
+    results = []
+    mp4 = Path(video_path)
+    plat = str(ch.get("platform", "")).lower()
+
+    # 1) Route local copy into /storage/emulated/0/Movies/<Platform>/ when running on Android
+    try:
+        if Path("/storage/emulated/0").is_dir() and mp4.is_file():
+            from engine.storage_router import route_video_file
+            saved = route_video_file(mp4, ch.get("id") or plat, copy_mode=True)
+            results.append({"platform": "local_movies", "status": "saved", "path": str(saved)})
+    except Exception as exc:
+        results.append({"platform": "local_movies", "status": "warn", "reason": str(exc)})
+
+    # 2) Dispatch to target platform API if enabled & secrets exist
+    try:
+        if plat == "youtube":
+            from publishers.youtube_pub import publish_youtube
+            results.append(publish_youtube(ch, mp4, title=title, description=caption, tags=tags))
+        elif plat == "facebook":
+            from publishers.facebook_pub import publish_facebook_reel
+            results.append(publish_facebook_reel(ch, mp4, caption=caption or title))
+    except Exception as exc:
+        results.append({"platform": plat or "unknown", "status": "error", "reason": str(exc)})
+
+    return results

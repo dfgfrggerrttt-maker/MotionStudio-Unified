@@ -62,3 +62,41 @@
     });
   };
 })();
+
+(() => {
+  if (window.__ms30MotionDNA) return;
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const easeOutQuint = (t) => 1 - Math.pow(1 - t, 5);
+  const easeOutBack = (t) => {
+    const c1 = 1.55, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  };
+
+  window.__ms30MotionDNA = {
+    exitTransform(exitMode, progress) {
+      const p = easeOutQuint(clamp01(progress));
+      switch (exitMode) {
+        case "slide-right":
+        case "carousel-out":
+          return `translate3d(${(140 * p).toFixed(1)}px, 0, 0)`;
+        case "shrink-out":
+          return `scale(${(1 - 0.28 * p).toFixed(4)})`;
+        case "peel-left":
+          return `translate3d(${(-120 * p).toFixed(1)}px, ${(20 * p).toFixed(1)}px, 0) rotate(${(-4 * p).toFixed(2)}deg)`;
+        case "fade-up":
+          return `translate3d(0, ${(-64 * p).toFixed(1)}px, 0)`;
+        case "hard-cut":
+          return p > 0.5 ? "scale(0.92)" : "none";
+        case "glide-left":
+        default:
+          return `translate3d(${(-140 * p).toFixed(1)}px, 0, 0)`;
+      }
+    },
+    entranceCurve(mode, rawP) {
+      const p = clamp01(rawP);
+      if (mode === "hard-slam" || mode === "crisp-slide") return easeOutQuint(p);
+      if (mode === "pop-spring" || mode === "clay-squish" || mode === "bounce-twist") return easeOutBack(p);
+      return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+    },
+  };
+})();

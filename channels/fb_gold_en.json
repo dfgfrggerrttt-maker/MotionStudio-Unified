@@ -29,5 +29,31 @@
   ],
   "topics_file": "data/topics_fb_gold_en.txt",
   "history_file": "data/history_fb_gold_en.json",
-  "rss_feeds": []
+  "rss_feeds": [],
+  "storage_folder": "Facebook_Page",
+  "enabled": true,
+  "auto_publish": false,
+  "vfx_tier": "lite",
+  "aspect": "9:16",
+  "safe_zones": {
+    "top": 110,
+    "right": 120,
+    "bottom": 220,
+    "left": 56
+  },
+  "credentials_env": {
+    "facebook_page_id": "FB_PAGE_ID_GOLD",
+    "facebook_page_token": "FB_PAGE_TOKEN_GOLD",
+    "telegram_bot_token": "TELEGRAM_BOT_TOKEN",
+    "telegram_chat_id": "TELEGRAM_CHAT_ID"
+  },
+  "brand_dna": {
+    "channel_label": "GOLD VAULT FACTS",
+    "primary_color": "#D97706",
+    "secondary_color": "#0F766E",
+    "font_family": "Inter",
+    "progress_bar": true,
+    "corner_badge": true,
+    "outro_sting_sec": 1.5
+  }
 }

@@ -38,5 +38,32 @@
   "rss_feeds": [
     "https://www.tech-wd.com/wd/feed/",
     "https://aitnews.com/feed/"
-  ]
+  ],
+  "storage_folder": "YouTube_Channel",
+  "enabled": true,
+  "auto_publish": false,
+  "vfx_tier": "lite",
+  "aspect": "9:16",
+  "safe_zones": {
+    "top": 110,
+    "right": 120,
+    "bottom": 220,
+    "left": 56
+  },
+  "credentials_env": {
+    "youtube_client_id": "YT_CLIENT_ID_AI_AR",
+    "youtube_client_secret": "YT_CLIENT_SECRET_AI_AR",
+    "youtube_refresh_token": "YT_REFRESH_TOKEN_AI_AR",
+    "telegram_bot_token": "TELEGRAM_BOT_TOKEN",
+    "telegram_chat_id": "TELEGRAM_CHAT_ID"
+  },
+  "brand_dna": {
+    "channel_label": "Before After AI",
+    "primary_color": "#FF6B35",
+    "secondary_color": "#2563EB",
+    "font_family": "Alexandria",
+    "progress_bar": true,
+    "corner_badge": true,
+    "outro_sting_sec": 1.5
+  }
 }

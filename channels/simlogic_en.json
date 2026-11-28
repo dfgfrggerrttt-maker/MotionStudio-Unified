@@ -29,5 +29,32 @@
   ],
   "topics_file": "data/topics_simlogic_en.txt",
   "history_file": "data/history_simlogic_en.json",
-  "rss_feeds": []
+  "rss_feeds": [],
+  "storage_folder": "YouTube_Channel",
+  "enabled": true,
+  "auto_publish": false,
+  "vfx_tier": "lite",
+  "aspect": "9:16",
+  "safe_zones": {
+    "top": 110,
+    "right": 120,
+    "bottom": 220,
+    "left": 56
+  },
+  "credentials_env": {
+    "youtube_client_id": "YT_CLIENT_ID_SIMLOGIC",
+    "youtube_client_secret": "YT_CLIENT_SECRET_SIMLOGIC",
+    "youtube_refresh_token": "YT_REFRESH_TOKEN_SIMLOGIC",
+    "telegram_bot_token": "TELEGRAM_BOT_TOKEN",
+    "telegram_chat_id": "TELEGRAM_CHAT_ID"
+  },
+  "brand_dna": {
+    "channel_label": "SimLogic",
+    "primary_color": "#0284C7",
+    "secondary_color": "#F59E0B",
+    "font_family": "Inter",
+    "progress_bar": true,
+    "corner_badge": true,
+    "outro_sting_sec": 1.5
+  }
 }

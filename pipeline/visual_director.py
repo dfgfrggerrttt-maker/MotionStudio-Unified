@@ -60,7 +60,7 @@ def build_visual_directive(channel: dict, theme: dict, emoji_names: list) -> str
     return f"""
 === 1. COHESIVE SINGLE-EPISODE THEME (NO RANDOM JUMPS, NO DEFAULT NAVY) ===
 Theme ID: {theme['id']} ({theme['label']}) | Mode: {theme['mode'].upper()}
-THEME_BG_PROMPT (USE THIS exact prompt inside data-bg-prompt="..." on main <section class="scene"> tags, varying camera angle/details slightly per scene): {theme.get('bg_prompt', 'cinematic dark luxury background, vertical 9:16, no text, 8k')}
+THEME_PALETTE_POLICY: Respect each channel config (bright Style System 30 by default; never fetch external internet images).
 Direction: {theme['style_note']}
 Use ONE cohesive palette across ALL scenes via `:root`:
   --bg: {theme['bg']}; --surface: {theme['surface']}; --surface2: {theme['surface2']};

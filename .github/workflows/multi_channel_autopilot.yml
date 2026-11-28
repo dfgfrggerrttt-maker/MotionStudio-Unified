@@ -1,0 +1,73 @@
+name: Multi-Channel & Multi-Page Autopilot
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Channel ID from channels/registry.json (or 'all' for all enabled channels)"
+        required: true
+        default: "all"
+      topic:
+        description: "Optional custom topic (ignored if channel=all)"
+        required: false
+        default: ""
+      force_publish:
+        description: "Force auto-publish to connected YouTube/Facebook APIs (true/false)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  resolve_channels:
+    runs-on: ubuntu-latest
+    outputs:
+      channels_json: ${{ steps.pick.outputs.channels_json }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: pick
+        run: |
+          python3 - << 'PY'
+          import json, os
+          from pathlib import Path
+
+          req = "${{ github.event.inputs.channel || 'all' }}".strip()
+          reg_p = Path("channels/registry.json")
+          reg = json.loads(reg_p.read_text(encoding="utf-8")) if reg_p.is_file() else {"channels": []}
+          if req == "all":
+              ids = [c["id"] for c in reg.get("channels", []) if c.get("enabled", True)]
+          else:
+              ids = [req]
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"channels_json={json.dumps(ids)}\n")
+          print("Selected channels:", ids)
+          PY
+
+  produce_and_publish:
+    needs: resolve_channels
+    if: ${{ needs.resolve_channels.outputs.channels_json != '[]' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        channel_id: ${{ fromJson(needs.resolve_channels.outputs.channels_json) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run Channel Pipeline (if configured)
+        env:
+          CHANNEL_ID: ${{ matrix.channel_id }}
+          CUSTOM_TOPIC: ${{ github.event.inputs.topic }}
+          AUTO_SILENCE_CUT: "1"
+          FORCE_AUTO_PUBLISH: ${{ github.event.inputs.force_publish == 'true' && '1' || '0' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          echo "Autopilot target channel: $CHANNEL_ID"
+          python3 -c "import json, os; cid=os.environ['CHANNEL_ID']; print(json.load(open(f'channels/{cid}.json'))['platform'])"

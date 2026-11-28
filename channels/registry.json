@@ -1,0 +1,32 @@
+{
+  "version": "2.0",
+  "channels": [
+    {
+      "id": "fb_gold_en",
+      "name": "Gold Vault Facts (Facebook Reels)",
+      "platform": "facebook_reels",
+      "storage_folder": "Facebook_Page",
+      "config": "channels/fb_gold_en.json",
+      "enabled": true,
+      "auto_publish": false
+    },
+    {
+      "id": "simlogic_en",
+      "name": "SimLogic (YouTube Simulations)",
+      "platform": "youtube",
+      "storage_folder": "YouTube_Channel",
+      "config": "channels/simlogic_en.json",
+      "enabled": true,
+      "auto_publish": false
+    },
+    {
+      "id": "yt_ai_ar",
+      "name": "أدوات الذكاء الاصطناعي وتحديثاتها",
+      "platform": "youtube_shorts",
+      "storage_folder": "YouTube_Channel",
+      "config": "channels/yt_ai_ar.json",
+      "enabled": true,
+      "auto_publish": false
+    }
+  ]
+}

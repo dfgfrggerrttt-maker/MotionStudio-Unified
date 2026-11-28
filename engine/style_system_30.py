@@ -1036,7 +1036,7 @@ def svg_background_for(style: dict) -> str:
             f'<line x1="64" y1="1680" x2="1016" y2="1680" stroke="{a2}" stroke-opacity="0.24" stroke-width="3"/>'
             f'<circle cx="910" cy="210" r="14" fill="{a1}" fill-opacity="0.45"/>'
         )
-    return f'<svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="none">{shapes}</svg>'
+    return f'<svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="xMidYMid slice">{shapes}</svg>'
 
 
 def inject_style_system_into_html(html: str) -> str:
@@ -1091,6 +1091,7 @@ def inject_style_system_into_html(html: str) -> str:
         tag = tag[:-1] + extra_attrs + ">"
         return tag + svg_background_for(st)
 
+    html = auto_assign_styles_for_html(html)
     out = re.sub(r"<section\b[^>]*>", _decorate_scene, html, flags=re.I)
 
     if css_txt and "id=\"ms30-core-css\"" not in out:
@@ -1101,4 +1102,53 @@ def inject_style_system_into_html(html: str) -> str:
         jblock = f'<script id="ms30-core-js">\n{js_txt}\n</script>\n'
         out = out.replace("</body>", jblock + "</body>", 1) if "</body>" in out else out + jblock
 
+    try:
+        from engine.vfx_director import inject_vfx_into_html
+        out = inject_vfx_into_html(out)
+    except Exception:
+        pass
     return out
+
+
+SEMANTIC_STYLE_KEYWORDS = [
+    (r"(?:\bvs\b|versus|مقارنة|ضد|الفرق بين|myth|خرافة)", "comparison"),
+    (r"(?:%|\$|million|billion|tons|ألف|مليون|مليار|نسبة|إحصائ|رقم)", "stats"),
+    (r"(?:step|first|second|third|timeline|خطوة|أولاً|ثانياً|مراحل|تاريخ)", "sequence"),
+    (r"(?:atom|quantum|physics|planet|brain|علم|فيزياء|ذرة|فضاء|تجربة)", "science"),
+    (r"(?:ai|app|tool|workflow|code|ذكاء اصطناعي|أداة|تطبيق|أتمتة)", "ai"),
+    (r"(?:story|once|imagine|secret|قصة|تخيل|سر|حكاية)", "story"),
+]
+
+
+def detect_scene_kind(text: str) -> str:
+    low = (text or "").lower()
+    for pat, kind in SEMANTIC_STYLE_KEYWORDS:
+        if re.search(pat, low, flags=re.I):
+            return kind
+    return "multi"
+
+
+def auto_assign_styles_for_html(html: str) -> str:
+    """Deterministic Style Director: assigns data-style automatically when missing or 'auto'."""
+    used_recent = []
+
+    def _assign(m):
+        open_tag, inner, close_tag = m.group(1), m.group(2), m.group(3)
+        has_blend = bool(re.search(r'\bdata-style-blend=(["\']).+?\1', open_tag, flags=re.I))
+        m_st = re.search(r'\bdata-style=(["\'])(.*?)\1', open_tag, flags=re.I)
+        if has_blend:
+            return m.group(0)
+        if m_st and m_st.group(2).strip().lower() not in ("", "auto"):
+            used_recent.append(m_st.group(2).strip().lower())
+            return m.group(0)
+
+        kind = detect_scene_kind(inner)
+        picked = choose_style_for_scene(kind, used_recent=used_recent[-3:])
+        used_recent.append(picked["id"])
+        if m_st:
+            open_tag = re.sub(r'\bdata-style=(["\']).*?\1', f'data-style="{picked["id"]}"', open_tag, count=1)
+        else:
+            open_tag = open_tag[:-1] + f' data-style="{picked["id"]}">'
+        return open_tag + inner + close_tag
+
+    return re.sub(r"(<section\b[^>]*>)([\s\S]*?)(</section>)", _assign, html, flags=re.I)

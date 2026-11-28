@@ -1,0 +1,98 @@
+/* EP100 Phase-1 Lightweight 2.5D Depth, Live Lighting, 3D Extruded Type & Focus Spotlight */
+.scene[data-vfx]:not([data-vfx="off"]) {
+  perspective: 1200px;
+  --lx: 50%;
+  --ly: 22%;
+}
+.ms-volumetric-rays {
+  position: absolute;
+  inset: -12%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.24;
+  background: conic-gradient(
+    from 215deg at var(--lx, 50%) var(--ly, 18%),
+    transparent 0deg,
+    rgba(255, 255, 255, 0.55) 18deg,
+    transparent 38deg,
+    rgba(255, 255, 255, 0.35) 70deg,
+    transparent 95deg
+  );
+  mix-blend-mode: screen;
+}
+.ms-live-spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 520px at var(--lx, 50%) var(--ly, 22%),
+    rgba(255, 255, 255, 0.28),
+    transparent 70%
+  );
+}
+/* 3D Extruded Typography (Arabic RTL & English LTR safe via DOM shadow stack) */
+[data-extrude="3d"] {
+  text-shadow:
+    0 1px 0 rgba(15, 23, 42, 0.28),
+    0 2px 0 rgba(15, 23, 42, 0.25),
+    0 3px 0 rgba(15, 23, 42, 0.22),
+    0 4px 0 rgba(15, 23, 42, 0.19),
+    0 6px 0 rgba(15, 23, 42, 0.16),
+    0 14px 26px rgba(15, 23, 42, 0.22) !important;
+}
+/* Dynamic Focus Spotlight (Active vs Previous Cards) */
+.card.is-dimmed {
+  opacity: 0.78 !important;
+  filter: saturate(0.86);
+}
+/* Lightweight Specular Rim on Glass Cards (capped to <=3 elements by JS) */
+.card.ms-glass-3d {
+  position: relative;
+  overflow: hidden;
+  border-top: 2px solid rgba(255, 255, 255, 0.82) !important;
+}
+.card.ms-glass-3d::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.24) 48%,
+    transparent 70%
+  );
+  transform: translateX(var(--glint-x, -120%));
+}
+/* Channel Brand DNA: Progress Bar & Subtle Corner Badge */
+#ms-brand-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  z-index: 9998;
+  background: rgba(15, 23, 42, 0.10);
+  pointer-events: none;
+}
+#ms-brand-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--ms-brand-primary, #FF6B35);
+}
+#ms-brand-corner {
+  position: fixed;
+  top: 24px;
+  left: 36px;
+  z-index: 9997;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: rgba(255, 255, 255, 0.84);
+  color: #0F172A;
+  border: 1.5px solid rgba(15, 23, 42, 0.14);
+  pointer-events: none;
+}

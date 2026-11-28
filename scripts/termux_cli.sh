@@ -47,3 +47,8 @@ case "$CMD" in
     echo "  $0 html episodes/ep04.html simlogic_en [default|shorts_9x16]"
     ;;
 esac
+
+# EP100 Storage Router helper
+route_to_movies() {
+  python3 "$(dirname "$0")/route_video.py" "$1" "$2"
+}

@@ -26,6 +26,8 @@ case "$CMD" in
     gh run watch "$RUN_ID" -R "$REPO" --exit-status
     mkdir -p "$DL/MotionStudio_Gold_$RUN_ID"
     gh run download "$RUN_ID" -R "$REPO" -D "$DL/MotionStudio_Gold_$RUN_ID"
+    # EP101_MOVIES_ROUTED: move videos into /storage/emulated/0/Movies/<Platform>/
+    python3 "$(dirname "$0")/route_video.py" "${CHANNEL:-${2:-youtube}}" "$DL/MotionStudio_Gold_$RUN_ID" || true
     echo "✅ Downloaded MP4 + thumbnail.jpg to $DL/MotionStudio_Gold_$RUN_ID"
     ;;
   html)
@@ -38,6 +40,8 @@ case "$CMD" in
     gh run watch "$RUN_ID" -R "$REPO" --exit-status
     mkdir -p "$DL/MotionStudio_${CH}_$RUN_ID"
     gh run download "$RUN_ID" -R "$REPO" -D "$DL/MotionStudio_${CH}_$RUN_ID"
+    # EP101_MOVIES_ROUTED: move videos into /storage/emulated/0/Movies/<Platform>/
+    python3 "$(dirname "$0")/route_video.py" "${CHANNEL:-${2:-youtube}}" "$DL/MotionStudio_${CH}_$RUN_ID" || true
     echo "✅ Downloaded MP4 + thumbnail.jpg to $DL/MotionStudio_${CH}_$RUN_ID"
     ;;
   *)

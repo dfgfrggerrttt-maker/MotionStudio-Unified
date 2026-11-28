@@ -8,9 +8,13 @@ on:
         required: true
         default: "all"
       topic:
-        description: "Optional custom topic (ignored if channel=all)"
+        description: "Optional custom topic (used when running a single channel)"
         required: false
         default: ""
+      theme:
+        description: "Optional style theme (or 'auto' for Style System 30)"
+        required: false
+        default: "auto"
       force_publish:
         description: "Force auto-publish to connected YouTube/Facebook APIs (true/false)"
         required: false
@@ -47,7 +51,12 @@ jobs:
   produce_and_publish:
     needs: resolve_channels
     if: ${{ needs.resolve_channels.outputs.channels_json != '[]' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    container:
+      image: ghcr.io/dfgfrggerrttt-maker/motionstudio-base:latest
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -55,19 +64,32 @@ jobs:
         channel_id: ${{ fromJson(needs.resolve_channels.outputs.channels_json) }}
     steps:
       - uses: actions/checkout@v4
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - name: Cache XTTS-v2 Model Weights
+        uses: actions/cache@v4
         with:
-          python-version: "3.11"
-      - name: Run Channel Pipeline (if configured)
+          path: '~/.local/share/tts
+      
+            ~/.cache/huggingface
+      
+            '
+          key: xtts-v2-model-v1
+      - name: Produce & Auto-Publish Channel
         env:
           CHANNEL_ID: ${{ matrix.channel_id }}
           CUSTOM_TOPIC: ${{ github.event.inputs.topic }}
           AUTO_SILENCE_CUT: "1"
           FORCE_AUTO_PUBLISH: ${{ github.event.inputs.force_publish == 'true' && '1' || '0' }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ALL_SECRETS_JSON: ${{ toJSON(secrets) }}
+          AUTOPILOT_PIPELINE_CMD: "python pipeline/auto_pipeline.py --channel \"$CHANNEL_ID\" --topic \"$CUSTOM_TOPIC\" --theme \"${{ github.event.inputs.theme || 'auto' }}\""
         run: |
-          echo "Autopilot target channel: $CHANNEL_ID"
-          python3 -c "import json, os; cid=os.environ['CHANNEL_ID']; print(json.load(open(f'channels/{cid}.json'))['platform'])"
+          python3 scripts/run_autopilot_channel.py
+      - name: Upload Produced Video Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: autopilot-${{ matrix.channel_id }}-${{ github.run_id }}
+          path: |
+            output/*.mp4
+            work/*.mp4
+            *.mp4
+          if-no-files-found: ignore

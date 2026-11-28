@@ -1616,7 +1616,7 @@ def _v34_auto_hydrate_argv():
             if _arg.lower().endswith((".html", ".htm")) and Path(_arg).is_file():
                 _src_p = Path(_arg).resolve()
                 from engine.style_system_30 import inject_style_system_into_html
-                _styled_html = inject_style_system_into_html(_src_p.read_text(encoding='utf-8'))
+                _styled_html = inject_style_system_into_html(_src_p.read_text(encoding='utf-8'), html_path=_src_p)
                 _styled_p = Path(_root) / 'work' / f'{_src_p.stem}_styled30.html'
                 _styled_p.parent.mkdir(parents=True, exist_ok=True)
                 _styled_p.write_text(_styled_html, encoding='utf-8')

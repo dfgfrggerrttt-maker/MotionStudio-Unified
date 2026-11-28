@@ -1039,7 +1039,7 @@ def svg_background_for(style: dict) -> str:
     return f'<svg class="ms30-bg-svg" viewBox="0 0 1080 1920" width="1080" height="1920" preserveAspectRatio="xMidYMid slice">{shapes}</svg>'
 
 
-def inject_style_system_into_html(html: str) -> str:
+def inject_style_system_into_html(html: str, html_path=None, channel_id: str | None = None) -> str:
     """Injects Style System 30 CSS/JS and resolves data-style / data-style-blend attributes."""
     css_path = ROOT / "assets" / "motion_styles_30.css"
     js_path = ROOT / "assets" / "motion_styles_30.js"
@@ -1103,8 +1103,18 @@ def inject_style_system_into_html(html: str) -> str:
         out = out.replace("</body>", jblock + "</body>", 1) if "</body>" in out else out + jblock
 
     try:
-        from engine.vfx_director import inject_vfx_into_html
-        out = inject_vfx_into_html(out)
+        import os
+        from engine.vfx_director import inject_vfx_into_html, load_episode_overrides
+        _cid = channel_id or os.environ.get('CHANNEL_ID', '').strip()
+        _tier, _brand = 'lite', None
+        if _cid:
+            _cf = ROOT / 'channels' / f'{_cid}.json'
+            if _cf.is_file():
+                _cdata = json.loads(_cf.read_text(encoding='utf-8'))
+                _tier = _cdata.get('vfx_tier', 'lite')
+                _brand = _cdata.get('brand_dna')
+        _ov = load_episode_overrides(Path(html_path)) if html_path else {}
+        out = inject_vfx_into_html(out, tier=_tier, brand_dna=_brand, overrides=_ov)
     except Exception:
         pass
     return out

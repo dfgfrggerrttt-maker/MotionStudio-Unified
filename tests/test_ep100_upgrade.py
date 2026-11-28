@@ -70,7 +70,46 @@ def run_tests():
     assert 80 <= recommended_breath_ms("Simple short sentence") <= 120
     assert recommended_breath_ms("Why did gold jump 42%?") == 140
 
+    test_ep101_completion()
     print("✅ ALL EP100 UPGRADE VERIFICATION TESTS PASSED!")
+
+
+def test_ep101_completion():
+    import os
+    from publishers import base as pub_base
+    from scripts.run_autopilot_channel import build_channel_env
+
+    # 1. Verify publish() is wrapped & dispatch_multi_platform normalizes facebook_reels / youtube_shorts
+    assert getattr(pub_base.publish, "_ep101_wrapped", False), "publish() must be wrapped by EP101"
+    with tempfile.TemporaryDirectory() as td:
+        mp4 = Path(td) / "demo.mp4"
+        mp4.write_bytes(b"0000")
+        res_fb = pub_base.dispatch_multi_platform({"id": "fb_gold_en", "platform": "facebook_reels", "auto_publish": False}, mp4)
+        assert any(r.get("platform") == "facebook" and r.get("status") == "skipped" for r in res_fb), f"Unexpected FB result: {res_fb}"
+        res_yt = pub_base.dispatch_multi_platform({"id": "yt_ai_ar", "platform": "youtube_shorts", "auto_publish": False}, mp4)
+        assert any(r.get("platform") == "youtube" and r.get("status") == "skipped" for r in res_yt), f"Unexpected YT result: {res_yt}"
+
+    # 2. Verify dynamic secret scoping in run_autopilot_channel.py
+    ch_cfg = {"id": "fb_test", "credentials_env": {"facebook_page_id": "FB_ID_CUSTOM", "facebook_page_token": "FB_TOK_CUSTOM"}}
+    all_sec = json.dumps({"FB_ID_CUSTOM": "123", "FB_TOK_CUSTOM": "abc", "UNRELATED_SECRET": "nope"})
+    env = build_channel_env(ch_cfg, {"PATH": "/usr/bin"}, all_sec)
+    assert env.get("FB_ID_CUSTOM") == "123" and env.get("FB_TOK_CUSTOM") == "abc"
+    assert "UNRELATED_SECRET" not in env and "ALL_SECRETS_JSON" not in env
+
+    # 3. Verify Brand DNA + overrides.json injection through style_system_30
+    with tempfile.TemporaryDirectory() as td:
+        ep = Path(td) / "ep_demo.html"
+        ov = Path(td) / "ep_demo.overrides.json"
+        ov.write_text(json.dumps({"scenes": {"1": {"style": "vibrant-pop", "vfx": "depth,light"}}}), encoding="utf-8")
+        raw = '<html><head></head><body><section class="scene"><h1>Hello</h1></section></body></html>'
+        styled = inject_style_system_into_html(raw, html_path=ep, channel_id="simlogic_en")
+        assert 'data-style="vibrant-pop"' in styled, "Override style not applied"
+        assert 'id="ms-brand-progress"' in styled, "Brand DNA progress bar not injected"
+
+    # 4. Verify multi_channel_autopilot.yml calls run_autopilot_channel.py
+    wf = (ROOT / ".github" / "workflows" / "multi_channel_autopilot.yml").read_text(encoding="utf-8")
+    assert "scripts/run_autopilot_channel.py" in wf
+    print("✅ ALL EP101 COMPLETION TESTS PASSED!")
 
 
 if __name__ == "__main__":

@@ -1604,5 +1604,23 @@ def main():
     sys.exit(0 if ok else 2)
 
 
+
+def _v34_auto_hydrate_argv():
+    try:
+        _root = str(Path(__file__).resolve().parent.parent)
+        if _root not in sys.path:
+            sys.path.insert(0, _root)
+        from pipeline.auto_visuals import hydrate_html
+        for _idx in range(1, len(sys.argv)):
+            _arg = sys.argv[_idx]
+            if _arg.lower().endswith((".html", ".htm")) and Path(_arg).is_file():
+                _new_p = hydrate_html(Path(_arg).resolve())
+                sys.argv[_idx] = str(_new_p)
+                print(f"[auto_visuals] Active HTML -> {_new_p}", flush=True)
+                break
+    except Exception as _ve:
+        print(f"[auto_visuals] warning: {_ve}", flush=True)
+
 if __name__ == "__main__":
+    _v34_auto_hydrate_argv()
     main()

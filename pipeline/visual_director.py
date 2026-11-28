@@ -80,6 +80,6 @@ Pick the layout that best serves each scene's information (NEVER repeat two cons
   1. Put `data-hero="1"` AND `data-say="..."` on the scene `<h1>` so the title appears immediately at Frame 0 and speaks FIRST.
   2. Fill the screen with 4 card slots (`.slot-deck` with 4 `.slot-box` containers; zero giant empty black voids).
   3. Each card inside slot N gets `data-slot="N"` and `data-exit="left"` (or `right`/`up`) plus `data-anim="right|left|bottom|pop"`.
-  4. When all 4 slots are full, place Card 5 inside `.slot-box` #1 (`data-slot="1"`), Card 6 inside `.slot-box` #2 (`data-slot="2"`), etc. Use CSS `.slot-box {{ display: grid; }} .slot-box > .card {{ grid-area: 1 / 1; }}`. As soon as Card 5's voice starts, Card 1 swipes out automatically and Card 5 slides in.
+  4. NEVER nest Wave 1 & Wave 2 inside the same wrapper div (breaks DOM speech order!). Place ALL cards as direct children of `.slot-deck` in strict speaking order: Cards 1..4 (`data-slot="1..4"`) FIRST so the screen fills completely, THEN Cards 5..8 (`data-slot="1..4"`). Position them via CSS `[data-slot="1"] {{ grid-row: 1; grid-column: 1; }}` ... `[data-slot="4"] {{ grid-row: 4; grid-column: 1; }}` so Card 5 replaces Card 1 ONLY after all 4 slots are full.
 * TYPOGRAPHY BALANCE: Minimum body/card font-size is 34px-40px; Hero stats must be 150px-200px free-standing (not cramped inside small boxes).
 """

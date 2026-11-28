@@ -177,3 +177,19 @@
     };
   });
 })();
+
+window.__msChartForceSeek = (t) => {
+  const val = Math.max(0, Number(t) || 0);
+  document.querySelectorAll("[data-count-to]").forEach((el) => {
+    const target = parseFloat(el.getAttribute("data-count-to") || "0");
+    const prefix = el.getAttribute("data-prefix") || "";
+    const suffix = el.getAttribute("data-suffix") || "";
+    const decimals = parseInt(el.getAttribute("data-decimals") || "0", 10) || 0;
+    const dur = parseFloat(el.getAttribute("data-count-dur") || "1.2") || 1.2;
+    const p = val <= 0.02 ? 0.25 : Math.min(1, val / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    const cur = target * eased;
+    const txt = decimals > 0 ? cur.toFixed(decimals) : Math.round(cur).toLocaleString("en-US");
+    el.textContent = `${prefix}${txt}${suffix}`;
+  });
+};

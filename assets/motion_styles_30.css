@@ -2,7 +2,10 @@
 .scene[data-style], .scene[data-style-blend] {
   background: var(--ms-bg-grad, var(--ms-bg, #FFFDF8)) !important;
   color: var(--ms-text, #1F2430) !important;
-  position: absolute;
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
   overflow: hidden;
 }
 .ms30-bg-svg {

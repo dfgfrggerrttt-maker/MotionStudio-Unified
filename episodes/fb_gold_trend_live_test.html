@@ -2,33 +2,57 @@
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
-  <title>Gold Trend — Central Bank Demand Surge</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    section.scene {
+      width: 100%;
+      min-height: 100%;
+      padding: 96px 64px 260px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 36px;
+    }
+    .hero-stat {
+      font-size: 112px;
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--ms-accent, #FF5A36);
+      margin-top: 12px;
+    }
+  </style>
 </head>
 <body>
-  <section class="scene" data-style="vibrant-pop" data-role="hook" data-dur="4.0">
-    <div class="card" style="padding:36px;">
-      <h1 class="card-title" data-extrude="3d" data-say="Why are central banks buying gold at record speed?">Why Are Central Banks Buying Gold Now?</h1>
-      <p class="card-desc" data-say="Gold demand is reshaping global reserves while headlines debate every price swing.">Gold demand is reshaping global reserves while headlines debate every price swing.</p>
-    </div>
-    <div class="card" style="padding:28px;text-align:center;">
-      <div style="font-size:96px;font-weight:900;color:var(--ms-accent,#FF5A36);" data-count-to="675" data-suffix=" Tons" data-extrude="3d">675 Tons</div>
+  <section class="scene" data-style="vibrant-pop" data-role="hook" data-dur="4.5">
+    <div class="card" style="padding:44px;width:100%;">
+      <h1 class="card-title" style="font-size:64px;line-height:1.15;margin:0 0 20px 0;" data-extrude="3d" data-say="Why are central banks buying gold at record speed?">Why Are Central Banks Buying Gold Now?</h1>
+      <p class="card-desc" style="font-size:34px;line-height:1.4;margin:0;" data-say="Gold demand is reshaping global reserves while markets debate every price swing.">Gold demand is reshaping global reserves while markets debate every price swing.</p>
+      <div class="hero-stat" data-count-to="675" data-suffix=" Tons" data-extrude="3d">675 Tons</div>
     </div>
   </section>
 
-  <section class="scene" data-style="auto" data-dur="5.0">
-    <div class="card" style="padding:32px;">
-      <h2 class="card-title" data-say="Gold versus cash reserves: central banks keep tilting toward physical bullion.">Gold vs Cash Reserves Shift</h2>
+  <section class="scene" data-style="data-dashboard" data-dur="5.5">
+    <div class="card" style="padding:40px;width:100%;">
+      <h2 class="card-title" style="font-size:54px;line-height:1.2;margin:0 0 24px 0;" data-say="Gold versus cash reserves: central banks keep tilting toward physical bullion.">Gold vs Cash Reserves Shift</h2>
       <ms-vs-meter left="Gold Bullion" right="Cash Reserves" left-pct="74"></ms-vs-meter>
     </div>
-    <div class="card" style="padding:28px;">
+    <div class="card" style="padding:36px;width:100%;">
+      <div style="font-size:30px;font-weight:800;margin-bottom:14px;">Annual Demand Trend</div>
       <div data-chart="bar" data-values="42,68,94" data-labels="2024,2025,2026"></div>
     </div>
   </section>
 
-  <section class="scene" data-style="auto" data-dur="4.5">
-    <div class="card" style="padding:34px;">
-      <h2 class="card-title" data-say="Watch how reserve diversification builds long-term stability for your portfolio.">Reserve Diversification Trend</h2>
-      <p class="card-desc" data-say="Follow the data trend before chasing short-term market noise.">Follow the data trend before chasing short-term market noise.</p>
+  <section class="scene" data-style="pastel-premium" data-dur="5.0">
+    <div class="card" style="padding:44px;width:100%;">
+      <h2 class="card-title" style="font-size:56px;line-height:1.2;margin:0 0 20px 0;" data-say="Watch how reserve diversification builds long-term stability.">Reserve Diversification Trend</h2>
+      <p class="card-desc" style="font-size:34px;line-height:1.45;margin:0;" data-say="Follow the data trend before chasing short-term market noise.">Follow the data trend before chasing short-term market noise.</p>
     </div>
   </section>
 </body>

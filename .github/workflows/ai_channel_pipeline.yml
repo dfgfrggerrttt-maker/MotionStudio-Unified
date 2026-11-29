@@ -94,6 +94,7 @@ jobs:
           git add data/history_*.json
           if ! git diff --staged --quiet; then
             git pull --rebase --autostash origin main
+            git add data/history_*.json
             git commit -m "chore: update channel history [skip ci]"
             git push
           fi

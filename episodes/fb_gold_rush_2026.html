@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="motion:size" content="1080x1920" />
+<meta name="motion:fps" content="30" />
+<meta name="motion:voice" content="en-US-AndrewNeural" />
+<meta name="motion:en-voice" content="en-US-AndrewNeural" />
+<meta name="motion:rate" content="+5%" />
+<meta name="motion:hold" content="0.22" />
+<meta name="motion:title" content="Why Gold Bars Keep Selling Out in Minutes" />
+<meta name="motion:badge" content="GOLD TREND 2026" />
+<meta name="motion:subtitle" content="3 Signals Driving the Physical Gold Rush" />
+<title>Why Gold Bars Keep Selling Out in Minutes</title>
+<style>
+  :root {
+    --bg: #F8F6F0;
+    --bg-warm: #EFE9DC;
+    --card: #FFFFFF;
+    --accent: #FACC15;
+    --accent-deep: #D97706;
+    --accent-soft: #FEF3C7;
+    --text: #1E293B;
+    --muted: #64748B;
+    --border: rgba(30, 41, 59, 0.08);
+    --danger: #DC2626;
+    --danger-soft: #FEE2E2;
+    --green: #059669;
+    --green-soft: #D1FAE5;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    position: relative;
+  }
+
+  /* Static Warm Light Background Texture & Side Accent Strip */
+  .scene {
+    position: absolute;
+    inset: 0;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(250, 204, 21, 0.16) 0%, transparent 42%),
+      radial-gradient(circle at 82% 85%, rgba(217, 119, 6, 0.10) 0%, transparent 45%),
+      linear-gradient(rgba(30, 41, 59, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30, 41, 59, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 32px;
+    /* Strict Safe Zones: >=120px right, >=220px bottom */
+    padding: 130px 130px 240px 92px;
+  }
+
+  /* Static Yellow Accent Sidebar */
+  .side-strip {
+    position: absolute;
+    left: 0;
+    top: 120px;
+    bottom: 240px;
+    width: 20px;
+    background: linear-gradient(180deg, var(--accent) 0%, var(--accent-deep) 100%);
+    border-radius: 0 14px 14px 0;
+  }
+
+  /* Static Top Brand Header */
+  .top-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 4px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--accent-soft);
+    border: 2px solid var(--accent);
+    color: #92400E;
+    padding: 12px 26px;
+    border-radius: 999px;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    width: fit-content;
+  }
+
+  .step-tag {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  h1 {
+    font-size: 82px;
+    line-height: 1.08;
+    font-weight: 900;
+    color: var(--text);
+    letter-spacing: -1.5px;
+  }
+
+  h2 {
+    font-size: 62px;
+    line-height: 1.14;
+    font-weight: 900;
+    color: var(--text);
+    letter-spacing: -1px;
+  }
+
+  .highlight {
+    background: linear-gradient(180deg, transparent 58%, rgba(250, 204, 21, 0.55) 58%);
+    padding: 0 8px;
+    border-radius: 6px;
+  }
+
+  .gold-text {
+    color: var(--accent-deep);
+  }
+
+  .card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 24px;
+    padding: 38px 40px;
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+    position: relative;
+  }
+
+  .card-accent {
+    border-left: 10px solid var(--accent);
+  }
+
+  .card-row {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .icon-box {
+    width: 92px;
+    height: 92px;
+    min-width: 92px;
+    border-radius: 22px;
+    background: var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(250, 204, 21, 0.5);
+  }
+
+  .icon-box.red {
+    background: var(--danger-soft);
+    border-color: rgba(220, 38, 38, 0.25);
+  }
+
+  .icon-box.green {
+    background: var(--green-soft);
+    border-color: rgba(5, 150, 105, 0.25);
+  }
+
+  .stat-num {
+    font-size: 86px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--accent-deep);
+    letter-spacing: -2px;
+  }
+
+  .stat-title {
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .stat-desc {
+    font-size: 31px;
+    line-height: 1.35;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .split-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .compare-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 24px;
+    padding: 34px 28px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .compare-card.winner {
+    border: 3px solid var(--accent);
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFFBEB 100%);
+  }
+
+  .big-pct {
+    font-size: 74px;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .check-item {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 22px;
+    padding: 28px 32px;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .num-badge {
+    width: 66px;
+    height: 66px;
+    min-width: 66px;
+    border-radius: 18px;
+    background: var(--accent);
+    color: #1E293B;
+    font-size: 34px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cta-box {
+    background: #1E293B;
+    color: #FFFFFF;
+    border-radius: 26px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(30, 41, 59, 0.18);
+  }
+
+  .cta-box .cta-title {
+    font-size: 46px;
+    font-weight: 900;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .cta-box .cta-sub {
+    font-size: 32px;
+    color: #E2E8F0;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+  <!-- SCENE 1: HOOK -->
+  <section class="scene" data-layout="hero">
+    <div class="side-strip"></div>
+    <div class="pill" data-say="Physical gold bars are selling out in minutes." data-sfx="whoosh">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+        <path d="M4 17L7 9H17L20 17H4Z" fill="#D97706" stroke="#92400E" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M7 9L9 6H15L17 9" fill="#FACC15" stroke="#92400E" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+      GOLD RUSH 2026
+    </div>
+
+    <h1 data-say="Not just banks, everyday shoppers are lining up for real gold." data-sfx="impact">
+      Why <span class="highlight">Gold Bars</span> Sell Out in Minutes
+    </h1>
+
+    <div class="card card-accent card-row" data-say="Even retail warehouses move hundreds of millions in gold every month." data-sfx="pop">
+      <div class="icon-box">
+        <svg width="50" height="50" viewBox="0 0 24 24" fill="none">
+          <path d="M3 17L9 11L13 15L21 7" stroke="#D97706" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M15 7H21V13" stroke="#D97706" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="stat-title">Retail Demand Exploded</div>
+        <div class="stat-desc">One-ounce 24K bars vanish online almost as soon as they restock.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 2: BIG STAT (CENTRAL BANKS) -->
+  <section class="scene" data-layout="stat-focus">
+    <div class="side-strip"></div>
+    <div class="top-meta">
+      <div class="pill">SIGNAL #1</div>
+      <div class="step-tag">GLOBAL VAULTS</div>
+    </div>
+
+    <h2 data-say="Central banks are buying at historic speed." data-sfx="whoosh">
+      The Quiet <span class="gold-text">Vault</span> Squeeze
+    </h2>
+
+    <div class="card card-accent" data-say="Over one thousand tons of gold are locked away every single year." data-sfx="kaching">
+      <div class="stat-num">1,000+ Tons</div>
+      <div class="stat-title" style="margin-top: 14px;">Locked Into Central Banks Yearly</div>
+      <div class="stat-desc">When nations trade paper reserves for physical metal, supply tightens fast.</div>
+    </div>
+  </section>
+
+  <!-- SCENE 3: COMPARISON (CASH VS GOLD) -->
+  <section class="scene" data-layout="compare">
+    <div class="side-strip"></div>
+    <div class="top-meta">
+      <div class="pill">SIGNAL #2</div>
+      <div class="step-tag">PURCHASING POWER</div>
+    </div>
+
+    <h2 data-say="Look at what happened to cash versus gold." data-sfx="whoosh">
+      Paper Cash vs. <span class="highlight">Physical Gold</span>
+    </h2>
+
+    <div class="split-grid">
+      <div class="compare-card" data-say="Cash sitting idle quietly loses buying power to inflation." data-sfx="click">
+        <div class="icon-box red">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none">
+            <path d="M3 7L9 13L13 9L21 17" stroke="#DC2626" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15 17H21V11" stroke="#DC2626" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="big-pct" style="color: var(--danger);">Loses</div>
+        <div class="stat-title" style="font-size: 34px;">Paper Cash</div>
+        <div class="stat-desc" style="font-size: 27px;">Unlimited supply erodes value over time.</div>
+      </div>
+
+      <div class="compare-card winner" data-say="Gold cannot be printed, so savers treat it as a shield." data-sfx="pop">
+        <div class="icon-box green">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3L4 7V12C4 16.97 7.42 21.48 12 22.5C16.58 21.48 20 16.97 20 12V7L12 3Z" stroke="#059669" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M9 12L11 14L15 10" stroke="#059669" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="big-pct" style="color: var(--green);">Holds</div>
+        <div class="stat-title" style="font-size: 34px;">24K Gold</div>
+        <div class="stat-desc" style="font-size: 27px;">Scarce, portable, and globally trusted.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 4: 3-POINT BUYER CHECKLIST -->
+  <section class="scene" data-layout="checklist">
+    <div class="side-strip"></div>
+    <div class="top-meta">
+      <div class="pill">SMART CHECKLIST</div>
+      <div class="step-tag">BEFORE YOU BUY</div>
+    </div>
+
+    <h2 data-say="Smart buyers always check three things first." data-sfx="whoosh">
+      3 Rules for <span class="gold-text">Real Gold</span>
+    </h2>
+
+    <div class="check-list">
+      <div class="check-item" data-say="One, verify nine nine nine point nine purity." data-sfx="tick">
+        <div class="num-badge">1</div>
+        <div>
+          <div class="stat-title" style="font-size: 35px;">999.9 Fine Purity</div>
+          <div class="stat-desc" style="font-size: 28px;">Look for stamped 24K investment-grade hallmarks.</div>
+        </div>
+      </div>
+
+      <div class="check-item" data-say="Two, keep the sealed assay card intact." data-sfx="tick">
+        <div class="num-badge">2</div>
+        <div>
+          <div class="stat-title" style="font-size: 35px;">Sealed Assay Card</div>
+          <div class="stat-desc" style="font-size: 28px;">Serial numbers protect resale trust and value.</div>
+        </div>
+      </div>
+
+      <div class="check-item" data-say="Three, compare the premium over spot price." data-sfx="ding">
+        <div class="num-badge">3</div>
+        <div>
+          <div class="stat-title" style="font-size: 35px;">Low Spot Premium</div>
+          <div class="stat-desc" style="font-size: 28px;">Never overpay above the live market spot rate.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 5: CTA -->
+  <section class="scene" data-layout="cta">
+    <div class="side-strip"></div>
+    <div class="pill" data-say="The gold rush is no longer just for billionaires." data-sfx="sparkle">
+      YOUR MOVE
+    </div>
+
+    <h1 data-say="Would you hold cash or a one-ounce gold bar?" data-sfx="pop">
+      Cash or <span class="highlight">Gold Bar</span>?
+    </h1>
+
+    <div class="cta-box" data-say="Comment your pick and follow for daily gold facts." data-sfx="ding">
+      <div class="cta-title">DROP YOUR PICK BELOW</div>
+      <div class="cta-sub">Follow for daily gold market insights &amp; tests</div>
+    </div>
+  </section>
+
+</body>
+</html>

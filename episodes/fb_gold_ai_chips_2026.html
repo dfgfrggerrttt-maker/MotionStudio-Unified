@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="badge" content="AI & GOLD // 2026">
+  <meta name="subtitle" content="Why AI data centers cannot run without real gold">
+  <title>Why AI Data Centers Need Real Gold</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #07090E;
+      color: #F8FAFC;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Prevent engine active-beat box artifacts */
+    .m-beat-active, [data-say] {
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    section.scene {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+    }
+
+    /* Architectural Blueprint Grid Background */
+    .blueprint-bg {
+      background-color: #07090E;
+      background-image:
+        linear-gradient(rgba(245, 158, 11, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 158, 11, 0.07) 1px, transparent 1px),
+        radial-gradient(circle at 80% 42%, rgba(245, 158, 11, 0.16), transparent 52%);
+      background-size: 60px 60px, 60px 60px, 100% 100%;
+    }
+
+    .index-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #F59E0B;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .index-tag::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.7), transparent);
+    }
+
+    /* ==================== SCENE 1: ASYMMETRIC BLUEPRINT + SVG CHIP ==================== */
+    .s1-wrap {
+      width: 100%;
+      height: 100%;
+      padding: 110px 96px 250px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s1-title {
+      font-size: 86px;
+      font-weight: 900;
+      line-height: 0.98;
+      letter-spacing: -2px;
+      margin: 18px 0 20px 0;
+      color: #FFFFFF;
+      text-transform: uppercase;
+    }
+    .s1-title span {
+      color: #FBBF24;
+    }
+    .s1-sub {
+      font-size: 31px;
+      line-height: 1.38;
+      color: #CBD5E1;
+      font-weight: 500;
+      margin: 0;
+      max-width: 820px;
+    }
+    .s1-telemetry {
+      border-top: 2px solid rgba(245, 158, 11, 0.45);
+      border-bottom: 2px solid rgba(148, 163, 184, 0.2);
+      padding: 26px 0;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .s1-big-stat {
+      font-size: 116px;
+      font-weight: 900;
+      line-height: 0.95;
+      color: #FBBF24;
+      letter-spacing: -3px;
+    }
+    .s1-stat-meta {
+      border-left: 3px solid #22D3EE;
+      padding-left: 24px;
+    }
+    .s1-stat-kicker {
+      font-family: ui-monospace, monospace;
+      font-size: 22px;
+      font-weight: 800;
+      color: #22D3EE;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+    .s1-stat-desc {
+      font-size: 29px;
+      line-height: 1.34;
+      color: #E2E8F0;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    /* ==================== SCENE 2: EDGE-TO-EDGE SPLIT SCREEN ==================== */
+    .s2-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: #0B0F19;
+    }
+    .s2-head {
+      padding: 106px 96px 28px 64px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.12);
+    }
+    .s2-title {
+      font-size: 56px;
+      font-weight: 900;
+      line-height: 1.08;
+      margin: 14px 0 0 0;
+      letter-spacing: -1px;
+      color: #FFFFFF;
+    }
+    .s2-split {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.12);
+    }
+    .s2-col-left {
+      background: linear-gradient(180deg, #131B2B 0%, #0D1320 100%);
+      padding: 44px 36px 40px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 3px solid rgba(245, 158, 11, 0.55);
+    }
+    .s2-col-right {
+      background: linear-gradient(180deg, #1A1407 0%, #0D0A03 100%);
+      padding: 44px 88px 40px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .mat-label {
+      font-family: ui-monospace, monospace;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+    .mat-name {
+      font-size: 52px;
+      font-weight: 900;
+      margin: 0 0 12px 0;
+      line-height: 1;
+    }
+    .mat-note {
+      font-size: 27px;
+      line-height: 1.35;
+      margin: 0;
+      font-weight: 600;
+    }
+    .s2-meter-band {
+      padding: 36px 96px 248px 64px;
+      background: #07090E;
+    }
+    .vs-track {
+      width: 100%;
+      height: 52px;
+      background: #1E293B;
+      display: flex;
+      overflow: hidden;
+      border: 2px solid rgba(245, 158, 11, 0.45);
+      margin-top: 14px;
+    }
+    .vs-fill {
+      height: 100%;
+      width: 99%;
+      background: linear-gradient(90deg, #B45309 0%, #F59E0B 60%, #FDE047 100%);
+      display: flex;
+      align-items: center;
+      padding-left: 22px;
+      font-size: 26px;
+      font-weight: 900;
+      color: #07090E;
+    }
+
+    /* ==================== SCENE 3: ASYMMETRIC TIMELINE + OPEN-GRID BARS ==================== */
+    .s3-wrap {
+      width: 100%;
+      height: 100%;
+      padding: 110px 96px 250px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(34, 211, 238, 0.12), transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(245, 158, 11, 0.18), transparent 50%),
+        #080B12;
+    }
+    .s3-title {
+      font-size: 64px;
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: -1.5px;
+      margin: 16px 0 0 0;
+      color: #FFFFFF;
+    }
+    .s3-grid {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 44px;
+      align-items: stretch;
+    }
+    .timeline-box {
+      position: relative;
+      padding-left: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+    .tl-item-yr {
+      font-family: ui-monospace, monospace;
+      font-size: 24px;
+      font-weight: 900;
+      color: #22D3EE;
+      letter-spacing: 1px;
+    }
+    .tl-item-txt {
+      font-size: 26px;
+      line-height: 1.3;
+      color: #E2E8F0;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .open-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      height: 430px;
+      padding: 20px 10px 0 10px;
+      border-bottom: 3px solid rgba(245, 158, 11, 0.5);
+      background-image: linear-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+      background-size: 100% 86px;
+    }
+    .obar-col {
+      width: 140px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .obar-val {
+      font-family: ui-monospace, monospace;
+      font-size: 28px;
+      font-weight: 900;
+      color: #FBBF24;
+    }
+    .obar-rect {
+      width: 94px;
+      background: linear-gradient(180deg, #FDE047 0%, #D97706 100%);
+    }
+    .obar-rect.dim {
+      background: linear-gradient(180deg, #475569 0%, #1E293B 100%);
+    }
+    .obar-lbl {
+      font-family: ui-monospace, monospace;
+      font-size: 24px;
+      font-weight: 800;
+      color: #94A3B8;
+      margin-top: 8px;
+    }
+    .s3-finale {
+      border-left: 8px solid #F59E0B;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.14), rgba(15, 23, 42, 0.4));
+      padding: 28px 34px;
+    }
+    .s3-finale-tag {
+      font-family: ui-monospace, monospace;
+      font-size: 22px;
+      font-weight: 900;
+      color: #FBBF24;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+    .s3-finale-txt {
+      font-size: 35px;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== SCENE 1: CYBER-METALLURGICAL BLUEPRINT ==================== -->
+  <section class="scene blueprint-bg" data-role="hook" data-dur="6.5">
+    <div class="s1-wrap">
+      <div>
+        <div class="index-tag">01 // HARDWARE SECRET</div>
+        <h1 class="s1-title" data-hero="1" data-say="The AI boom is quietly running on real physical gold.">
+          THE AI BOOM<br>RUNS ON <span>GOLD</span>
+        </h1>
+        <p class="s1-sub" data-say="Every massive AI data center relies on microscopic gold wires inside its fastest chips.">
+          Every massive AI data center relies on microscopic gold wires inside its fastest chips.
+        </p>
+      </div>
+
+      <!-- Custom Architectural SVG: AI Silicon Die + Gold Bonding Wires -->
+      <svg viewBox="0 0 920 480" width="100%" height="460">
+        <defs>
+          <linearGradient id="goldWire" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#B45309"/>
+            <stop offset="50%" stop-color="#FBBF24"/>
+            <stop offset="100%" stop-color="#FEF08A"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Outer PCB Frame -->
+        <rect x="20" y="20" width="880" height="440" fill="rgba(15,23,42,0.72)" stroke="#334155" stroke-width="2"/>
+        <path d="M 20 65 L 20 20 L 65 20 M 855 20 L 900 20 L 900 65 M 20 415 L 20 460 L 65 460 M 855 460 L 900 460 L 900 415" fill="none" stroke="#F59E0B" stroke-width="5"/>
+
+        <!-- Gold Bonding Traces (Left) -->
+        <path d="M 80 120 L 240 120 L 310 175" fill="none" stroke="url(#goldWire)" stroke-width="6" stroke-linecap="round" data-svg-draw="1" data-draw-delay="0.1" data-draw-dur="1.1"/>
+        <path d="M 80 240 L 310 240" fill="none" stroke="url(#goldWire)" stroke-width="7" stroke-linecap="round" data-svg-draw="1" data-draw-delay="0.2" data-draw-dur="1.1"/>
+        <path d="M 80 360 L 240 360 L 310 305" fill="none" stroke="url(#goldWire)" stroke-width="6" stroke-linecap="round" data-svg-draw="1" data-draw-delay="0.3" data-draw-dur="1.1"/>
+
+        <!-- Gold Bonding Traces (Right) -->
+        <path d="M 840 120 L 680 120 L 610 175" fill="none" stroke="url(#goldWire)" stroke-width="6" stroke-linecap="round" data-svg-draw="1" data-draw-delay="0.15" data-draw-dur="1.1"/>
+        <path d="M 840 240 L 610 240" fill="none" stroke="url(#goldWire)" stroke-width="7" stroke-linecap="round" data-svg-draw="1" data-draw-delay="0.25" data-draw-dur="1.1"/>
+        <path d="M 840 360 L 680 360 L 610 305" fill="none" stroke="url(#goldWire)" stroke-width="6" stroke-linecap="round" data-svg-draw="1" data-draw-delay="0.35" data-draw-dur="1.1"/>
+
+        <!-- Edge Gold Contact Pins -->
+        <rect x="46" y="106" width="38" height="28" fill="#FBBF24"/>
+        <rect x="46" y="226" width="38" height="28" fill="#FBBF24"/>
+        <rect x="46" y="346" width="38" height="28" fill="#FBBF24"/>
+        <rect x="836" y="106" width="38" height="28" fill="#FBBF24"/>
+        <rect x="836" y="226" width="38" height="28" fill="#FBBF24"/>
+        <rect x="836" y="346" width="38" height="28" fill="#FBBF24"/>
+
+        <!-- Central AI GPU Die -->
+        <rect x="310" y="110" width="300" height="260" fill="#0B1120" stroke="#F59E0B" stroke-width="5"/>
+        <rect x="336" y="136" width="248" height="208" fill="#111C33" stroke="#22D3EE" stroke-width="2" stroke-dasharray="10 6"/>
+        <text x="460" y="224" text-anchor="middle" font-size="48" font-weight="900" fill="#FBBF24" font-family="ui-monospace, monospace">AI GPU</text>
+        <text x="460" y="268" text-anchor="middle" font-size="24" font-weight="800" fill="#22D3EE" font-family="ui-monospace, monospace">AU-79 INTERCONNECT</text>
+        <text x="460" y="308" text-anchor="middle" font-size="20" font-weight="700" fill="#94A3B8" font-family="ui-monospace, monospace">24K BONDING WIRES</text>
+
+        <!-- Blueprint Callout Labels -->
+        <text x="52" y="72" font-size="20" font-weight="800" fill="#94A3B8" font-family="ui-monospace, monospace">NODE // DATA CENTER RACK</text>
+        <text x="868" y="432" text-anchor="end" font-size="20" font-weight="800" fill="#F59E0B" font-family="ui-monospace, monospace">ZERO CORROSION SPEC</text>
+      </svg>
+
+      <!-- Open Telemetry Strip (No Boxed Card) -->
+      <div class="s1-telemetry">
+        <div class="s1-big-stat" data-count-to="72" data-count-delay="0.05" data-count-dur="1.2" data-suffix="T">72T</div>
+        <div class="s1-stat-meta">
+          <div class="s1-stat-kicker">Q3 2026 ELECTRONICS DEMAND</div>
+          <p class="s1-stat-desc" data-say="In Q3 2026 alone, electronics gold demand surged to 72 metric tons, a nine-year high.">
+            Electronics gold demand jumped to 72 metric tons in Q3 2026 — a 9-year high.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCENE 2: SPLIT-SCREEN MATERIAL SHOWDOWN ==================== -->
+  <section class="scene" data-dur="6.5">
+    <div class="s2-wrap">
+      <div class="s2-head">
+        <div class="index-tag">02 // PHYSICS OF FAILURE</div>
+        <h2 class="s2-title" data-hero="1" data-say="Why not just use cheaper copper inside AI servers?">
+          WHY CHEAPER COPPER FAILS UNDER AI HEAT
+        </h2>
+      </div>
+
+      <!-- Edge-to-Edge Split Screen -->
+      <div class="s2-split">
+        <!-- Left: Copper -->
+        <div class="s2-col-left">
+          <div>
+            <div class="mat-label" style="color:#94A3B8;">STANDARD METAL</div>
+            <div class="mat-name" style="color:#CBD5E1;">COPPER</div>
+            <p class="mat-note" style="color:#94A3B8;" data-say="Under extreme 24/7 heat, copper slowly oxidizes and corrupts high-speed signals.">
+              Oxidizes under intense heat, causing micro-resistance and signal errors.
+            </p>
+          </div>
+
+          <!-- Degraded Noisy Signal SVG -->
+          <svg viewBox="0 0 380 220" width="100%" height="210">
+            <line x1="10" y1="110" x2="370" y2="110" stroke="#334155" stroke-width="2" stroke-dasharray="8 8"/>
+            <path d="M 10 110 L 45 55 L 75 165 L 110 70 L 145 148 L 180 95 L 220 132 L 260 102 L 310 120 L 370 112"
+                  fill="none" stroke="#EF4444" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"
+                  data-svg-draw="1" data-draw-delay="0.1" data-draw-dur="1.0"/>
+            <text x="10" y="34" font-size="20" font-weight="800" fill="#F87171" font-family="ui-monospace, monospace">SIGNAL DECAY</text>
+            <text x="10" y="206" font-size="20" font-weight="800" fill="#64748B" font-family="ui-monospace, monospace">OXIDATION RISK: HIGH</text>
+          </svg>
+        </div>
+
+        <!-- Right: 24K Gold -->
+        <div class="s2-col-right">
+          <div>
+            <div class="mat-label" style="color:#FBBF24;">ELEMENT AU-79</div>
+            <div class="mat-name" style="color:#FBBF24;">GOLD</div>
+            <p class="mat-note" style="color:#FEF3C7;" data-say="Gold never rusts or corrodes, keeping AI power modules and optical links flawless.">
+              Zero corrosion, ultra-thin ductility, and flawless signal stability 24/7.
+            </p>
+          </div>
+
+          <!-- Pure Razor-Sharp Signal SVG -->
+          <svg viewBox="0 0 380 220" width="100%" height="210">
+            <line x1="10" y1="110" x2="370" y2="110" stroke="#451A03" stroke-width="2" stroke-dasharray="8 8"/>
+            <path d="M 10 110 Q 55 30, 100 110 T 190 110 T 280 110 T 370 110"
+                  fill="none" stroke="#FBBF24" stroke-width="8" stroke-linecap="round"
+                  data-svg-draw="1" data-draw-delay="0.15" data-draw-dur="1.0"/>
+            <text x="10" y="34" font-size="20" font-weight="800" fill="#FDE047" font-family="ui-monospace, monospace">PURE SIGNAL LOCK</text>
+            <text x="10" y="206" font-size="20" font-weight="800" fill="#F59E0B" font-family="ui-monospace, monospace">CORROSION RATE: 0.0%</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Bottom Full-Width Reliability Meter -->
+      <div class="s2-meter-band">
+        <div style="display:flex;justify-content:space-between;font-family:ui-monospace,monospace;font-size:24px;font-weight:900;">
+          <span style="color:#FBBF24;">GOLD CONTACT RELIABILITY</span>
+          <span style="color:#22D3EE;">CRITICAL AI UPTIME</span>
+        </div>
+        <div class="vs-track">
+          <div class="vs-fill" data-vs-target="99" data-vs-delay="0.08" data-vs-dur="0.85">
+            <span data-count-to="99" data-count-delay="0.08" data-count-dur="0.85" data-suffix=".9% UPTIME">99.9% UPTIME</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCENE 3: ASYMMETRIC TIMELINE + OPEN-GRID GROWTH ==================== -->
+  <section class="scene" data-dur="6.0">
+    <div class="s3-wrap">
+      <div>
+        <div class="index-tag">03 // THE INDUSTRIAL SHIFT</div>
+        <h2 class="s3-title" data-hero="1" data-say="AI infrastructure is adding a permanent industrial floor under gold demand.">
+          TECH GOLD DEMAND<br><span style="color:#FBBF24;">HITS 9-YEAR PEAK</span>
+        </h2>
+      </div>
+
+      <!-- Asymmetric Split: Left Timeline Spine + Right Open-Grid Ascending Bars -->
+      <div class="s3-grid">
+        <div class="timeline-box">
+          <!-- Vertical SVG Spine -->
+          <svg viewBox="0 0 36 410" width="36" height="410" style="position:absolute;left:0;top:10px;">
+            <line x1="18" y1="14" x2="18" y2="396" stroke="#334155" stroke-width="4"/>
+            <line x1="18" y1="14" x2="18" y2="396" stroke="#F59E0B" stroke-width="4" data-svg-draw="1" data-draw-delay="0.08" data-draw-dur="1.1"/>
+            <circle cx="18" cy="24" r="10" fill="#22D3EE"/>
+            <circle cx="18" cy="205" r="10" fill="#F59E0B"/>
+            <circle cx="18" cy="386" r="12" fill="#FDE047"/>
+          </svg>
+
+          <div>
+            <div class="tl-item-yr">2024 // PHASE 1</div>
+            <div class="tl-item-txt">Early AI cluster buildout begins</div>
+          </div>
+          <div>
+            <div class="tl-item-yr">2025 // PHASE 2</div>
+            <div class="tl-item-txt">270T annual electronics usage</div>
+          </div>
+          <div>
+            <div class="tl-item-yr" style="color:#FBBF24;">Q3 2026 // RECORD</div>
+            <div class="tl-item-txt" style="color:#FFFFFF;">72T single quarter (+5% YoY)</div>
+          </div>
+        </div>
+
+        <!-- Open-Grid Bar Visualization (No Card Border) -->
+        <div class="open-bars" data-say="Quarterly electronics gold climbed from 64 tons to 68 tons, reaching 72 tons in Q3 2026.">
+          <div class="obar-col">
+            <div class="obar-val" style="color:#94A3B8;">64T</div>
+            <div class="obar-rect dim" style="height:210px;" data-bar-h="210" data-bar-delay="0.08" data-bar-dur="0.65"></div>
+            <div class="obar-lbl">Q3 24</div>
+          </div>
+          <div class="obar-col">
+            <div class="obar-val" style="color:#CBD5E1;">68T</div>
+            <div class="obar-rect dim" style="height:275px;" data-bar-h="275" data-bar-delay="0.16" data-bar-dur="0.65"></div>
+            <div class="obar-lbl">Q3 25</div>
+          </div>
+          <div class="obar-col">
+            <div class="obar-val" style="font-size:34px;">72T</div>
+            <div class="obar-rect" style="height:345px;" data-bar-h="345" data-bar-delay="0.24" data-bar-dur="0.7"></div>
+            <div class="obar-lbl" style="color:#FBBF24;">Q3 26</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- High-Contrast Editorial Takeaway Band -->
+      <div class="s3-finale">
+        <div class="s3-finale-tag">THE HIDDEN SIGNAL</div>
+        <p class="s3-finale-txt" data-say="Gold is no longer just ancient money. It is the metal powering the AI future. Follow for more gold science.">
+          Gold isn't just ancient money — it's the metal powering the AI future. Follow for more gold science.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

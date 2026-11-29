@@ -25,16 +25,20 @@
     }
 
     section.scene {
-      position: absolute;
-      inset: 0;
-      width: 1080px;
-      height: 1920px;
-      overflow: hidden;
+      position: absolute !important;
+      inset: 0 !important;
+      width: 1080px !important;
+      height: 1920px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      background: #07090E !important;
+      color: #F8FAFC !important;
+      overflow: hidden !important;
     }
 
     /* Architectural Blueprint Grid Background */
     .blueprint-bg {
-      background-color: #07090E;
+      background-color: #07090E !important;
       background-image:
         linear-gradient(rgba(245, 158, 11, 0.07) 1px, transparent 1px),
         linear-gradient(90deg, rgba(245, 158, 11, 0.07) 1px, transparent 1px),
@@ -327,7 +331,7 @@
       <div>
         <div class="index-tag">01 // HARDWARE SECRET</div>
         <h1 class="s1-title" data-hero="1" data-say="The AI boom is quietly running on real physical gold.">
-          THE AI BOOM<br>RUNS ON <span>GOLD</span>
+          THE AI BOOM RUNS ON GOLD
         </h1>
         <p class="s1-sub" data-say="Every massive AI data center relies on microscopic gold wires inside its fastest chips.">
           Every massive AI data center relies on microscopic gold wires inside its fastest chips.
@@ -467,7 +471,7 @@
       <div>
         <div class="index-tag">03 // THE INDUSTRIAL SHIFT</div>
         <h2 class="s3-title" data-hero="1" data-say="AI infrastructure is adding a permanent industrial floor under gold demand.">
-          TECH GOLD DEMAND<br><span style="color:#FBBF24;">HITS 9-YEAR PEAK</span>
+          TECH GOLD DEMAND HITS 9-YEAR PEAK
         </h2>
       </div>
 
@@ -498,7 +502,7 @@
         </div>
 
         <!-- Open-Grid Bar Visualization (No Card Border) -->
-        <div class="open-bars" data-say="Quarterly electronics gold climbed from 64 tons to 68 tons, reaching 72 tons in Q3 2026.">
+        <div style="display:flex;flex-direction:column;justify-content:flex-end;gap:14px;"><p style="margin:0;font-size:25px;color:#CBD5E1;font-weight:700;line-height:1.3;" data-say="Quarterly electronics gold climbed from 64 tons to 72 tons in Q3 2026.">Quarterly electronics gold climbed from 64T to 72T in Q3 2026.</p><div class="open-bars">
           <div class="obar-col">
             <div class="obar-val" style="color:#94A3B8;">64T</div>
             <div class="obar-rect dim" style="height:210px;" data-bar-h="210" data-bar-delay="0.08" data-bar-dur="0.65"></div>
@@ -514,6 +518,7 @@
             <div class="obar-rect" style="height:345px;" data-bar-h="345" data-bar-delay="0.24" data-bar-dur="0.7"></div>
             <div class="obar-lbl" style="color:#FBBF24;">Q3 26</div>
           </div>
+        </div>
         </div>
       </div>
 
